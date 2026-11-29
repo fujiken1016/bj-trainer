@@ -14,8 +14,9 @@ body{
   min-height:100vh; padding:22px 16px 64px; -webkit-text-size-adjust:100%;
 }
 .doc{max-width:720px; margin:0 auto}
-.crumb{display:flex; align-items:center; gap:10px; font-size:14px; color:var(--ink-dim); margin-bottom:20px; flex-wrap:wrap}
-.crumb a{color:var(--gold); text-decoration:none}
+.crumb{display:flex; align-items:center; gap:6px; font-size:14px; color:var(--ink-dim); margin-bottom:8px; flex-wrap:wrap}
+/* 2026-11-29 J877（K86）：ヘッダーの「BJトレーナー」リンクが27pxだった→標的48px */
+.crumb a{color:var(--gold); text-decoration:none; display:inline-flex; align-items:center; min-height:48px; padding:0 8px; margin-left:-8px}
 .crumb a:hover{text-decoration:underline}
 .crumb .sep{opacity:.4}
 .brand{font-family:var(--serif); font-size:15px; color:#f6f1e2; letter-spacing:.02em}
