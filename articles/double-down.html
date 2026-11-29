@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ブラックジャックのダブルダウン｜得が大きいのは11 vs 6、しすぎは損</title>
+<meta name="description" content="ブラックジャックのダブルダウンを計算。ダブルが得なのはハード9〜11とソフト13〜18の一部だけで、11 vs 6は約33%得。ダブルが使える卓は平均の損が約1.5ポイント小さい。しすぎの損も。学習用で、勝つ保証はありません。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://bj.shoubu-lab.com/articles/double-down">
+<meta name="theme-color" content="#123a2e">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ブラックジャックのダブルダウン｜得が大きいのは11 vs 6、しすぎは損">
+<meta property="og:description" content="ブラックジャックのダブルダウンを計算。ダブルが得なのはハード9〜11とソフト13〜18の一部だけで、11 vs 6は約33%得。ダブルが使える卓は平均の損が約1.5ポイント小さい。しすぎの損も。学習用で、勝つ保証はありません。">
+<meta property="og:url" content="https://bj.shoubu-lab.com/articles/double-down">
+<meta property="og:site_name" content="勝負ラボ">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://bj.shoubu-lab.com/articles/og_double-down.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://bj.shoubu-lab.com/articles/og_double-down.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ブラックジャックのダブルダウン｜得が大きいのは11 vs 6、しすぎは損", "description": "ブラックジャックのダブルダウンを計算。ダブルが得なのはハード9〜11とソフト13〜18の一部だけで、11 vs 6は約33%得。ダブルが使える卓は平均の損が約1.5ポイント小さい。しすぎの損も。学習用で、勝つ保証はありません。", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "inLanguage": "ja", "image": "https://bj.shoubu-lab.com/articles/og_double-down.jpg", "mainEntityOfPage": "https://bj.shoubu-lab.com/articles/double-down", "author": {"@type": "Organization", "name": "勝負ラボ（Shoubu Lab）"}, "publisher": {"@type": "Organization", "name": "勝負ラボ（Shoubu Lab）"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BJトレーナー", "item": "https://bj.shoubu-lab.com/"}, {"@type": "ListItem", "position": 2, "name": "解説記事", "item": "https://bj.shoubu-lab.com/articles/"}, {"@type": "ListItem", "position": 3, "name": "ダブルダウン", "item": "https://bj.shoubu-lab.com/articles/double-down"}]}</script>
+<link rel="stylesheet" href="/legal.css">
+<link rel="stylesheet" href="/articles/articles.css">
+<!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
+<script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)shoubu-lab\.com$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-2VF02QTTNV');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2VF02QTTNV';document.head.appendChild(s);})();</script>
+<!-- 外部（収益先）離脱クリック計測。正本＝~/Desktop/claude/tools/oc_shared.js -->
+<script src="/oc.js" defer></script>
+<style>
+
+/* === 勝負ラボ 共通ツールナビ (SL-TOOLS-NAV v1) === */
+.sl-tools{
+  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#eef2ff))));
+  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#8b96c9)));
+  --slt-line:var(--border,var(--line,var(--d-line,#2a3566)));
+  --slt-acc:var(--gold,var(--warn,#ffd23e));
+  margin:32px 0 20px;padding:18px 0 2px;
+  border-top:1px solid var(--slt-line);
+}
+.sl-tools__lead{margin:0 0 12px;padding:0;font-size:16px;font-weight:700;line-height:1.3;color:var(--slt-acc);}
+.sl-tools__list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.sl-tools__list li{margin:0;padding:0;}
+.sl-tools__list li::before{content:none;}
+.sl-tools a,.sl-tools .sl-tools__cur{
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
+  min-height:48px;padding:11px 14px;border-radius:12px;
+  border:1px solid var(--slt-line);background:rgba(0,0,0,.28);
+  color:var(--slt-ink);text-decoration:none;margin:0;
+}
+.sl-tools a:hover{border-color:var(--slt-acc);background:rgba(0,0,0,.45);}
+.sl-tools .sl-tools__cur{border-style:dashed;}
+.sl-tools__t{font-size:16px;font-weight:700;line-height:1.3;}
+.sl-tools__d{font-size:14px;line-height:1.8;color:var(--slt-sub);}
+@media(max-width:420px){.sl-tools__list{grid-template-columns:1fr;}}
+</style>
+</head>
+<body class="art">
+<div class="doc">
+  <nav class="crumb">
+    <span class="brand">勝負ラボ<small>Shoubu Lab</small></span>
+    <span class="sep">/</span><a href="/">BJトレーナー</a><span class="sep">/</span><a href="/articles/">解説記事</a><span class="sep">/</span><span>ダブルダウン</span>
+  </nav>
+  <main class="card">
+    <h1>ブラックジャックのダブルダウンを、期待値の比較で読む</h1>
+    <p class="updated">公開日・最終更新日：2026年11月29日</p>
+    <div class="notice"><b>このページについて</b>：確率の計算を確かめる学習用の解説です。<b>現金・賭け金・賞金・ポイント等は一切扱わず、換金・出金の仕組みもありません。</b>表の数値はすべて計算上のもので、勝つことを保証しません。日本国内で法律の認めていない賭博は犯罪です。当サイトは、賭けを勧めるページではなく、オンラインカジノ等の紹介・誘導も行いません。ギャンブルは依存のリスクを伴います。お困りの場合は、お住まいの都道府県・政令指定都市の精神保健福祉センターなど、公的な相談窓口をご利用ください。</div>
+
+    <p class="lead">ダブルダウンは、賭け金を2倍にして、カードをちょうど1枚だけ引くルールです。<b>1枚引いたあとの期待値が高くなる手だけが、ダブルの対象です。</b>ヒット・スタンド・ダブルの期待値を厳密に比べて、ダブルが得な手と、その得の大きさを洗い出しました。</p>
+    <div class="kpi"><div class="k"><span class="n">0.667</span><span class="l">11 vs 6のダブルの期待値</span></div><div class="k"><span class="n">10%</span><span class="l">ダブルが出るラウンド（乱数・ペア込み）</span></div><div class="k"><span class="n">+1.5%</span><span class="l">ダブルがある卓の差（乱数）</span></div></div>
+    <nav class="toc" aria-label="目次"><p class="tocT">目次</p><ol><li><a href="#h-concl">結論：ダブルは、ハード9〜11とソフト13〜18の一部だけ</a><span class="src">（自前計算）</span></li><li><a href="#h-rule">ダブルダウンの仕組み</a></li><li><a href="#h-which">どの手でダブルするか</a></li><li><a href="#h-size">得は、手によって大きく違う</a></li><li><a href="#h-over">しすぎは、損になる</a></li><li><a href="#h-win">ダブルしても、約4割は負ける</a><span class="src">（自前計算）</span></li><li><a href="#h-total">全体では、平均の損が約1.5ポイント減る</a><span class="src">（自前計算）</span></li><li><a href="#h-how">計算方法と、確かめたこと</a></li><li><a href="#h-limit">この計算の限界</a></li><li><a href="#h-faq">よくある質問</a></li><li><a href="#h-end">まとめと次の一歩</a></li></ol></nav>
+    <h2 id="h-concl">結論：ダブルは、ハード9〜11とソフト13〜18の一部だけ</h2>
+    <ul>
+    <li><b>ダブルが得になるのは、ハード9・10・11と、ソフト13〜18の一部の場面です。</b>ダブルが得になる場面は、無限デッキの厳密計算で、全体の約9%のラウンド（S17・ペアを除く）に来ます。<span class="src">（自前計算）</span></li>
+    <li>1回の得は、手によって大きく違います。最大は11 vs 6の+33%で、10 vs 9は+2.8%、9 vs 3は+2.0%です。<span class="src">（自前計算）</span></li>
+    <li>全体では、ダブルが使える卓のほうが、平均の損が約1.5ポイント小さくなります（乱数・6デッキ・S17）。得の約87％は、ハード11と10です。<span class="src">（自前計算）</span></li>
+    <li>ダブルしても、負けるときは負けます。ダブルした手の約38％は負けて、そのときの損は2倍です。<span class="src">（自前計算）</span></li>
+    </ul>
+    <p class="tnote">※特記のない限り、無限デッキ（札の組合せを考えない）・ディーラーがホールカードを確認する卓・最初の2枚だけでダブルできる卓です。</p>
+
+    <h2 id="h-rule">ダブルダウンの仕組み</h2>
+    <ul>
+    <li class="t">最初の2枚のときに、賭け金を2倍にできます。</li>
+    <li class="t">引けるカードは1枚だけです。そのあとは、スタンドと同じ扱いになります。</li>
+    <li class="t">勝てば2倍の配当、負ければ2倍の損です。引き分けは、元の賭け金が戻ります。</li>
+    </ul>
+    <p><b>ダブルの期待値は、「1枚引いたあとスタンドする」ときの期待値を2倍にしたものです。</b>だから、1枚だけ引いたときに強い手になる確率が高く、ディーラーの上札が弱い手ほど、ダブルが得になります。</p>
+    <p>ダブルは、1枚引いたあとの期待値が高い手のときに、賭け金を2倍にして、その期待値も2倍にする選択です。期待値が低い手でやると、損も2倍になります。</p>
+
+    <h2 id="h-which">どの手でダブルするか</h2>
+    <p><b>ヒット・スタンド・ダブルの期待値を、手と上札の全部で厳密に比べると、ダブルが最善なのは、次のマスです。</b>下の表の黄色（D）が、ダブルです。</p>
+    <div class="legend"><span><i class="cH" style="background:#2f7d5b;color:#fff">H</i>ヒット（もう1枚引く）</span><span><i style="background:#b1463a;color:#fff">S</i>スタンド（引かない）</span><span><i style="background:#c99a3c;color:#241f10">D</i>ダブルダウン</span><span><i style="background:#6f5aa6;color:#fff">P</i>スプリット</span><span><i style="background:#5f6b6a;color:#fff">R</i>サレンダー</span></div>
+    <figure class="tf"><figcaption class="tcap">ハード合計のダブル（D＝ダブル、H＝ヒット、S＝スタンド・S17）（無限デッキの厳密計算・2026年11月29日時点）</figcaption><div class="tablebox fit"><table class="chart"><thead><tr><th scope="col"></th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th><th scope="col">A</th></tr></thead><tbody><tr><th scope="row">ハード8</th><td class="cH">H</td><td class="cH">H</td><td class="cH">H</td><td class="cH">H</td><td class="cH">H</td><td class="cH">H</td><td class="cH">H</td><td class="cH">H</td><td class="cH">H</td><td class="cH">H</td></tr><tr><th scope="row">ハード9</th><td class="cH">H</td><td class="cD">D</td><td class="cD">D</td><td class="cD">D</td><td class="cD">D</td><td class="cH">H</td><td class="cH">H</td><td class="cH">H</td><td class="cH">H</td><td class="cH">H</td></tr><tr><th scope="row">ハード10</th><td class="cD">D</td><td class="cD">D</td><td class="cD">D</td><td class="cD">D</td><td class="cD">D</td><td class="cD">D</td><td class="cD">D</td><td class="cD">D</td><td class="cH">H</td><td class="cH">H</td></tr><tr><th scope="row">ハード11</th><td class="cD">D</td><td class="cD">D</td><td class="cD">D</td><td class="cD">D</td><td class="cD">D</td><td class="cD">D</td><td class="cD">D</td><td class="cD">D</td><td class="cD">D</td><td class="cH">H</td></tr></tbody></table></div></figure>
+    <figure class="tf"><figcaption class="tcap">ソフト合計のダブル（A＋もう1枚・S17）（無限デッキの厳密計算・2026年11月29日時点）</figcaption><div class="tablebox fit"><table class="chart"><thead><tr><th scope="col"></th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th><th scope="col">A</th></tr></thead><tbody><tr><th scope="row">ソフト13（A,2）</th><td class="cH">H</td><td class="cH">H</td><td class="cH">H</td><td class="cH">H</td><td class="cD">D</td><td class="cH">H</td><td class="cH">H</td><td class="cH">H</td><td class="cH">H</td><td class="cH">H</td></tr><tr><th scope="row">ソフト14（A,3）</th><td class="cH">H</td><td class="cH">H</td><td class="cH">H</td><td class="cD">D</td><td class="cD">D</td><td class="cH">H</td><td class="cH">H</td><td class="cH">H</td><td class="cH">H</td><td class="cH">H</td></tr><tr><th scope="row">ソフト15（A,4）</th><td class="cH">H</td><td class="cH">H</td><td class="cH">H</td><td class="cD">D</td><td class="cD">D</td><td class="cH">H</td><td class="cH">H</td><td class="cH">H</td><td class="cH">H</td><td class="cH">H</td></tr><tr><th scope="row">ソフト16（A,5）</th><td class="cH">H</td><td class="cH">H</td><td class="cD">D</td><td class="cD">D</td><td class="cD">D</td><td class="cH">H</td><td class="cH">H</td><td class="cH">H</td><td class="cH">H</td><td class="cH">H</td></tr><tr><th scope="row">ソフト17（A,6）</th><td class="cH">H</td><td class="cD">D</td><td class="cD">D</td><td class="cD">D</td><td class="cD">D</td><td class="cH">H</td><td class="cH">H</td><td class="cH">H</td><td class="cH">H</td><td class="cH">H</td></tr><tr><th scope="row">ソフト18（A,7）</th><td class="cS">S</td><td class="cD">D</td><td class="cD">D</td><td class="cD">D</td><td class="cD">D</td><td class="cS">S</td><td class="cS">S</td><td class="cH">H</td><td class="cH">H</td><td class="cH">H</td></tr><tr><th scope="row">ソフト19（A,8）</th><td class="cS">S</td><td class="cS">S</td><td class="cS">S</td><td class="cS">S</td><td class="cS">S</td><td class="cS">S</td><td class="cS">S</td><td class="cS">S</td><td class="cS">S</td><td class="cS">S</td></tr></tbody></table></div></figure>
+    <ul>
+    <li>ハード11は、上札2〜10のすべてでダブルです。A（S17）だけは、ヒットです（H17なら、ダブルとヒットがほぼ同じで、ダブルが少し上です）。<span class="src">（自前計算）</span></li>
+    <li>ハード10は上札2〜9、ハード9は上札3〜6です。ハード8は、ダブルになるマスがありません。<span class="src">（自前計算）</span></li>
+    <li>ソフト合計は、大きいほど、ダブルになる上札が広がります（S17・無限デッキ）。ソフト13（A,2）は上札6だけ、ソフト14・15は5〜6、ソフト16は4〜6、ソフト17・18は3〜6です。ディーラーが弱いときだけ、ダブルになります。<span class="src">（自前計算）</span></li>
+    <li>本アプリの6デッキ・S17の表と比べると、ハード5〜11とソフト13〜19の140マスのうち、138マスで、ダブルの有無が一致しました。食い違った2マスは、ソフト13 vs 5・ソフト15 vs 4で、無限デッキではヒットがわずかに上、6デッキの表ではダブルです。<span class="src">（自前計算）</span></li>
+    </ul>
+
+    <h2 id="h-size">得は、手によって大きく違う</h2>
+    <figure class="tf"><figcaption class="tcap">代表的な手の、ヒット／スタンドの最善とダブルの期待値（賭け金1あたり・無限デッキ・ディーラーBJなし確認後）（厳密計算・2026年11月29日時点）</figcaption><div class="tablebox"><table class="dt"><thead><tr><th scope="col">手</th><th scope="col">最善（ヒットかスタンド）</th><th scope="col">ダブル</th><th scope="col">S17の判定</th><th scope="col">H17の判定</th></tr></thead><tbody><tr><th scope="row">11 vs 6</th><td>+0.334</td><td class="hl">+0.667</td><td><b>ダブル</b>（+33.4pt）</td><td><b>ダブル</b>（+33.2pt）</td></tr><tr><th scope="row">11 vs 10</th><td>+0.119</td><td class="hl">+0.180</td><td><b>ダブル</b>（+6.0pt）</td><td><b>ダブル</b>（+6.0pt）</td></tr><tr><th scope="row">11 vs A</th><td>+0.143</td><td class="hl">+0.109</td><td>ヒット（−3.4pt）</td><td><b>ダブル</b>（+0.1pt）</td></tr><tr><th scope="row">10 vs 9</th><td>+0.117</td><td class="hl">+0.144</td><td><b>ダブル</b>（+2.8pt）</td><td><b>ダブル</b>（+2.8pt）</td></tr><tr><th scope="row">10 vs 10</th><td>+0.025</td><td class="hl">−0.009</td><td>ヒット（−3.4pt）</td><td>ヒット（−3.4pt）</td></tr><tr><th scope="row">9 vs 3</th><td>+0.101</td><td class="hl">+0.121</td><td><b>ダブル</b>（+2.0pt）</td><td><b>ダブル</b>（+1.9pt）</td></tr><tr><th scope="row">9 vs 2</th><td>+0.074</td><td class="hl">+0.061</td><td>ヒット（−1.3pt）</td><td>ヒット（−1.3pt）</td></tr><tr><th scope="row">A,6（ソフト17）vs 6</th><td>+0.128</td><td class="hl">+0.256</td><td><b>ダブル</b>（+12.8pt）</td><td><b>ダブル</b>（+12.5pt）</td></tr><tr><th scope="row">A,7（ソフト18）vs 3</th><td>+0.148</td><td class="hl">+0.178</td><td><b>ダブル</b>（+2.9pt）</td><td><b>ダブル</b>（+3.5pt）</td></tr><tr><th scope="row">A,7（ソフト18）vs 2</th><td>+0.122</td><td class="hl">+0.120</td><td>スタンド（−0.2pt）</td><td><b>ダブル</b>（+0.4pt）</td></tr></tbody></table></div><p class="tnote">※ダブルの期待値は「最初の賭け金1」に対する値で、賭け金を2にして勝敗を2倍で数えています。pt＝ダブルと「ヒットかスタンドの良いほう」の差で、プラスならダブルが得、マイナスなら続けるほうが得です。</p></figure>
+    <figure class="fg"><p class="cap">ダブルが得になる幅（ダブルと、ヒットかスタンドの良いほうの差・賭け金1に対して・S17・目盛りは34%まで）（厳密計算・2026年11月29日時点）</p><div class="br"><span class="bl">11 vs 6</span><span class="bt"><i class="" style="width:98.14%"></i></span><span class="bv">+33.4%</span></div><div class="br"><span class="bl">A,6 vs 6</span><span class="bt"><i class="" style="width:37.66%"></i></span><span class="bv">+12.8%</span></div><div class="br"><span class="bl">A,5 vs 6</span><span class="bt"><i class="" style="width:23.80%"></i></span><span class="bv">+8.1%</span></div><div class="br"><span class="bl">11 vs 10</span><span class="bt"><i class="" style="width:17.71%"></i></span><span class="bv">+6.0%</span></div><div class="br"><span class="bl">10 vs 9</span><span class="bt"><i class="dim" style="width:8.18%"></i></span><span class="bv">+2.8%</span></div><div class="br"><span class="bl">9 vs 3</span><span class="bt"><i class="dim" style="width:5.75%"></i></span><span class="bv">+2.0%</span></div><figcaption>最大は11 vs 6の約33%です。ダブルが得な手でも、10 vs 9は約2.8%、9 vs 3は約2.0%と、差はずっと小さくなります。</figcaption></figure>
+    <ul>
+    <li>11 vs 6は、ダブルの期待値が+0.667（賭け金1あたり）で、ヒットの+0.334の約2倍です。ディーラーが6で、バーストしやすいからです。<span class="src">（自前計算）</span></li>
+    <li>10 vs 9は、ヒットの+0.117に対して、ダブルは+0.144です。差は2.8%しかありません。<span class="src">（自前計算）</span></li>
+    <li>ソフト17（A,6）vs 6は、ダブルが+0.256で、ヒットの+0.128の2倍です。ソフト18（A,7）vs 3は、ダブルが+0.178と、スタンドの+0.148より2.9%上です。<span class="src">（自前計算）</span></li>
+    <li>H17では、11 vs Aがダブルになります（差は+0.07%と、ほぼ同じです）。ソフト18 vs 2も、H17ではダブルが+0.4%上です。<span class="src">（自前計算）</span></li>
+    </ul>
+    <a class="cta" href="/">ダブルの判断を、練習で確かめる<small>BJトレーナーの「ストラテジー」でダブル（D）を選びます（仮想チップ・無料）</small></a>
+
+    <h2 id="h-over">しすぎは、損になる</h2>
+    <p>「強そうだから倍にする」は、間違いです。ヒットやスタンドのほうが期待値の高い手をダブルすると、損になります。</p>
+    <figure class="fg"><p class="cap">ダブルしてはいけない手を、ダブルしたときの1回あたりの損（賭け金1に対して・S17・目盛りは19%まで）（厳密計算・2026年11月29日時点）</p><div class="br"><span class="bl">12 vs 6</span><span class="bt"><i class="neg" style="width:98.61%"></i></span><span class="bv">18.7%</span></div><div class="br"><span class="bl">10 vs A</span><span class="bt"><i class="neg" style="width:50.26%"></i></span><span class="bv">9.5%</span></div><div class="br"><span class="bl">9 vs 7</span><span class="bt"><i class="neg" style="width:35.59%"></i></span><span class="bv">6.8%</span></div><div class="br"><span class="bl">8 vs 5</span><span class="bt"><i class="neg" style="width:35.45%"></i></span><span class="bv">6.7%</span></div><div class="br"><span class="bl">10 vs 10</span><span class="bt"><i class="dim" style="width:17.88%"></i></span><span class="bv">3.4%</span></div><div class="br"><span class="bl">11 vs A（S17）</span><span class="bt"><i class="dim" style="width:17.86%"></i></span><span class="bv">3.4%</span></div><figcaption>12 vs 6は、ダブルが−0.341、スタンドは−0.154です。弱い手を倍にしても、勝てる手にはなりません。</figcaption></figure>
+    <ul>
+    <li>12 vs 6は、ダブルで18.7%の損です。12は、10を引く（約31％）とバーストして、2倍の−2を失います。<span class="src">（自前計算）</span></li>
+    <li>10 vs Aは、ダブルが−0.014で、ヒットの+0.081より9.5%悪くなります。ダブルは負けも2倍になるため、上札がAのようなディーラーが強いときは、倍にした分だけ損が膨らみます。<span class="src">（自前計算）</span></li>
+    <li>9 vs 7、8 vs 5は、どちらも約6〜7%の損です。「合計が小さい＝ダブル」ではありません。<span class="src">（自前計算）</span></li>
+    </ul>
+
+    <h2 id="h-win">ダブルしても、約38％は負ける</h2>
+    <p>ダブルは、平均で得な手だけです。けれども、勝つのは約55％で、負けるのは約38％あります。</p>
+    <figure class="tf"><figcaption class="tcap">ダブルした手の結果（本アプリのエンジン・6デッキ・S17・賭け金は2倍で数えた割合）（自前の乱数・2026年11月29日時点）</figcaption><div class="tablebox"><table class="dt"><thead><tr><th scope="col">最初の合計</th><th scope="col">ラウンドに占める割合</th><th scope="col">勝つ</th><th scope="col">負ける</th><th scope="col">引き分け</th><th scope="col">1手の平均（最初の賭け金1あたり）</th></tr></thead><tbody><tr><th scope="row">ハード11</th><td>4.61%</td><td>56.4%</td><td>36.4%</td><td>7.1%</td><td class="hl">+0.400</td></tr><tr><th scope="row">ハード10</th><td>2.44%</td><td>56.4%</td><td>36.0%</td><td>7.5%</td><td class="hl">+0.408</td></tr><tr><th scope="row">ハード9</th><td>1.23%</td><td>52.6%</td><td>40.9%</td><td>6.5%</td><td class="hl">+0.233</td></tr><tr><th scope="row">ソフト18</th><td>0.40%</td><td>53.3%</td><td>39.3%</td><td>7.4%</td><td class="hl">+0.279</td></tr><tr><th scope="row">ソフト17</th><td>0.40%</td><td>50.1%</td><td>42.1%</td><td>7.8%</td><td class="hl">+0.159</td></tr><tr><th scope="row">全部のダブル</th><td>10.40%</td><td>55.1%</td><td>37.9%</td><td>7.0%</td><td class="hl">+0.345</td></tr></tbody></table></div><p class="tnote">※ラウンドに占める割合＝ダブルをした手の数÷ラウンド数です（スプリット後のダブル、5,5の10としてのダブルを含む）。ラウンド数は300百万（2シードの合計）。「1手の平均」は、勝ち＋2、負け−2、引き分け0を、最初の賭け金1あたりにした値です。</p></figure>
+    <ul>
+    <li>ハード11は、勝つ56%・負ける36%です。1手の平均は、最初の賭け金1あたり+0.40です。<span class="src">（自前計算）</span></li>
+    <li>ソフト17は、勝つ50%・負ける42%です。1手の平均は+0.16で、ハード11より小さくなります。<span class="src">（自前計算）</span></li>
+    <li>負けは、賭け金2を失います。大きな損と大きな得の幅が、ダブルのたびに広がります。平均がプラスでも、1回ごとの結果は、大きくぶれます。<span class="src">（自前計算）</span></li>
+    </ul>
+
+    <h2 id="h-total">全体では、平均の損が約1.5ポイント減る</h2>
+    <p>ダブルが出るラウンドは、約10%です。1回の得は大きくても、全体にすると、平均の損を約1.5ポイント小さくする程度です。</p>
+    <figure class="tf"><figcaption class="tcap">ダブルダウンが使えない卓と、使える卓の平均の差（1ラウンドあたり・賭け金1に対して）（自前・2026年11月29日時点）</figcaption><div class="tablebox"><table class="dt"><thead><tr><th scope="col">方法</th><th scope="col">S17</th><th scope="col">H17</th></tr></thead><tbody><tr><th scope="row">厳密計算（無限デッキ・ペアを除く）</th><td class="hl">+1.27%</td><td>+1.28%</td></tr><tr><th scope="row">乱数（6デッキ・本アプリの表・ペアも含む）</th><td class="hl">+1.52%（±0.01）</td><td>—</td></tr></tbody></table></div><p class="tnote">※乱数は、表どおりに打つ場合（平均 −0.43%・±0.01）と、ダブルの場面をヒット（表がDsならスタンド）に置き換えた場合（平均 −1.95%・±0.01）の差です。サレンダーは両方とも使っていません。（±）は標準誤差です。</p></figure>
+    <figure class="fg"><p class="cap">ダブルの得の内訳（1ラウンドあたり・S17・ペアを除く・目盛りは0.8ポイントまで）（厳密計算・2026年11月29日時点）</p><div class="br"><span class="bl">ハード11</span><span class="bt"><i class="" style="width:90.90%"></i></span><span class="bv">+0.73%</span></div><div class="br"><span class="bl">ハード10</span><span class="bt"><i class="" style="width:48.00%"></i></span><span class="bv">+0.38%</span></div><div class="br"><span class="bl">ハード9</span><span class="bt"><i class="dim" style="width:9.51%"></i></span><span class="bv">+0.08%</span></div><div class="br"><span class="bl">ソフト13〜19の全部</span><span class="bt"><i class="dim" style="width:10.34%"></i></span><span class="bv">+0.08%</span></div><figcaption>得の約87％は、ハード11と10です。</figcaption></figure>
+    <ul>
+    <li>厳密計算は、ペア（5,5、4,4など）とスプリット後のダブルを含みません。乱数は含むので、1.52ポイントと1.27ポイントの差は、その分と、6デッキの影響です。<span class="src">（自前計算）</span></li>
+    <li>ハード11と10の得だけで、厳密計算の約87％です。ソフトの得は、あわせても0.08ポイントで、小さいです。<span class="src">（自前計算）</span></li>
+    <li>表どおりの平均の損は、サレンダーなしで0.43%（6デッキ・S17）です。ダブルを使わないと、約1.95%まで悪くなります。ダブルがあると、平均の損は約4.6分の1になります。<span class="src">（自前計算）</span></li>
+    </ul>
+
+    <h2 id="h-how">計算方法と、確かめたこと</h2>
+    <h3>1｜厳密計算</h3>
+    <p>無限デッキで、ディーラーの最終結果の確率（ブラックジャックでないと確認した後）を、組合せの再帰で出しました。プレイヤーは、最初の2枚でヒット・スタンド・ダブルを選び、3枚目以降は、ヒットかスタンドを最善に選び続ける前提です。ダブルの期待値は、1枚引いたあとのスタンドの期待値を2倍にしています（バーストなら−2）。</p>
+    <h3>2｜表との照合</h3>
+    <p>本アプリの6デッキ・S17の表と、140マスで比べて、138マスが一致しました（食い違いは、無限デッキと6デッキの違いによるものです）。</p>
+    <h3>3｜乱数による照合</h3>
+    <p>本アプリのエンジンで、表どおりに150百万ラウンド×2シード回しました。比べるために、ダブルの場面をヒット（表がDsならスタンド）に置き換えて、同じだけ回しました。</p>
+    <p>Wizard of Oddsとの違い：2026年11月29日に、Wizard of Oddsのブラックジャックのページを開きました。このページ上では、ダブルの制限（ハード9〜11だけ、10〜11だけ、など）の一覧と、ダブルの価値（ダブルがない卓との差）の数字を、確認できませんでした（同サイトには、ルールの効果を扱う別のページがあります）。Wikipediaには、ダブルの制限が平均の損に与える影響（約0.1〜0.2ポイント）が載っていますが、手ごとの期待値はありません。日本語の解説（gaming.net）には、ダブルの期待値の数字がありません。この記事は、手ごとの期待値、1回の得、しすぎの損、全体への寄与を足しています。</p>
+    <ul>
+    <li><span style="overflow-wrap:anywhere">https://wizardofodds.com/games/blackjack/</span></li>
+    <li><span style="overflow-wrap:anywhere">https://en.wikipedia.org/wiki/Blackjack</span></li>
+    <li><span style="overflow-wrap:anywhere">https://www.gaming.net/ja/the-mathematics-of-blackjack-when-to-hit-stand-split-or-double-down/</span></li>
+    </ul>
+
+    <h2 id="h-limit">この計算の限界</h2>
+    <ul>
+    <li>無限デッキの厳密計算です。実際の6デッキでは、手に含まれる札の組合せで、期待値が少し変わります。境目の（ソフト13 vs 5など）は、判断が変わることがあります。<span class="src">（自前計算）</span></li>
+    <li>ペア（5,5、2,2など）は、厳密計算に含めていません。スプリットとの比較も、この記事では扱いません。<span class="src">（自前計算）</span></li>
+    <li>ダブルの制限がある卓（ハード9〜11だけ、10〜11だけ）や、スプリット後にダブルできない卓は、扱っていません。本アプリの表は、どのマスでも2枚でダブルできる前提です。<span class="src">（自前計算）</span></li>
+    <li>「ダブルを使わない」乱数は、表のDをヒット、Dsをスタンドに置き換えただけです。ダブルが使えない卓での最善の打ち方とは、少し違う可能性があります。</li>
+    <li><b>これは、確率の仕組みを知るための解説で、賭けを勧めるものではありません。</b>ダブルがあっても、平均の収支はマイナスです。</li>
+    </ul>
+
+    <h2 id="h-faq">よくある質問</h2>
+    <details class="q" open><summary>ダブルダウンは、どんなときにするのが正解ですか？</summary><p>S17の卓では、ハード11（上札A以外）、ハード10（上札2〜9）、ハード9（上札3〜6）と、ソフト13〜18の一部（上札3〜6が中心）です。11 vs 6が、いちばん得が大きい手です。</p></details><details class="q" open><summary>ダブルしたら、勝てるようになりますか？</summary><p>なりません。ダブルした手でも、約38％は負けます。ダブルが使えると、平均の損が約1.5ポイント減るだけで、表どおりに打っても、平均はマイナスです。</p></details><details class="q" open><summary>ハード8は、ダブルしないのですか？</summary><p>8 vs 5は、ダブルが+0.004で、ヒットの+0.071より約6.7％悪くなります。S17の表では、ハード8はダブルしません。</p></details><details class="q" open><summary>11 vs Aは、ダブルですか？</summary><p>S17の卓ではヒットです（ヒットが+0.143、ダブルが+0.109）。H17の卓では、ほぼ同じで、ダブルがわずかに上です（ヒット+0.103・ダブル+0.103）。</p></details><details class="q" open><summary>ダブルは、2枚のときしかできませんか？</summary><p>はい。最初の2枚のときだけです。3枚目以降は、ヒットかスタンドです。表のDは、ダブルできないときは、ヒット（Dsはスタンド）にします。</p></details>
+
+    <h2 id="h-end">まとめと次の一歩</h2>
+    <ul>
+    <li>ダブルは、1枚引いて強くなりやすい手と、ディーラーが弱い上札のときだけです。ハード11・10・9と、ソフト13〜18の一部です。<span class="src">（自前計算）</span></li>
+    <li>1回の得は、11 vs 6で約33%、10 vs 9では約2.8%と、手によって大きく違います。<span class="src">（自前計算）</span></li>
+    <li>全体では、ダブルが平均の損を約1.5ポイント減らします。しすぎは、12 vs 6で18.7%などの損です。<span class="src">（自前計算）</span></li>
+    </ul>
+    <p>次の1アクションは、<a href="/">BJトレーナー</a>で、ハード9・10・11を、上札2〜Aの全部で解くことです。やめどきの判断は、<a href="/articles/surrender">サレンダーの記事</a>で確かめられます。</p>
+    <div class="related"><b>あわせて読む</b>
+      <a href="/articles/basic-strategy">ベーシックストラテジー表を、ディーラーのバースト率から読む</a>
+      <a href="/articles/surrender">ブラックジャックのサレンダー：するのは15対10と16対9・10・Aだけ</a>
+      <a href="/articles/insurance-bet">ブラックジャックのインシュランスは損：6デッキで−7.4%</a>
+      <a href="/articles/number-of-decks">ブラックジャックのデッキ数：1デッキと8デッキで平均の収支は約0.6ポイント違う</a>
+      <a href="/articles/">解説記事の一覧</a>
+    </div>
+
+  </main>
+<!-- SL-TOOLS-NAV v1 -->
+<nav class="sl-tools" aria-label="勝負ラボのツール">
+  <p class="sl-tools__lead">勝負ラボのツール</p>
+  <ul class="sl-tools__list">
+  <li><a href="https://shoubu-lab.com/" data-sl="gto"><span class="sl-tools__t">GTO Coach</span><span class="sl-tools__d">ポーカーの正解手を全ストリートで練習</span></a></li>
+  <li><a href="https://rule.shoubu-lab.com/" data-sl="rules"><span class="sl-tools__t">ポーカー ルール入門</span><span class="sl-tools__d">役・進行・用語をゼロから対人デビューまで</span></a></li>
+  <li><span class="sl-tools__cur" aria-current="page"><span class="sl-tools__t">ブラックジャック</span><span class="sl-tools__d">ベーシックストラテジー＆カウンティング（いまここ）</span></span></li>
+  <li><a href="https://shoubu-lab.com/betting/" data-sl="betting"><span class="sl-tools__t">ベッティングシステム</span><span class="sl-tools__d">マーチンゲール法ほか5法の破綻を実測</span></a></li>
+  <li><a href="https://shoubu-lab.com/edge/" data-sl="edge"><span class="sl-tools__t">還元率ランキング</span><span class="sl-tools__d">控除率・期待値・ケリー基準の計算機</span></a></li>
+  <li><a href="https://shoubu-lab.com/koei/" data-sl="koei"><span class="sl-tools__t">公営競技の資金管理</span><span class="sl-tools__d">競馬・競艇で同じ手法を検証する</span></a></li>
+  <li><a href="https://shoubu-lab.com/hall/" data-sl="hall"><span class="sl-tools__t">ホールデータラボ</span><span class="sl-tools__d">城南8店の実測値と、外れた検証記録</span></a></li>
+  </ul>
+</nav>
+<script>
+/* SL-TOOLS-NAV v1: ツール間の回遊をGA4に送る */
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('.sl-tools a[data-sl]'):null;
+  if(!a||typeof window.gtag!=='function')return;
+  window.gtag('event','tool_nav_click',{tool:a.getAttribute('data-sl'),from_host:location.hostname,link_url:a.href});
+},true);
+</script>
+  <footer class="pagefoot">
+    <a href="/">BJトレーナー</a>
+    <a href="/articles/">解説記事</a>
+    <a href="/privacy">プライバシーポリシー</a>
+    <a href="/disclaimer">免責事項</a>
+    <a href="/operator">運営者情報</a>
+    <a href="/contact">お問い合わせ</a>
+    <span class="cw">© 2026 勝負ラボ（Shoubu Lab）</span>
+  </footer>
+</div>
+</body>
+</html>

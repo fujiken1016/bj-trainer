@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ブラックジャックのデッキ数｜1デッキと8デッキで平均の収支は約0.6ポイント違う</title>
+<meta name="description" content="ブラックジャックのデッキ数ごとの平均の収支を計算。S17で1デッキ+0.13%、2デッキ−0.19%、6デッキ−0.42%、8デッキ−0.43%。理由はブラックジャック・バースト・ダブル。学習用で、勝つ保証はありません。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://bj.shoubu-lab.com/articles/number-of-decks">
+<meta name="theme-color" content="#123a2e">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ブラックジャックのデッキ数｜1デッキと8デッキで平均の収支は約0.6ポイント違う">
+<meta property="og:description" content="ブラックジャックのデッキ数ごとの平均の収支を計算。S17で1デッキ+0.13%、2デッキ−0.19%、6デッキ−0.42%、8デッキ−0.43%。理由はブラックジャック・バースト・ダブル。学習用で、勝つ保証はありません。">
+<meta property="og:url" content="https://bj.shoubu-lab.com/articles/number-of-decks">
+<meta property="og:site_name" content="勝負ラボ">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://bj.shoubu-lab.com/articles/og_number-of-decks.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://bj.shoubu-lab.com/articles/og_number-of-decks.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ブラックジャックのデッキ数｜1デッキと8デッキで平均の収支は約0.6ポイント違う", "description": "ブラックジャックのデッキ数ごとの平均の収支を計算。S17で1デッキ+0.13%、2デッキ−0.19%、6デッキ−0.42%、8デッキ−0.43%。理由はブラックジャック・バースト・ダブル。学習用で、勝つ保証はありません。", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "inLanguage": "ja", "image": "https://bj.shoubu-lab.com/articles/og_number-of-decks.jpg", "mainEntityOfPage": "https://bj.shoubu-lab.com/articles/number-of-decks", "author": {"@type": "Organization", "name": "勝負ラボ（Shoubu Lab）"}, "publisher": {"@type": "Organization", "name": "勝負ラボ（Shoubu Lab）"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BJトレーナー", "item": "https://bj.shoubu-lab.com/"}, {"@type": "ListItem", "position": 2, "name": "解説記事", "item": "https://bj.shoubu-lab.com/articles/"}, {"@type": "ListItem", "position": 3, "name": "デッキ数", "item": "https://bj.shoubu-lab.com/articles/number-of-decks"}]}</script>
+<link rel="stylesheet" href="/legal.css">
+<link rel="stylesheet" href="/articles/articles.css">
+<!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
+<script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)shoubu-lab\.com$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-2VF02QTTNV');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2VF02QTTNV';document.head.appendChild(s);})();</script>
+<!-- 外部（収益先）離脱クリック計測。正本＝~/Desktop/claude/tools/oc_shared.js -->
+<script src="/oc.js" defer></script>
+<style>
+
+/* === 勝負ラボ 共通ツールナビ (SL-TOOLS-NAV v1) === */
+.sl-tools{
+  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#eef2ff))));
+  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#8b96c9)));
+  --slt-line:var(--border,var(--line,var(--d-line,#2a3566)));
+  --slt-acc:var(--gold,var(--warn,#ffd23e));
+  margin:32px 0 20px;padding:18px 0 2px;
+  border-top:1px solid var(--slt-line);
+}
+.sl-tools__lead{margin:0 0 12px;padding:0;font-size:16px;font-weight:700;line-height:1.3;color:var(--slt-acc);}
+.sl-tools__list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.sl-tools__list li{margin:0;padding:0;}
+.sl-tools__list li::before{content:none;}
+.sl-tools a,.sl-tools .sl-tools__cur{
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
+  min-height:48px;padding:11px 14px;border-radius:12px;
+  border:1px solid var(--slt-line);background:rgba(0,0,0,.28);
+  color:var(--slt-ink);text-decoration:none;margin:0;
+}
+.sl-tools a:hover{border-color:var(--slt-acc);background:rgba(0,0,0,.45);}
+.sl-tools .sl-tools__cur{border-style:dashed;}
+.sl-tools__t{font-size:16px;font-weight:700;line-height:1.3;}
+.sl-tools__d{font-size:14px;line-height:1.8;color:var(--slt-sub);}
+@media(max-width:420px){.sl-tools__list{grid-template-columns:1fr;}}
+</style>
+</head>
+<body class="art">
+<div class="doc">
+  <nav class="crumb">
+    <span class="brand">勝負ラボ<small>Shoubu Lab</small></span>
+    <span class="sep">/</span><a href="/">BJトレーナー</a><span class="sep">/</span><a href="/articles/">解説記事</a><span class="sep">/</span><span>デッキ数</span>
+  </nav>
+  <main class="card">
+    <h1>ブラックジャックのデッキ数を、平均の収支で読む</h1>
+    <p class="updated">公開日・最終更新日：2026年11月29日</p>
+    <div class="notice"><b>このページについて</b>：確率の計算を確かめる学習用の解説です。<b>現金・賭け金・賞金・ポイント等は一切扱わず、換金・出金の仕組みもありません。</b>表の数値はすべて計算上のもので、勝つことを保証しません。日本国内で法律の認めていない賭博は犯罪です。当サイトは、賭けを勧めるページではなく、オンラインカジノ等の紹介・誘導も行いません。ギャンブルは依存のリスクを伴います。お困りの場合は、お住まいの都道府県・政令指定都市の精神保健福祉センターなど、公的な相談窓口をご利用ください。</div>
+
+    <p class="lead">ブラックジャックは、デッキ数が少ないほど、プレイヤーの平均の収支が良くなります。<b>1デッキと8デッキでは、平均の収支が約0.56ポイント違い、いちばん大きく変わるのは、1デッキから2デッキです。</b>デッキ数ごとに、表どおりに打ったときの平均の収支を、乱数で数えました。</p>
+    <div class="kpi"><div class="k"><span class="n">+0.13%</span><span class="l">1デッキの平均の収支（S17）</span></div><div class="k"><span class="n">−0.42%</span><span class="l">6デッキの平均の収支（S17）</span></div><div class="k"><span class="n">+0.24%</span><span class="l">2デッキと8デッキの差</span></div></div>
+    <nav class="toc" aria-label="目次"><p class="tocT">目次</p><ol><li><a href="#h-concl">結論：デッキが少ないほど、収支は良い</a></li><li><a href="#h-table">デッキ数ごとの、平均の収支</a></li><li><a href="#h-woo">外部の数字との照合</a></li><li><a href="#h-why">なぜ、少ないほど有利なのか</a></li><li><a href="#h-dbl">ダブルの回数も、少し増える</a></li><li><a href="#h-h17">ソフト17のルールと、デッキ数</a><span class="src">（自前計算）</span></li><li><a href="#h-real">1デッキの卓は、本当に有利か</a><span class="src">（自前計算）</span></li><li><a href="#h-how">計算方法と、確かめたこと</a></li><li><a href="#h-limit">この計算の限界</a></li><li><a href="#h-faq">よくある質問</a></li><li><a href="#h-end">まとめと次の一歩</a></li></ol></nav>
+    <h2 id="h-concl">結論：デッキが少ないほど、収支は良い</h2>
+    <ul>
+    <li><b>S17で、表どおりに打ったときの平均の収支は、1デッキで+0.13%、2デッキで−0.19%、6デッキで−0.42%、8デッキで−0.43%です。</b>（サレンダーなし・毎回新しく混ぜた靴・マイナスが損）<span class="src">（自前計算）</span></li>
+    <li>8デッキに比べて、1デッキは0.56ポイント、2デッキは0.24ポイント、4デッキは0.08ポイント有利です。4デッキ以降は、差が小さくなります。<span class="src">（自前計算）</span></li>
+    <li>寄与の候補は、自分のブラックジャックが少し増える、ダブルの回数が少し増える、ディーラーのバーストが全体で少し増える、の3つです（数字は、下で数えました）。<span class="src">（自前計算）</span></li>
+    <li>この理想的なルール（S17・ブラックジャックは3:2・サレンダーなし）では、1デッキだけ、平均がわずかにプラスです。けれども、H17にすると−0.05%で、ほぼゼロです。デッキが少ない卓は、ブラックジャックの配当や、ダブル・スプリットの制限が厳しいことが多く、その効果で損になります。<span class="src">（自前計算）</span></li>
+    </ul>
+    <p class="tnote">※特記のない限り、ディーラーがホールカードを確認する卓・S17・最初の2枚でダブルできる卓・ブラックジャックの配当は3:2・サレンダーなしです。</p>
+
+    <h2 id="h-table">デッキ数ごとの、平均の収支</h2>
+    <figure class="tf"><figcaption class="tcap">デッキ数ごとの、表どおりに打ったときの平均の収支（賭け金1に対して・マイナスが損・毎回新しく混ぜた靴・サレンダーなし）（自前の乱数・2026年11月29日時点）</figcaption><div class="tablebox"><table class="dt"><thead><tr><th scope="col">デッキ数</th><th scope="col">S17</th><th scope="col">H17</th><th scope="col">S17の、8デッキとの差</th></tr></thead><tbody><tr><th scope="row">1デッキ</th><td class="hl">+0.13%（±0.008）</td><td>−0.05%（±0.008）</td><td>+0.56%（±0.012）</td></tr><tr><th scope="row">2デッキ</th><td class="hl">−0.19%（±0.008）</td><td>−0.41%（±0.008）</td><td>+0.24%（±0.012）</td></tr><tr><th scope="row">4デッキ</th><td class="hl">−0.35%（±0.008）</td><td>−0.57%（±0.008）</td><td>+0.08%（±0.012）</td></tr><tr><th scope="row">6デッキ</th><td class="hl">−0.42%（±0.008）</td><td>−0.63%（±0.008）</td><td>+0.01%（±0.012）</td></tr><tr><th scope="row">8デッキ</th><td class="hl">−0.43%（±0.008）</td><td>−0.66%（±0.008）</td><td>（基準）</td></tr></tbody></table></div><p class="tnote">※平均の収支＝1ラウンドあたりに平均して増減する賭け金の割合です（−0.43%＝賭け金100に対して平均0.43を失う）。ラウンド数は各200百万（8デッキ基準の差は、2つの乱数の標準誤差を合成）。（±）は標準誤差です。ルール：ディーラーはホールカードを確認・最初の2枚でダブル可・スプリット後のダブル可・スプリットは最大4手・Aの再スプリットなし・サレンダーなし。1・2デッキは、本アプリの1デッキ・2デッキ用の表、4・6・8デッキは、4〜8デッキ用の表で打ちました。</p></figure>
+    <figure class="fg"><p class="cap">S17の、平均の収支（目盛りは±0.5%・赤が損、緑が得）（自前の乱数・2026年11月29日時点）</p><div class="br"><span class="bl">1デッキ</span><span class="bt"><i class="pos" style="width:25.86%"></i></span><span class="bv">+0.13%</span></div><div class="br"><span class="bl">2デッキ</span><span class="bt"><i class="dim" style="width:38.43%"></i></span><span class="bv">−0.19%</span></div><div class="br"><span class="bl">4デッキ</span><span class="bt"><i class="dim" style="width:70.21%"></i></span><span class="bv">−0.35%</span></div><div class="br"><span class="bl">6デッキ</span><span class="bt"><i class="neg" style="width:83.74%"></i></span><span class="bv">−0.42%</span></div><div class="br"><span class="bl">8デッキ</span><span class="bt"><i class="dim" style="width:86.29%"></i></span><span class="bv">−0.43%</span></div><figcaption>1デッキから2デッキへの変化が最も大きく、4デッキ以降は、ほとんど変わりません。</figcaption></figure>
+    <ul>
+    <li>1デッキは+0.13%、2デッキは−0.19%で、差は0.32ポイントです。<span class="src">（自前計算）</span></li>
+    <li>2デッキから4デッキは0.16ポイント、4デッキから6デッキは0.07ポイント、6デッキから8デッキは0.01ポイントです。<span class="src">（自前計算）</span></li>
+    </ul>
+    <h2 id="h-woo">外部の数字との照合</h2>
+    <p>Wizard of Oddsの「8デッキとの差」と比べると、次のとおりです。Wikipediaの表（1デッキ0.16%、2デッキ0.46%、4デッキ0.60%、6デッキ0.64%、8デッキ0.66%）は、別のルールを前提にした絶対値なので、符号や大きさを直接比べません。8デッキとの差にすると、0.50・0.20・0.06・0.02で、Wizard of Oddsとほぼ同じです。1・2デッキは、この記事の乱数のほうが、0.05〜0.08ポイント大きく出ました（4デッキ以降は、誤差の範囲に近い値です）。原因は特定していません。</p>
+    <figure class="tf"><figcaption class="tcap">Wizard of Oddsの「8デッキとの差」と、この記事の乱数の比較（S17・プレイヤーの得・ポイント）（Wizard of Odds と自前の乱数・2026年11月29日時点）</figcaption><div class="tablebox"><table class="dt"><thead><tr><th scope="col">デッキ数</th><th scope="col">Wizard of Odds</th><th scope="col">この記事の乱数</th></tr></thead><tbody><tr><th scope="row">1デッキ</th><td>+0.48</td><td class="hl">+0.56（±0.012）</td></tr><tr><th scope="row">2デッキ</th><td>+0.19</td><td class="hl">+0.24（±0.012）</td></tr><tr><th scope="row">4デッキ</th><td>+0.06</td><td class="hl">+0.08（±0.012）</td></tr><tr><th scope="row">6デッキ</th><td>+0.02</td><td class="hl">+0.01（±0.012）</td></tr></tbody></table></div><p class="tnote">※Wizard of Oddsの数字は、「8デッキ・S17・ダブル後スプリット可」を基準にした、各ルールの効果です（2026年11月29日に確認）。比べる条件（スプリット回数、Aの再スプリットなど）は、細かく同じではありません。</p></figure>
+    <a class="cta" href="/">デッキ数が違っても、表は同じか確かめる<small>BJトレーナーの「ストラテジー」で、デッキ数を切り替えて練習します（仮想チップ・無料）</small></a>
+
+    <h2 id="h-why">なぜ、少ないほど有利なのか</h2>
+    <p>デッキが少ないと、配られた札の影響が、残りの札に大きく出ます。寄与の候補は、次の3つです（効き方の大きさは、分けて測っていません）。</p>
+    <h3>1｜自分のブラックジャックが増える</h3>
+    <p>最初の2枚が、Aと10になる確率は、1デッキで4.83%、6デッキで4.75%です。差は0.08ポイントで、ブラックジャックは3:2で払われます。</p>
+    <figure class="tf"><figcaption class="tcap">デッキ数ごとの、ブラックジャックの確率とディーラーのバースト率（毎回新しく混ぜた靴・S17・厳密計算）（厳密計算・2026年11月29日時点）</figcaption><div class="tablebox"><table class="dt"><thead><tr><th scope="col">デッキ数</th><th scope="col">自分のブラックジャック</th><th scope="col">ディーラーのバースト（全上札・22を含む）</th><th scope="col">上札6のバースト</th></tr></thead><tbody><tr><th scope="row">1デッキ</th><td class="hl">4.827%</td><td>28.53%</td><td>42.08%</td></tr><tr><th scope="row">2デッキ</th><td class="hl">4.780%</td><td>28.45%</td><td>42.21%</td></tr><tr><th scope="row">4デッキ</th><td class="hl">4.757%</td><td>28.41%</td><td>42.27%</td></tr><tr><th scope="row">6デッキ</th><td class="hl">4.749%</td><td>28.40%</td><td>42.28%</td></tr><tr><th scope="row">8デッキ</th><td class="hl">4.745%</td><td>28.39%</td><td>42.29%</td></tr></tbody></table></div><p class="tnote">※自分のブラックジャック＝最初の2枚がA＋10の確率です。ディーラーのバースト率は、ホールカード確認前の、全上札の平均です（ブラックジャックを含む）。</p></figure>
+    <h2 id="h-dbl">ダブルの回数も、少し増える</h2>
+    <h3>2｜ダブルの回数が増える</h3>
+    <figure class="tf"><figcaption class="tcap">デッキ数ごとの、ダブルの回数と、ダブルした手の平均の結果（S17・本アプリの表）（自前の乱数・2026年11月29日時点）</figcaption><div class="tablebox"><table class="dt"><thead><tr><th scope="col">デッキ数</th><th scope="col">ダブルをした手（ラウンドあたり）</th><th scope="col">1手の平均（最初の賭け金1あたり）</th></tr></thead><tbody><tr><th scope="row">1デッキ</th><td>11.50%</td><td class="hl">+0.359</td></tr><tr><th scope="row">2デッキ</th><td>10.86%</td><td class="hl">+0.349</td></tr><tr><th scope="row">4デッキ</th><td>10.35%</td><td class="hl">+0.349</td></tr><tr><th scope="row">6デッキ</th><td>10.38%</td><td class="hl">+0.345</td></tr><tr><th scope="row">8デッキ</th><td>10.39%</td><td class="hl">+0.344</td></tr></tbody></table></div><p class="tnote">※ダブルをした手の平均の結果＝勝ち＋2、負け−2、引き分け0を、最初の賭け金1あたりにした値です（スプリット後のダブルを含む）。</p></figure>
+    <figure class="fg"><p class="cap">ダブルをした手（ラウンドあたり・S17・目盛りは12%まで）（自前の乱数・2026年11月29日時点）</p><div class="br"><span class="bl">1デッキ</span><span class="bt"><i class="dim" style="width:95.80%"></i></span><span class="bv">11.50%</span></div><div class="br"><span class="bl">2デッキ</span><span class="bt"><i class="dim" style="width:90.46%"></i></span><span class="bv">10.86%</span></div><div class="br"><span class="bl">4デッキ</span><span class="bt"><i class="dim" style="width:86.27%"></i></span><span class="bv">10.35%</span></div><div class="br"><span class="bl">6デッキ</span><span class="bt"><i class="" style="width:86.49%"></i></span><span class="bv">10.38%</span></div><div class="br"><span class="bl">8デッキ</span><span class="bt"><i class="dim" style="width:86.58%"></i></span><span class="bv">10.39%</span></div><figcaption>1デッキから2デッキで、最も大きく減ります。</figcaption></figure>
+    <ul>
+    <li>ダブルをした手の1手の平均は、1デッキで+0.359、8デッキで+0.344です。<span class="src">（自前計算）</span></li>
+    <li>ダブルをする回数は、1デッキで11.50%、8デッキで10.39%です。<span class="src">（自前計算）</span></li>
+    </ul>
+    <h3>3｜ディーラーのバーストは、全体でわずかに増える（上の表）</h3>
+    <ul>
+    <li>ディーラーが全上札でバーストする確率は、1デッキで28.53%、8デッキで28.39%です。差は0.14ポイントです。<span class="src">（自前計算）</span></li>
+    <li>上札が6のときは、逆に、バーストが1デッキで42.08%、8デッキで42.29%と、1デッキのほうがわずかに低くなります。上札によって、向きが違います。<span class="src">（自前計算）</span></li>
+    </ul>
+    <p>3つの合計が、デッキ数による差の候補です。それぞれが、全体の差にどれだけ効くかは、この記事では分けていません。</p>
+
+    <h2 id="h-h17">ソフト17のルールと、デッキ数</h2>
+    <p>ディーラーがソフト17でも引く（H17）卓は、プレイヤーに不利です。デッキ数が違っても、その損は、ほぼ同じ大きさです。</p>
+    <figure class="tf"><figcaption class="tcap">ディーラーがソフト17で引くと（H17）、平均の損は何ポイント増えるか（自前の乱数・2026年11月29日時点）</figcaption><div class="tablebox"><table class="dt"><thead><tr><th scope="col">デッキ数</th><th scope="col">H17−S17</th></tr></thead><tbody><tr><th scope="row">1デッキ</th><td class="hl">+0.18（±0.012）</td></tr><tr><th scope="row">2デッキ</th><td class="hl">+0.21（±0.012）</td></tr><tr><th scope="row">4デッキ</th><td class="hl">+0.21（±0.012）</td></tr><tr><th scope="row">6デッキ</th><td class="hl">+0.21（±0.012）</td></tr><tr><th scope="row">8デッキ</th><td class="hl">+0.22（±0.012）</td></tr></tbody></table></div><p class="tnote">※WoOの効果は、8デッキで0.22ポイントです。</p></figure>
+    <ul>
+    <li>H17にすると増える損は、どのデッキ数でも、約0.18〜0.22ポイントです。<span class="src">（自前計算）</span></li>
+    <li>H17では、1デッキの平均の収支が−0.05%、8デッキが−0.66%です。<span class="src">（自前計算）</span></li>
+    </ul>
+
+    <h2 id="h-real">1デッキの卓は、本当に有利か</h2>
+    <p>平均の収支が良いのは、ルールが同じ場合です。実際の1デッキの卓は、ほかのルールが厳しいことが多いです。</p>
+    <ul>
+    <li>Wizard of Oddsによると、ブラックジャックの配当が6:5だと、平均の損が1.39ポイント増えます（2026年11月29日に確認）。これは、1デッキの得（約0.56ポイント）の約2.5倍です。<span class="src">（自前計算）</span></li>
+    <li>Wikipediaも、「デッキが少ないと平均の損は減る」と書いたうえで、少ないデッキの卓は、ほかのルールを厳しくすることがあると書いています。</li>
+    <li>デッキ数の差は、配当やソフト17のルールの差と比べて、小さいことがあります。配当が6:5になる影響が1.39ポイント、H17の影響が約0.22ポイントです。<span class="src">（自前計算）</span></li>
+    </ul>
+
+    <h2 id="h-how">計算方法と、確かめたこと</h2>
+    <h3>1｜乱数</h3>
+    <p>本アプリのエンジン（Wizard of Oddsの戦略表と、全マス一致を検証済み）で、毎ラウンド、新しく混ぜた靴から配って、200百万ラウンドずつ回しました。毎回新しく混ぜるのは、Wizard of Oddsの計算と同じ前提にして、途中の札の偏りの影響を消すためです。</p>
+    <h3>2｜厳密計算</h3>
+    <p>自分のブラックジャックの確率と、ディーラーのバースト率は、札の枚数の組合せをすべて数えて出しました（毎回新しく混ぜた靴から、上札と、続く札を引く確率）。</p>
+    <h3>3｜外部との照合</h3>
+    <p>Wizard of Oddsの「8デッキとの差」（1デッキ+0.48、2デッキ+0.19、4デッキ+0.06、6デッキ+0.02）と、この記事の乱数を、上の表で比べました。</p>
+    <p>Wizard of Oddsとの違い：2026年11月29日に、Wizard of Oddsのブラックジャックのページを開きました。デッキ数の効果は、「8デッキとの差」の一覧が中心で、デッキ数ごとの平均の収支そのものは、確認できませんでした。ブラックジャックの確率やディーラーのバースト率の、デッキ数による違いは、確認できませんでした。この記事は、それらを足しています。</p>
+    <ul>
+    <li><span style="overflow-wrap:anywhere">https://wizardofodds.com/games/blackjack/</span></li>
+    <li><span style="overflow-wrap:anywhere">https://en.wikipedia.org/wiki/Blackjack</span></li>
+    </ul>
+
+    <h2 id="h-limit">この計算の限界</h2>
+    <ul>
+    <li>毎回新しく混ぜた靴の、乱数です。実際の卓は、靴の途中で配るので、残りの札の偏りで、1ラウンドごとの優位が変わります（カウンティングは、別の<a href="/articles/card-counting-limits">記事</a>で扱っています）。<span class="src">（自前計算）</span></li>
+    <li>4・6・8デッキは、同じ表で打っています。実際は、デッキ数が違うと、境目の手の判断が少し変わることがあります。<span class="src">（自前計算）</span></li>
+    <li>ブラックジャックの配当は3:2、サレンダーなしだけを扱っています。ダブル・スプリットの制限、Aの再スプリットは、扱っていません。<span class="src">（自前計算）</span></li>
+    <li><b>これは、確率の仕組みを知るための解説で、賭けを勧めるものではありません。</b>デッキ数が少なくても、ルールが少し厳しくなれば、平均の収支はマイナスです。</li>
+    </ul>
+
+    <h2 id="h-faq">よくある質問</h2>
+    <details class="q" open><summary>デッキ数が少ないと、勝ちやすいのですか？</summary><p>平均の収支が良くなります。S17で、1デッキは+0.13%、8デッキは−0.43%です。ただし、1回ごとの勝ち負けは、ぶれが大きいままです。</p></details><details class="q" open><summary>6デッキと8デッキで、違いはありますか？</summary><p>平均の収支の差は、約0.01ポイントです。ほとんど変わりません。</p></details><details class="q" open><summary>デッキ数が違うと、ベーシックストラテジー表は変わりますか？</summary><p>1デッキ、2デッキ、4〜8デッキで、少し違います。境目の手（ダブルやスプリットの一部）の判断が変わります。本アプリは、デッキ数ごとの表を使います。</p></details><details class="q" open><summary>H17の卓は、デッキ数が少なければ有利になりますか？</summary><p>H17の損は、どのデッキ数でも約0.18〜0.22ポイント増えます。デッキ数が少なくても、この不利は残ります。</p></details>
+
+    <h2 id="h-end">まとめと次の一歩</h2>
+    <ul>
+    <li>デッキが少ないほど、平均の収支は良くなります。8デッキに比べて、1デッキは約0.56ポイント、2デッキは約0.24ポイント有利です。<span class="src">（自前計算）</span></li>
+    <li>4デッキ以降の差は、小さいです。6デッキと8デッキは、ほぼ同じです。<span class="src">（自前計算）</span></li>
+    <li>デッキ数の差は、配当（6:5で1.39ポイント）やソフト17（約0.22ポイント）の差と比べて、小さいことがあります。<span class="src">（自前計算）</span></li>
+    </ul>
+    <p>次の1アクションは、<a href="/">BJトレーナー</a>で、デッキ数を切り替えて、ダブルの判断の違いを見ることです。ダブルの詳しい数字は、<a href="/articles/double-down">ダブルダウンの記事</a>で確かめられます。</p>
+    <div class="related"><b>あわせて読む</b>
+      <a href="/articles/double-down">ブラックジャックのダブルダウン：得が大きいのは11 vs 6、しすぎは損</a>
+      <a href="/articles/basic-strategy">ベーシックストラテジー表を、ディーラーのバースト率から読む</a>
+      <a href="/articles/card-counting-limits">カードカウンティングの限界：有利になるのは約36%の局面</a>
+      <a href="/articles/">解説記事の一覧</a>
+    </div>
+
+  </main>
+<!-- SL-TOOLS-NAV v1 -->
+<nav class="sl-tools" aria-label="勝負ラボのツール">
+  <p class="sl-tools__lead">勝負ラボのツール</p>
+  <ul class="sl-tools__list">
+  <li><a href="https://shoubu-lab.com/" data-sl="gto"><span class="sl-tools__t">GTO Coach</span><span class="sl-tools__d">ポーカーの正解手を全ストリートで練習</span></a></li>
+  <li><a href="https://rule.shoubu-lab.com/" data-sl="rules"><span class="sl-tools__t">ポーカー ルール入門</span><span class="sl-tools__d">役・進行・用語をゼロから対人デビューまで</span></a></li>
+  <li><span class="sl-tools__cur" aria-current="page"><span class="sl-tools__t">ブラックジャック</span><span class="sl-tools__d">ベーシックストラテジー＆カウンティング（いまここ）</span></span></li>
+  <li><a href="https://shoubu-lab.com/betting/" data-sl="betting"><span class="sl-tools__t">ベッティングシステム</span><span class="sl-tools__d">マーチンゲール法ほか5法の破綻を実測</span></a></li>
+  <li><a href="https://shoubu-lab.com/edge/" data-sl="edge"><span class="sl-tools__t">還元率ランキング</span><span class="sl-tools__d">控除率・期待値・ケリー基準の計算機</span></a></li>
+  <li><a href="https://shoubu-lab.com/koei/" data-sl="koei"><span class="sl-tools__t">公営競技の資金管理</span><span class="sl-tools__d">競馬・競艇で同じ手法を検証する</span></a></li>
+  <li><a href="https://shoubu-lab.com/hall/" data-sl="hall"><span class="sl-tools__t">ホールデータラボ</span><span class="sl-tools__d">城南8店の実測値と、外れた検証記録</span></a></li>
+  </ul>
+</nav>
+<script>
+/* SL-TOOLS-NAV v1: ツール間の回遊をGA4に送る */
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('.sl-tools a[data-sl]'):null;
+  if(!a||typeof window.gtag!=='function')return;
+  window.gtag('event','tool_nav_click',{tool:a.getAttribute('data-sl'),from_host:location.hostname,link_url:a.href});
+},true);
+</script>
+  <footer class="pagefoot">
+    <a href="/">BJトレーナー</a>
+    <a href="/articles/">解説記事</a>
+    <a href="/privacy">プライバシーポリシー</a>
+    <a href="/disclaimer">免責事項</a>
+    <a href="/operator">運営者情報</a>
+    <a href="/contact">お問い合わせ</a>
+    <span class="cw">© 2026 勝負ラボ（Shoubu Lab）</span>
+  </footer>
+</div>
+</body>
+</html>

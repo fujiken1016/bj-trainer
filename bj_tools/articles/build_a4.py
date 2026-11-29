@@ -142,6 +142,8 @@ def build():
       <a href="/articles/surrender">ブラックジャックのサレンダー：するのは15対10と16対9・10・Aだけ</a>
       <a href="/articles/card-counting-limits">カードカウンティングの限界：有利になるのは約36%の局面</a>
       <a href="/articles/basic-strategy">ベーシックストラテジー表を、ディーラーのバースト率から読む</a>
+      <a href="/articles/double-down">ブラックジャックのダブルダウン：得が大きいのは11 vs 6、しすぎは損</a>
+      <a href="/articles/number-of-decks">ブラックジャックのデッキ数：1デッキと8デッキで平均の収支は約0.6ポイント違う</a>
       <a href="/articles/">解説記事の一覧</a>
     </div>
 """
