@@ -2,7 +2,7 @@
 import os, sys
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from build_common import *
-import build_a1, build_a2, build_a3
+import build_a1, build_a2, build_a3, build_a4, build_a5
 OUT=os.path.join(HERE,'..','..','articles')
 def index():
     a=build_a1; 
@@ -12,6 +12,8 @@ def index():
       <li><a href="/articles/basic-strategy"><span class="t">ベーシックストラテジー表を、ディーラーのバースト率から読む</span><span class="d">6デッキ・S17の表を全部載せ、上札ごとのバースト率と、手ごとの期待値で「なぜその手か」を確認します。</span><span class="k">実測（2026年11月29日時点）：表どおりの平均の損 0.36%／ディーラーの真似 5.67%</span></a></li>
       <li><a href="/articles/free-bet-blackjack"><span class="t">フリーベット・ブラックジャックを、Push 22と無料チップの確率で読む</span><span class="d">ディーラーがちょうど22になる割合と、無料のダブル・スプリットが付く手の頻度を厳密に計算します。</span><span class="k">実測（2026年11月29日時点）：22は7.35%／無料チップは17.0%／平均の損 1.09%</span></a></li>
       <li><a href="/articles/card-counting-limits"><span class="t">カードカウンティングの限界を、Hi-Loの数字で確かめる</span><span class="d">有利になる局面の割合と、ベット幅ごとの平均の優位、勝ち越す確率を、1.6億ラウンドで数えます。</span><span class="k">実測（2026年11月29日時点）：有利な局面 35.9%／1万ラウンド後に勝ち越す確率 61〜65%</span></a></li>
+      <li><a href="/articles/insurance-bet"><span class="t">インシュランス（保険）を、10の確率とカウントで読む</span><span class="d">保険が損になる理由を、デッキ数・自分の手・イーブンマネー・Hi-Loのトゥルーカウント別に、厳密計算と乱数で確かめます。</span><span class="k">計算（2026年11月29日時点）：6デッキで保険1あたり−7.4%／プラスになるのはTC+4以上</span></a></li>
+      <li><a href="/articles/surrender"><span class="t">サレンダーを、期待値−0.5との比較で読む</span><span class="d">続けたときの期待値が−0.5より悪い手だけを、ヒットとスタンドの厳密計算で洗い出し、1回の得としすぎの損を並べます。</span><span class="k">計算（2026年11月29日時点）：S17は4手・H17は6手／1回の得は最大約4%</span></a></li>
     </ul>
     <h2 id="h-policy">この記事群のルール</h2>
     <ul>
@@ -25,5 +27,5 @@ def index():
       '本アプリの戦略エンジンと自前のシミュレーションで、ブラックジャックの基本戦略、フリーベット、カードカウンティングを数字で確かめる解説記事の一覧。学習用で、勝つ保証はありません。',
       'ブラックジャックを、数字で確かめる解説記事',body,None,'解説記事','articles/og_articles.jpg')
 os.makedirs(OUT,exist_ok=True)
-for name,h in (('index.html',index()),('basic-strategy.html',build_a1.build()),('free-bet-blackjack.html',build_a2.build()),('card-counting-limits.html',build_a3.build())):
+for name,h in (('index.html',index()),('basic-strategy.html',build_a1.build()),('free-bet-blackjack.html',build_a2.build()),('card-counting-limits.html',build_a3.build()),('insurance-bet.html',build_a4.build()),('surrender.html',build_a5.build())):
     open(os.path.join(OUT,name),'w',encoding='utf-8').write(h); print(name,len(h))

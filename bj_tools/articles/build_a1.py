@@ -136,6 +136,8 @@ def build():
     <div class="related"><b>あわせて読む</b>
       <a href="/articles/free-bet-blackjack">フリーベット・ブラックジャックのハウスエッジ：Push 22のコストを計算</a>
       <a href="/articles/card-counting-limits">カードカウンティングの限界：有利になるのは約36%の局面</a>
+      <a href="/articles/insurance-bet">ブラックジャックのインシュランスは損：6デッキで−7.4%</a>
+      <a href="/articles/surrender">ブラックジャックのサレンダー：するのは15対10と16対9・10・Aだけ</a>
       <a href="/articles/">解説記事の一覧</a>
     </div>
 """

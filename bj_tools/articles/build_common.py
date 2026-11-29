@@ -53,9 +53,9 @@ def table(caption,head,rows,note=None,hl=None,rowhead=True,text=False,suffix='�
     h+='</tbody></table></div>'
     if note: h+=f'<p class="tnote">{note}</p>'
     return h+'</figure>'
-def bars(cap,rows,figcap=None):
+def bars(cap,rows,figcap=None,suffix='（自前の実測・2026年11月29日時点）'):
     """rows: (label, text, width_pct, cls)"""
-    h=f'<figure class="fg"><p class="cap">{cap}（自前の実測・2026年11月29日時点）</p>'
+    h=f'<figure class="fg"><p class="cap">{cap}{suffix}</p>'
     for lab,txt,w,cls in rows:
         h+=f'<div class="br"><span class="bl">{lab}</span><span class="bt"><i class="{cls}" style="width:{max(0.6,min(100,w)):.2f}%"></i></span><span class="bv">{txt}</span></div>'
     if figcap: h+=f'<figcaption>{figcap}</figcaption>'

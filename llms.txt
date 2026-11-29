@@ -5,10 +5,12 @@
 ## 主なページ
 
 - [ブラックジャック トレーナー](https://bj.shoubu-lab.com/): 戦略の練習・カウンティング練習・実践モード
-- [解説記事の一覧](https://bj.shoubu-lab.com/articles/): 基本戦略・フリーベット・カウンティングを自前の計算で確かめる解説
+- [解説記事の一覧](https://bj.shoubu-lab.com/articles/): 基本戦略・フリーベット・カウンティング・保険・サレンダーを自前の計算で確かめる解説
 - [ベーシックストラテジー表（6デッキ・S17）](https://bj.shoubu-lab.com/articles/basic-strategy): 上札ごとのディーラーのバースト率と、手ごとの期待値
 - [フリーベット・ブラックジャックのハウスエッジ](https://bj.shoubu-lab.com/articles/free-bet-blackjack): ディーラー22の確率と無料チップの頻度
 - [カードカウンティングの限界](https://bj.shoubu-lab.com/articles/card-counting-limits): Hi-Loで有利になる局面の割合と勝ち越す確率
+- [インシュランス（保険）の損益](https://bj.shoubu-lab.com/articles/insurance-bet): 保険が損になる理由を、デッキ数・自分の手・Hi-Loのトゥルーカウント別に確かめる
+- [サレンダーの対象と得](https://bj.shoubu-lab.com/articles/surrender): 続けたときの期待値が−0.5より悪い手だけを厳密計算で洗い出す
 - [運営者情報](https://bj.shoubu-lab.com/operator)
 - [免責事項](https://bj.shoubu-lab.com/disclaimer)
 

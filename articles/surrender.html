@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ブラックジャックのサレンダー｜S17は15 vs 10と16 vs 9・10・Aだけ</title>
+<meta name="description" content="ブラックジャックのレイトサレンダーを計算。続けたときの期待値が−0.5より悪い手だけが対象で、S17は4つ、H17は6つ。1回の得は最大約4%、全体は6デッキで0.07%。しすぎの損も。学習用で、勝つ保証はありません。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://bj.shoubu-lab.com/articles/surrender">
+<meta name="theme-color" content="#123a2e">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ブラックジャックのサレンダー｜S17は15 vs 10と16 vs 9・10・Aだけ">
+<meta property="og:description" content="ブラックジャックのレイトサレンダーを計算。続けたときの期待値が−0.5より悪い手だけが対象で、S17は4つ、H17は6つ。1回の得は最大約4%、全体は6デッキで0.07%。しすぎの損も。学習用で、勝つ保証はありません。">
+<meta property="og:url" content="https://bj.shoubu-lab.com/articles/surrender">
+<meta property="og:site_name" content="勝負ラボ">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://bj.shoubu-lab.com/articles/og_surrender.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://bj.shoubu-lab.com/articles/og_surrender.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ブラックジャックのサレンダー｜S17は15 vs 10と16 vs 9・10・Aだけ", "description": "ブラックジャックのレイトサレンダーを計算。続けたときの期待値が−0.5より悪い手だけが対象で、S17は4つ、H17は6つ。1回の得は最大約4%、全体は6デッキで0.07%。しすぎの損も。学習用で、勝つ保証はありません。", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "inLanguage": "ja", "image": "https://bj.shoubu-lab.com/articles/og_surrender.jpg", "mainEntityOfPage": "https://bj.shoubu-lab.com/articles/surrender", "author": {"@type": "Organization", "name": "勝負ラボ（Shoubu Lab）"}, "publisher": {"@type": "Organization", "name": "勝負ラボ（Shoubu Lab）"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BJトレーナー", "item": "https://bj.shoubu-lab.com/"}, {"@type": "ListItem", "position": 2, "name": "解説記事", "item": "https://bj.shoubu-lab.com/articles/"}, {"@type": "ListItem", "position": 3, "name": "サレンダー", "item": "https://bj.shoubu-lab.com/articles/surrender"}]}</script>
+<link rel="stylesheet" href="/legal.css">
+<link rel="stylesheet" href="/articles/articles.css">
+<!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
+<script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)shoubu-lab\.com$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-2VF02QTTNV');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2VF02QTTNV';document.head.appendChild(s);})();</script>
+<!-- 外部（収益先）離脱クリック計測。正本＝~/Desktop/claude/tools/oc_shared.js -->
+<script src="/oc.js" defer></script>
+<style>
+
+/* === 勝負ラボ 共通ツールナビ (SL-TOOLS-NAV v1) === */
+.sl-tools{
+  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#eef2ff))));
+  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#8b96c9)));
+  --slt-line:var(--border,var(--line,var(--d-line,#2a3566)));
+  --slt-acc:var(--gold,var(--warn,#ffd23e));
+  margin:32px 0 20px;padding:18px 0 2px;
+  border-top:1px solid var(--slt-line);
+}
+.sl-tools__lead{margin:0 0 12px;padding:0;font-size:16px;font-weight:700;line-height:1.3;color:var(--slt-acc);}
+.sl-tools__list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.sl-tools__list li{margin:0;padding:0;}
+.sl-tools__list li::before{content:none;}
+.sl-tools a,.sl-tools .sl-tools__cur{
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
+  min-height:48px;padding:11px 14px;border-radius:12px;
+  border:1px solid var(--slt-line);background:rgba(0,0,0,.28);
+  color:var(--slt-ink);text-decoration:none;margin:0;
+}
+.sl-tools a:hover{border-color:var(--slt-acc);background:rgba(0,0,0,.45);}
+.sl-tools .sl-tools__cur{border-style:dashed;}
+.sl-tools__t{font-size:16px;font-weight:700;line-height:1.3;}
+.sl-tools__d{font-size:14px;line-height:1.8;color:var(--slt-sub);}
+@media(max-width:420px){.sl-tools__list{grid-template-columns:1fr;}}
+</style>
+</head>
+<body class="art">
+<div class="doc">
+  <nav class="crumb">
+    <span class="brand">勝負ラボ<small>Shoubu Lab</small></span>
+    <span class="sep">/</span><a href="/">BJトレーナー</a><span class="sep">/</span><a href="/articles/">解説記事</a><span class="sep">/</span><span>サレンダー</span>
+  </nav>
+  <main class="card">
+    <h1>ブラックジャックのサレンダーを、期待値−0.5との比較で読む</h1>
+    <p class="updated">公開日・最終更新日：2026年11月29日</p>
+    <div class="notice"><b>このページについて</b>：確率の計算を確かめる学習用の解説です。<b>現金・賭け金・賞金・ポイント等は一切扱わず、換金・出金の仕組みもありません。</b>表の数値はすべて計算上のもので、勝つことを保証しません。日本国内で法律の認めていない賭博は犯罪です。当サイトは、賭けを勧めるページではなく、オンラインカジノ等の紹介・誘導も行いません。ギャンブルは依存のリスクを伴います。お困りの場合は、お住まいの都道府県・政令指定都市の精神保健福祉センターなど、公的な相談窓口をご利用ください。</div>
+
+    <p class="lead">サレンダーは、賭け金の半分を残して勝負を降りるルールです。<b>半分が戻る＝期待値が−0.5なので、「続けたときの平均が−0.5より悪い手」だけが、サレンダーの対象です。</b>ハード合計の手を、ヒットとスタンドの期待値を厳密に比べて、全部洗い出しました。</p>
+    <div class="kpi"><div class="k"><span class="n">4つ／6つ</span><span class="l">降りる手</span></div><div class="k"><span class="n">+4.0%</span><span class="l">16 vs 10の得</span></div><div class="k"><span class="n">+0.07%</span><span class="l">全体の得（S17）</span></div></div>
+    <nav class="toc" aria-label="目次"><p class="tocT">目次</p><ol><li><a href="#h-concl">結論：サレンダーは4〜6手だけ</a><span class="src">（自前計算）</span></li><li><a href="#h-rule">サレンダーのルール（レイト）</a></li><li><a href="#h-which">するのは、どの手か</a></li><li><a href="#h-size">得は、1回で最大約4%</a><span class="src">（自前計算）</span></li><li><a href="#h-over">しすぎは、もっと損</a></li><li><a href="#h-total">全体では、平均の損が0.1ポイント弱減る</a><span class="src">（自前計算）</span></li><li><a href="#h-how">計算方法と、確かめたこと</a></li><li><a href="#h-limit">この計算の限界</a></li><li><a href="#h-faq">よくある質問</a></li><li><a href="#h-end">まとめと次の一歩</a></li></ol></nav>
+    <h2 id="h-concl">結論：ブラックジャックのサレンダーは、4〜6手だけ</h2>
+    <ul>
+    <li><b>サレンダーが得になるのは、S17で「15 vs 10」「16 vs 9・10・A」の4つ、H17では、これに「15 vs A」「17 vs A」を足した6つ（ペアの8,8 vs Aを除く）です。</b><span class="src">（自前計算）</span></li>
+    <li>1回あたりの得は、小さいです。最大でも16 vs 10の+4.0%と、H17の16 vs Aの+4.2%で、15 vs 10は+0.44%です。<span class="src">（自前計算）</span></li>
+    <li>全体では、サレンダーが使える卓のほうが、平均の損が約0.071ポイント（S17）〜0.085ポイント（H17）小さくなります（6デッキ）。ラウンドの約4.5%（S17）でサレンダーする場面が来ます。<span class="src">（自前計算）</span></li>
+    <li>しすぎは損が大きいです。12 vs 10をサレンダーすると、1回で11.9%、16 vs 8でも4.2%損をします。<span class="src">（自前計算）</span></li>
+    </ul>
+    <p class="tnote">※特記のない限り、無限デッキ（札の組合せを考えない）・ディーラーがホールカードを確認する卓・サレンダーは最初の2枚だけの「レイト」のルールです。</p>
+
+    <h2 id="h-rule">サレンダーのルール（レイト）</h2>
+    <p><b>レイトサレンダーは、ディーラーがブラックジャックでないと確認したあとに、賭け金の半分を戻して降りるルールです。</b>ディーラーがブラックジャックなら、サレンダーする前に、賭け金は全額失います。</p>
+    <ul>
+    <li class="t">使えるのは、最初の2枚のときだけです。1枚でもヒットしたあとは使えません。</li>
+    <li class="t">戻るのは、賭け金の半分です。つまり、サレンダーの期待値は常に−0.500です。</li>
+    <li class="t">判断は、1つの比較だけです。続けたときの期待値（ヒットかスタンドの良いほう）が−0.500より悪いなら、サレンダーが得です。</li>
+    </ul>
+
+    <figure class="tf"><figcaption class="tcap">賭け金100で、サレンダーするか続けるかの平均の結果（S17・無限デッキ・単位は賭け金）（厳密計算・2026年11月29日時点）</figcaption><div class="tablebox"><table class="dt"><thead><tr><th scope="col">手</th><th scope="col">降りる</th><th scope="col">続ける（最善）</th><th scope="col">得なのは</th></tr></thead><tbody><tr><th scope="row">16 vs 10</th><td>−50.0</td><td class="hl">−54.0</td><td>サレンダー</td></tr><tr><th scope="row">15 vs 10</th><td>−50.0</td><td class="hl">−50.4</td><td>サレンダー</td></tr><tr><th scope="row">16 vs 8</th><td>−50.0</td><td class="hl">−45.8</td><td>続ける</td></tr><tr><th scope="row">12 vs 10</th><td>−50.0</td><td class="hl">−38.1</td><td>続ける</td></tr></tbody></table></div><p class="tnote">※賭け金100を出したとき、平均して何が手元に残る（増減する）かの目安です。−54.0＝平均して54を失う、という意味です。</p></figure>
+    <h2 id="h-which">するのは、どの手か</h2>
+    <p><b>ヒットとスタンドの期待値を、全上札で厳密に計算すると、サレンダーが得なのは、S17で4つ、H17で6つです。</b>下の表では、サレンダーが得な手が太字です。</p>
+    <figure class="tf"><figcaption class="tcap">ハード合計ごとの、サレンダー（−0.500）と「続けたときの最善（ヒットかスタンド）」の期待値（賭け金1あたり・無限デッキ・ディーラーBJなし確認後）（厳密計算・2026年11月29日時点）</figcaption><div class="tablebox"><table class="dt"><thead><tr><th scope="col">手</th><th scope="col">S17最善</th><th scope="col">S17判定</th><th scope="col">H17最善</th><th scope="col">H17判定</th></tr></thead><tbody><tr><th scope="row">15 vs 9</th><td class="hl">−0.472</td><td>続ける（−2.8pt）</td><td>−0.472</td><td>続ける（−2.8pt）</td></tr><tr><th scope="row">15 vs 10</th><td class="hl">−0.504</td><td><b>サレンダー</b>（+0.4pt）</td><td>−0.504</td><td><b>サレンダー</b>（+0.4pt）</td></tr><tr><th scope="row">15 vs A</th><td class="hl">−0.480</td><td>続ける（−2.0pt）</td><td>−0.507</td><td><b>サレンダー</b>（+0.7pt）</td></tr><tr><th scope="row">16 vs 8</th><td class="hl">−0.458</td><td>続ける（−4.2pt）</td><td>−0.458</td><td>続ける（−4.2pt）</td></tr><tr><th scope="row">16 vs 9</th><td class="hl">−0.509</td><td><b>サレンダー</b>（+0.9pt）</td><td>−0.509</td><td><b>サレンダー</b>（+0.9pt）</td></tr><tr><th scope="row">16 vs 10</th><td class="hl">−0.540</td><td><b>サレンダー</b>（+4.0pt）</td><td>−0.540</td><td><b>サレンダー</b>（+4.0pt）</td></tr><tr><th scope="row">16 vs A</th><td class="hl">−0.517</td><td><b>サレンダー</b>（+1.7pt）</td><td>−0.542</td><td><b>サレンダー</b>（+4.2pt）</td></tr><tr><th scope="row">17 vs 10</th><td class="hl">−0.420</td><td>続ける（−8.0pt）</td><td>−0.420</td><td>続ける（−8.0pt）</td></tr><tr><th scope="row">17 vs A</th><td class="hl">−0.478</td><td>続ける（−2.2pt）</td><td>−0.516</td><td><b>サレンダー</b>（+1.6pt）</td></tr></tbody></table></div><p class="tnote">※pt＝賭け金1に対する割合（ポイント）。判定の数字は「サレンダーの−0.500との差」で、プラスならサレンダーが得、マイナスなら続けるほうが得です。S17＝ディーラーはソフト17で止まる、H17＝ソフト17でも引く。</p></figure>
+    <figure class="tf"><figcaption class="tcap">サレンダーする手の一覧（ハード合計・○＝降りる、×＝続ける）（厳密計算と本アプリの表・2026年11月29日時点）</figcaption><div class="tablebox"><table class="dt"><thead><tr><th scope="col">手</th><th scope="col">S17</th><th scope="col">H17</th></tr></thead><tbody><tr><th scope="row">15 vs 10</th><td>○</td><td>○</td></tr><tr><th scope="row">15 vs A</th><td>×</td><td>○</td></tr><tr><th scope="row">16 vs 9</th><td>○</td><td>○</td></tr><tr><th scope="row">16 vs 10</th><td>○</td><td>○</td></tr><tr><th scope="row">16 vs A</th><td>○</td><td>○</td></tr><tr><th scope="row">17 vs A</th><td>×</td><td>○</td></tr><tr><th scope="row">8,8 vs A</th><td>×</td><td>○</td></tr></tbody></table></div><p class="tnote">※8,8（ペア）vs Aは、この記事の厳密計算には含めていません（H17の○はWikipediaの基本戦略表による）。S17の4手は本アプリの表と、H17の6手はWikipediaの表と、厳密計算の結果が一致しました。</p></figure>
+    <ul>
+    <li>S17では、15 vs 10・16 vs 9・16 vs 10・16 vs Aの4つです。本アプリの6デッキ・S17の表も、同じ4つです。<span class="src">（自前計算）</span></li>
+    <li>H17では、これに15 vs Aと17 vs Aが加わります。ディーラーがAでソフト17を引くため、ディーラーが強くなるからです。Wikipediaの基本戦略表（ディーラーH17）も、15は10・A、16は9・10・A、17はAと、同じ形です。<span class="src">（自前計算）</span></li>
+    <li>ペアの8,8 vs Aは、H17のとき、サレンダーの対象です（スプリットした場合との比較は、この記事の計算に含めていません）。<span class="src">（自前計算）</span></li>
+    </ul>
+
+    <h2 id="h-size">得は、1回で最大約4%</h2>
+    <p>サレンダーの得は、「−0.500」と「続けたときの最善」の差です。最も差が大きいのは16 vs 10で、続けたときの最善が−0.540（ヒットで−0.5398、スタンドで−0.5404）で、差は約4%です。</p>
+    <figure class="fg"><p class="cap">サレンダーが得になる手の、1回あたりの得（賭け金1に対して・目盛りは4.5%まで）（厳密計算・2026年11月29日時点）</p><div class="br"><span class="bl">16 vs 10（S17・H17とも）</span><span class="bt"><i class="" style="width:88.50%"></i></span><span class="bv">+3.98%</span></div><div class="br"><span class="bl">16 vs A（H17）</span><span class="bt"><i class="" style="width:93.58%"></i></span><span class="bv">+4.21%</span></div><div class="br"><span class="bl">16 vs A（S17）</span><span class="bt"><i class="" style="width:38.11%"></i></span><span class="bv">+1.71%</span></div><div class="br"><span class="bl">17 vs A（H17）</span><span class="bt"><i class="" style="width:34.73%"></i></span><span class="bv">+1.56%</span></div><div class="br"><span class="bl">16 vs 9</span><span class="bt"><i class="dim" style="width:20.72%"></i></span><span class="bv">+0.93%</span></div><div class="br"><span class="bl">15 vs A（H17）</span><span class="bt"><i class="dim" style="width:15.31%"></i></span><span class="bv">+0.69%</span></div><div class="br"><span class="bl">15 vs 10</span><span class="bt"><i class="dim" style="width:9.84%"></i></span><span class="bv">+0.44%</span></div><figcaption>最大は、16 vs 10とH17の16 vs Aの約4%です。15 vs 10は0.44%で、差はほぼありません。</figcaption></figure>
+    <ul>
+    <li>16 vs 10は、ヒットとスタンドがほぼ同じ（差0.0006）で、どちらでも−0.54です。この手は、続けても平均で大きく負けます。<span class="src">（自前計算）</span></li>
+    <li>15 vs 10は、ヒットが−0.5044で、サレンダーとの差は0.44%です。S17では、サレンダーしてもしなくても、ほとんど差がありません。<span class="src">（自前計算）</span></li>
+    <li>17 vs Aは、H17でスタンドが−0.5156で、サレンダーが1.56%得です。S17では、スタンドが−0.4780と、続けるほうが得です。<span class="src">（自前計算）</span></li>
+    </ul>
+    <a class="cta" href="/">サレンダーの判断を、練習で確かめる<small>BJトレーナーの「ストラテジー」でサレンダー（R）を選びます（仮想チップ・無料）</small></a>
+
+    <h2 id="h-over">しすぎは、もっと損</h2>
+    <p>「負けそうだから降りる」は、間違いです。続けたほうが期待値が良い手をサレンダーすると、得ではなく損になります。</p>
+    <figure class="fg"><p class="cap">「続けるほうが得」な手で、サレンダーしてしまったときの1回あたりの損（賭け金1に対して・目盛りは12%まで）（厳密計算・2026年11月29日時点）</p><div class="br"><span class="bl">12 vs 10</span><span class="bt"><i class="neg" style="width:99.13%"></i></span><span class="bv">11.90%</span></div><div class="br"><span class="bl">16 vs 8</span><span class="bt"><i class="neg" style="width:34.63%"></i></span><span class="bv">4.16%</span></div><div class="br"><span class="bl">14 vs 10</span><span class="bt"><i class="neg" style="width:28.08%"></i></span><span class="bv">3.37%</span></div><div class="br"><span class="bl">15 vs 9</span><span class="bt"><i class="dim" style="width:23.69%"></i></span><span class="bv">2.84%</span></div><figcaption>12 vs 10をサレンダー（−0.500）すると、ヒット（−0.381）より1回で11.9%損です。</figcaption></figure>
+    <ul>
+    <li>12 vs 10は、ヒットで平均−0.381です。サレンダーの−0.500より11.9%も良いので、サレンダーは大きな損です。<span class="src">（自前計算）</span></li>
+    <li>16 vs 8は、続けると−0.458で、サレンダーより4.2%良いです。<span class="src">（自前計算）</span></li>
+    <li>14 vs 10も、続けると−0.466で、サレンダーより3.4%良いです。弱い手でも、上札が強くても、続けたほうが良い手が多くあります。<span class="src">（自前計算）</span></li>
+    </ul>
+
+    <figure class="fg"><p class="cap">サレンダーする場面の内訳（S17・6デッキ・目盛りは50%まで）（本アプリのエンジンの乱数・2026年11月29日時点）</p><div class="br"><span class="bl">15 vs 10</span><span class="bt"><i class="" style="width:90.29%"></i></span><span class="bv">45%</span></div><div class="br"><span class="bl">16 vs 10</span><span class="bt"><i class="" style="width:75.13%"></i></span><span class="bv">38%</span></div><div class="br"><span class="bl">16 vs 9</span><span class="bt"><i class="" style="width:20.36%"></i></span><span class="bv">10%</span></div><div class="br"><span class="bl">16 vs A</span><span class="bt"><i class="" style="width:14.22%"></i></span><span class="bv">7%</span></div><figcaption>約8割は、上札が10のときです。</figcaption></figure>
+    <h2 id="h-total">全体では、平均の損が0.1ポイント弱減る</h2>
+    <p>サレンダーの手は、約4.5%のラウンドでしか出ません。得は1回で最大約4%でも、全体にすると、約0.07ポイント（S17・6デッキ）です。</p>
+    <figure class="tf"><figcaption class="tcap">サレンダーが出る場面と、全体の得（賭け金1に対する、1ラウンドあたりの平均）（本アプリのエンジン・2026年11月29日時点）</figcaption><div class="tablebox"><table class="dt"><thead><tr><th scope="col">ルール</th><th scope="col">厳密計算（無限デッキ）</th><th scope="col">乱数（300デッキ）</th><th scope="col">乱数（6デッキ・本アプリ）</th><th scope="col">サレンダーする場面（6デッキ）</th></tr></thead><tbody><tr><th scope="row">S17（本アプリの標準）</th><td>+0.086%</td><td>+0.085%（±0.001）</td><td class="hl">+0.071%（±0.001）</td><td>4.5%</td></tr><tr><th scope="row">H17</th><td>+0.101%</td><td>+0.100%（±0.001）</td><td class="hl">+0.085%（±0.001）</td><td>5.2%</td></tr></tbody></table></div><p class="tnote">※全体の得＝サレンダーが使える卓と使えない卓の、1ラウンドあたりの平均の差です。乱数は、「サレンダー表なら降りる手」に印を付け、その手を続けたときの平均と−0.5の差を数えました。ラウンド数（百万）は、S17が6デッキ400・300デッキ200、H17が6デッキ400・300デッキ200です。300デッキは、無限デッキに近い状態の検算用で、（±）は標準誤差です。厳密計算はペア（8,8）を含みません。</p></figure>
+    <ul>
+    <li>S17の場面の内訳は、15 vs 10が45%、16 vs 10が38%、16 vs 9が10%、16 vs Aが7%です（乱数で数えた割合）。<span class="src">（自前計算）</span></li>
+    <li>厳密計算（無限デッキ）と、300デッキの乱数は、誤差の範囲で一致しました（S17は0.086%と0.085%、H17は0.101%と0.100%）。<span class="src">（自前計算）</span></li>
+    <li>6デッキの乱数は、無限デッキより約0.015ポイント（S17）、約0.016ポイント（H17）小さくなりました。デッキが少ないと、配られた札が残りの組成を変える影響が出るためと考えられますが、内訳は検証していません。<span class="src">（自前計算）</span></li>
+    <li>表どおりに打った平均の損は、サレンダーありで約0.36%（なしなら約0.43%）です。サレンダーは、0.1ポイント弱を減らす、小さな上乗せです。<span class="src">（自前計算）</span></li>
+    </ul>
+
+    <h2 id="h-how">計算方法と、確かめたこと</h2>
+    <h3>1｜厳密計算</h3>
+    <p>無限デッキで、ディーラーの最終結果の確率（ブラックジャックでないと確認した後）を、組合せの再帰で出しました。プレイヤーは、ヒットかスタンドを、各手で最善に選び続ける前提です（ダブルダウンは、この手では不利なので比べていません）。</p>
+    <h3>2｜表との照合</h3>
+    <p>本アプリの6デッキ・S17の表が、サレンダーを表示する手（15 vs 10、16 vs 9・10・A）は、厳密計算の4つと全て一致しました。H17の6つは、Wikipediaの基本戦略表とも一致しました。Wizard of Oddsのサレンダーのページも、同じ手を挙げています（1デッキ・2デッキでは数が減る、と書かれています）。</p>
+    <h3>3｜乱数による照合</h3>
+    <p>本アプリのエンジンで、サレンダーなしで打ちながら、「サレンダー表なら降りる手」だけを印を付けて集め、その手の平均の結果と−0.5の差を数えました。サレンダーあり・なしを別々に回して引き算する方法より、ずっと誤差が小さくなります。同じ方法で、デッキ数を300にした乱数も回し、厳密計算と照合しました。</p>
+    <p>Wizard of Oddsとの違い：2026年11月29日に、Wizard of Oddsのサレンダーのページを開きました。サレンダーする手の一覧はありましたが、手ごとの期待値、1回あたりの得、しすぎたときの損は載っていませんでした。この記事は、その3つを足しています。</p>
+    <ul>
+    <li><span style="overflow-wrap:anywhere">https://wizardofodds.com/games/blackjack/surrender/</span></li>
+    <li><span style="overflow-wrap:anywhere">https://en.wikipedia.org/wiki/Blackjack</span></li>
+    </ul>
+
+    <h2 id="h-limit">この計算の限界</h2>
+    <ul>
+    <li>無限デッキの厳密計算です。実際の6デッキでは、手に含まれる札の組合せ（10,6と9,7など）で、期待値が少し変わります。境目の15 vs 10や16 vs 9は、組合せやデッキ数で判断が変わることがあります。<span class="src">（自前計算）</span></li>
+    <li>ペア（8,8など）と、ソフトハンドは、厳密計算に含めていません。<span class="src">（自前計算）</span></li>
+    <li>サレンダーは、ホールカードを確認したあとの「レイト」だけを扱っています。確認前に降りる「アーリー」は、別のルールです。</li>
+    <li><b>これは、確率の仕組みを知るための解説で、賭けを勧めるものではありません。</b>サレンダーがあっても、平均の収支はマイナスです。</li>
+    </ul>
+
+    <h2 id="h-faq">よくある質問</h2>
+    <details class="q" open><summary>サレンダーは、どんなときに使うのが正解ですか？</summary><p>S17の卓では、15 vs 10と、16 vs 9・10・Aの4つです。H17の卓では、15 vs Aと17 vs Aが加わります。それ以外は、続けるほうが平均では得です。</p></details><details class="q" open><summary>15 vs 10は、サレンダーしないと大損ですか？</summary><p>いいえ。S17では、続けたときの最善が−0.504で、サレンダーとの差は0.44%しかありません。しなくても、ほとんど変わりません。</p></details><details class="q" open><summary>16 vs 10は、ヒットとスタンドのどちらがいいですか？</summary><p>ほぼ同じで、どちらも−0.54です。サレンダーできるなら、サレンダーのほうが4%得です。できない卓では、表どおりヒットします。</p></details><details class="q" open><summary>サレンダーを使うと、勝てるようになりますか？</summary><p>なりません。全体の平均の損が0.1ポイント弱減るだけで、表どおりに打っても、平均はマイナスです。</p></details>
+
+    <h2 id="h-end">まとめと次の一歩</h2>
+    <ul>
+    <li>サレンダーは、続けたときの期待値が−0.5より悪い手だけです。S17では4つ、H17では6つです。<span class="src">（自前計算）</span></li>
+    <li>1回あたりの得は最大約4%で、全体では約0.07〜0.08ポイント（6デッキ）です。<span class="src">（自前計算）</span></li>
+    <li>しすぎは、12 vs 10で11.9%など、大きな損になります。<span class="src">（自前計算）</span></li>
+    </ul>
+    <p>次の1アクションは、<a href="/">BJトレーナー</a>で、ハード15・16の手を、上札9・10・Aの全部で解くことです。保険との違いは、<a href="/articles/insurance-bet">インシュランスの記事</a>で確かめられます。</p>
+    <div class="related"><b>あわせて読む</b>
+      <a href="/articles/insurance-bet">ブラックジャックのインシュランスは損：6デッキで−7.4%</a>
+      <a href="/articles/basic-strategy">ベーシックストラテジー表を、ディーラーのバースト率から読む</a>
+      <a href="/articles/card-counting-limits">カードカウンティングの限界：有利になるのは約36%の局面</a>
+      <a href="/articles/">解説記事の一覧</a>
+    </div>
+
+  </main>
+<!-- SL-TOOLS-NAV v1 -->
+<nav class="sl-tools" aria-label="勝負ラボのツール">
+  <p class="sl-tools__lead">勝負ラボのツール</p>
+  <ul class="sl-tools__list">
+  <li><a href="https://shoubu-lab.com/" data-sl="gto"><span class="sl-tools__t">GTO Coach</span><span class="sl-tools__d">ポーカーの正解手を全ストリートで練習</span></a></li>
+  <li><a href="https://rule.shoubu-lab.com/" data-sl="rules"><span class="sl-tools__t">ポーカー ルール入門</span><span class="sl-tools__d">役・進行・用語をゼロから対人デビューまで</span></a></li>
+  <li><span class="sl-tools__cur" aria-current="page"><span class="sl-tools__t">ブラックジャック</span><span class="sl-tools__d">ベーシックストラテジー＆カウンティング（いまここ）</span></span></li>
+  <li><a href="https://shoubu-lab.com/betting/" data-sl="betting"><span class="sl-tools__t">ベッティングシステム</span><span class="sl-tools__d">マーチンゲール法ほか5法の破綻を実測</span></a></li>
+  <li><a href="https://shoubu-lab.com/edge/" data-sl="edge"><span class="sl-tools__t">還元率ランキング</span><span class="sl-tools__d">控除率・期待値・ケリー基準の計算機</span></a></li>
+  <li><a href="https://shoubu-lab.com/koei/" data-sl="koei"><span class="sl-tools__t">公営競技の資金管理</span><span class="sl-tools__d">競馬・競艇で同じ手法を検証する</span></a></li>
+  <li><a href="https://shoubu-lab.com/hall/" data-sl="hall"><span class="sl-tools__t">ホールデータラボ</span><span class="sl-tools__d">城南8店の実測値と、外れた検証記録</span></a></li>
+  </ul>
+</nav>
+<script>
+/* SL-TOOLS-NAV v1: ツール間の回遊をGA4に送る */
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('.sl-tools a[data-sl]'):null;
+  if(!a||typeof window.gtag!=='function')return;
+  window.gtag('event','tool_nav_click',{tool:a.getAttribute('data-sl'),from_host:location.hostname,link_url:a.href});
+},true);
+</script>
+  <footer class="pagefoot">
+    <a href="/">BJトレーナー</a>
+    <a href="/articles/">解説記事</a>
+    <a href="/privacy">プライバシーポリシー</a>
+    <a href="/disclaimer">免責事項</a>
+    <a href="/operator">運営者情報</a>
+    <a href="/contact">お問い合わせ</a>
+    <span class="cw">© 2026 勝負ラボ（Shoubu Lab）</span>
+  </footer>
+</div>
+</body>
+</html>
