@@ -572,6 +572,25 @@ header.hd{display:block;text-align:center}
 .rev-clear{min-height:44px;padding:0 14px}
 @media (prefers-reduced-motion:reduce){.btn{transition:none}}
 </style>
+<style id="k86-mobile">
+/* K86(J839) スマホ起点：タップ標的を48px以上に（プリセット・セグメント・クリア・書籍リンク・フッターリンク）。ⓘボタンは見た目そのままで当たり判定だけ広げる */
+.preset,.seg button,.rev-clear{min-height:48px}
+.bl{min-height:48px;display:inline-flex;align-items:center;justify-content:center}
+.sf-links a{display:inline-flex;align-items:center;min-height:48px;padding:0 8px}
+button.info{position:relative}
+button.info::after{content:"";position:absolute;inset:-12px}
+@media(max-width:600px){
+  .hero-fan,.hd .title .sub{display:none}
+  .hd h1{font-size:22px;margin:4px 0 8px}
+  .expbar .sub,.table-mid{display:none}
+  .stat{padding:6px 4px}
+  .stat .n{font-size:20px}
+  .rulefold .rf-lab{display:none}
+  .expbar .lead{font-size:14px}
+  .foot{font-size:13px}
+  .seg button[data-v="1"],.seg button[data-v="2"]{min-width:44px}
+}
+</style>
 </head>
 <body>
 
