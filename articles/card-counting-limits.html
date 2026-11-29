@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>カードカウンティングの限界｜有利なのは36%の局面、1万ラウンド後に勝ち越すのは61%〜65%（Hi-Lo計算）</title>
+<meta name="description" content="Hi-Loのカウンティングを6デッキ1.6億ラウンドで計算。有利になる局面（TC+1以上）は35.9%、ベット幅1〜10倍の平均の優位は+0.65%。1万ラウンド後に勝ち越すのは65%。学習用で、勝つ保証はありません。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://bj.shoubu-lab.com/articles/card-counting-limits">
+<meta name="theme-color" content="#123a2e">
+<meta property="og:type" content="article">
+<meta property="og:title" content="カードカウンティングの限界｜有利なのは36%の局面、1万ラウンド後に勝ち越すのは61%〜65%（Hi-Lo計算）">
+<meta property="og:description" content="Hi-Loのカウンティングを6デッキ1.6億ラウンドで計算。有利になる局面（TC+1以上）は35.9%、ベット幅1〜10倍の平均の優位は+0.65%。1万ラウンド後に勝ち越すのは65%。学習用で、勝つ保証はありません。">
+<meta property="og:url" content="https://bj.shoubu-lab.com/articles/card-counting-limits">
+<meta property="og:site_name" content="勝負ラボ">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://bj.shoubu-lab.com/articles/og_card-counting-limits.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://bj.shoubu-lab.com/articles/og_card-counting-limits.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "カードカウンティングの限界｜有利なのは36%の局面、1万ラウンド後に勝ち越すのは61%〜65%（Hi-Lo計算）", "description": "Hi-Loのカウンティングを6デッキ1.6億ラウンドで計算。有利になる局面（TC+1以上）は35.9%、ベット幅1〜10倍の平均の優位は+0.65%。1万ラウンド後に勝ち越すのは65%。学習用で、勝つ保証はありません。", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "inLanguage": "ja", "image": "https://bj.shoubu-lab.com/articles/og_card-counting-limits.jpg", "mainEntityOfPage": "https://bj.shoubu-lab.com/articles/card-counting-limits", "author": {"@type": "Organization", "name": "勝負ラボ（Shoubu Lab）"}, "publisher": {"@type": "Organization", "name": "勝負ラボ（Shoubu Lab）"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BJトレーナー", "item": "https://bj.shoubu-lab.com/"}, {"@type": "ListItem", "position": 2, "name": "解説記事", "item": "https://bj.shoubu-lab.com/articles/"}, {"@type": "ListItem", "position": 3, "name": "カードカウンティングの限界", "item": "https://bj.shoubu-lab.com/articles/card-counting-limits"}]}</script>
+<link rel="stylesheet" href="/legal.css">
+<link rel="stylesheet" href="/articles/articles.css">
+<!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
+<script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)shoubu-lab\.com$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-2VF02QTTNV');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2VF02QTTNV';document.head.appendChild(s);})();</script>
+<!-- 外部（収益先）離脱クリック計測。正本＝~/Desktop/claude/tools/oc_shared.js -->
+<script src="/oc.js" defer></script>
+<style>
+
+/* === 勝負ラボ 共通ツールナビ (SL-TOOLS-NAV v1) === */
+.sl-tools{
+  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#eef2ff))));
+  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#8b96c9)));
+  --slt-line:var(--border,var(--line,var(--d-line,#2a3566)));
+  --slt-acc:var(--gold,var(--warn,#ffd23e));
+  margin:32px 0 20px;padding:18px 0 2px;
+  border-top:1px solid var(--slt-line);
+}
+.sl-tools__lead{margin:0 0 12px;padding:0;font-size:16px;font-weight:700;line-height:1.3;color:var(--slt-acc);}
+.sl-tools__list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.sl-tools__list li{margin:0;padding:0;}
+.sl-tools__list li::before{content:none;}
+.sl-tools a,.sl-tools .sl-tools__cur{
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
+  min-height:48px;padding:11px 14px;border-radius:12px;
+  border:1px solid var(--slt-line);background:rgba(0,0,0,.28);
+  color:var(--slt-ink);text-decoration:none;margin:0;
+}
+.sl-tools a:hover{border-color:var(--slt-acc);background:rgba(0,0,0,.45);}
+.sl-tools .sl-tools__cur{border-style:dashed;}
+.sl-tools__t{font-size:16px;font-weight:700;line-height:1.3;}
+.sl-tools__d{font-size:14px;line-height:1.8;color:var(--slt-sub);}
+@media(max-width:420px){.sl-tools__list{grid-template-columns:1fr;}}
+</style>
+</head>
+<body class="art">
+<div class="doc">
+  <nav class="crumb">
+    <span class="brand">勝負ラボ<small>Shoubu Lab</small></span>
+    <span class="sep">/</span><a href="/">BJトレーナー</a><span class="sep">/</span><a href="/articles/">解説記事</a><span class="sep">/</span><span>カードカウンティングの限界</span>
+  </nav>
+  <main class="card">
+    <h1>カードカウンティングの限界を、Hi-Loの数字で確かめる</h1>
+    <p class="updated">公開日・最終更新日：2026年11月29日</p>
+    <div class="notice"><b>このページについて</b>：確率の計算を確かめる学習用の解説です。<b>現金・賭け金・賞金・ポイント等は一切扱わず、換金・出金の仕組みもありません。</b>表の数値はすべて計算上のもので、勝つことを保証しません。日本国内で法律の認めていない賭博は犯罪です。当サイトは、賭けを勧めるページではなく、オンラインカジノ等の紹介・誘導も行いません。ギャンブルは依存のリスクを伴います。お困りの場合は、お住まいの都道府県・政令指定都市の精神保健福祉センターなど、公的な相談窓口をご利用ください。</div>
+
+    <p class="lead">カードカウンティング（Hi-Lo）は、残りのカードが高い札に偏っているかを数え、有利なときにだけ賭け金を増やす方法です。では<b>有利になる局面は全体のどれくらいで、数えても、どれだけ勝ち越しやすくなるのか</b>。6デッキの卓を1.6億ラウンド回して、数字で確かめます。</p>
+    <div class="kpi"><div class="k"><span class="n">35.9%</span><span class="l">TC+1以上のラウンド</span></div><div class="k"><span class="n">+0.65%</span><span class="l">1〜10倍の平均の優位</span></div><div class="k"><span class="n">65%</span><span class="l">1万回後に勝ち越す率</span></div></div>
+    <nav class="toc" aria-label="目次"><p class="tocT">目次</p><ol><li><a href="#h-concl">先に結論です。</a></li><li><a href="#h-hilo">Hi-Loの数え方</a></li><li><a href="#h-dist">優位になる局面は、全体の約36%</a><span class="src">（自前計算）</span></li><li><a href="#h-edge">TC別の平均収支</a></li><li><a href="#h-spread">ベット幅を広げても、優位は小さい</a></li><li><a href="#h-pen">切り直しが早いと、優位はさらに小さい</a></li><li><a href="#h-real">実際の卓で効かなくなる事情</a></li><li><a href="#h-how">計算方法と、確かめたこと</a></li><li><a href="#h-limit">この計算の限界</a></li><li><a href="#h-faq">よくある質問</a></li><li><a href="#h-end">まとめと次の一歩</a></li></ol></nav>
+    <h2 id="h-concl">先に結論です。</h2>
+    <ul>
+    <li><b>数えても、有利になるのは全体の35.9%です。</b>残りの64.1%は、平均収支がマイナスのラウンドです（TC 0以下）。<span class="src">（自前計算）</span></li>
+    <li><b>ベット幅を1〜10倍に広げて、平均の優位は賭け金あたり+0.65%です。</b>1〜5倍なら+0.39%です。一定額で賭けると、−0.36%（マイナス）のままです。<span class="src">（自前計算）</span></li>
+    <li><b>優位があっても、1万ラウンド後に勝ち越している確率は、1〜5倍で61%、1〜10倍で65%です。</b>95%の確率で勝ち越すには、1〜10倍でも約177千ラウンドが必要です。<span class="src">（自前計算）</span></li>
+    <li>切り直しが早いほど、優位は小さくなります。配るのが3.0デッキまでだと、1〜10倍でも+0.16%です。<span class="src">（自前計算）</span></li>
+    </ul>
+    <p class="tnote">※特記のない限り、6デッキ・S17・DASあり・レイトサレンダーあり・ホールカード確認あり・1人対ディーラー・配るのは4.5デッキまで（75%）・基本戦略のみ（インデックスプレーなし）の自前シミュレーションです。</p>
+
+    <h2 id="h-hilo">Hi-Loの数え方</h2>
+    <p><b>Hi-Loは、札に+1・0・−1を割り当て、見た札の合計（ランニングカウント）を数えます。</b>2〜6は+1、7〜9は0、10・J・Q・K・Aは−1で、52枚の合計は0です。</p>
+    <figure class="tf"><figcaption class="tcap">Hi-Loの札の点数（1デッキ52枚）（自前の実測・2026年11月29日時点）</figcaption><div class="tablebox"><table class="dt"><thead><tr><th scope="col">札</th><th scope="col">点数</th><th scope="col">枚数</th></tr></thead><tbody><tr><th scope="row">2・3・4・5・6</th><td>+1</td><td>20枚</td></tr><tr><th scope="row">7・8・9</th><td>0</td><td>12枚</td></tr><tr><th scope="row">10・J・Q・K・A</th><td>−1</td><td>20枚</td></tr></tbody></table></div></figure>
+    <ul>
+    <li><b>例</b>：配られた札が3、K、6、9、2、A、5なら、+1−1+1+0+1−1+1＝<b>+2</b>です。<span class="src">（自前計算）</span></li>
+    <li><b>トゥルーカウント（TC）</b>＝ランニングカウント÷残りデッキ数。たとえば、ランニングカウント+8で残り4デッキなら、TCは+2です。<span class="src">（自前計算）</span></li>
+    <li>低い札（2〜6）がたくさん出た後は、残りに高い札が多く、プレイヤーが有利になります。ブラックジャックが出やすく、ディーラーもバーストしやすくなるためです。<span class="src">（自前計算）</span></li>
+    </ul>
+
+    <h2 id="h-dist">優位になる局面は、全体の約36%</h2>
+    <p><b>ラウンドの開始前に数えたTCが+1以上なのは、全体の35.9%です。</b>+2以上は19.8%、+4以上は6.2%にとどまります。</p>
+    <figure class="fg"><p class="cap">配られる前のトゥルーカウント（TC）の割合（6デッキ・75%で切り直し・目盛りは40%まで）（自前の実測・2026年11月29日時点）</p><div class="br"><span class="bl">TC −1以下</span><span class="bt"><i class="dim" style="width:94.72%"></i></span><span class="bv">37.9%</span></div><div class="br"><span class="bl">TC 0</span><span class="bt"><i class="dim" style="width:65.61%"></i></span><span class="bv">26.2%</span></div><div class="br"><span class="bl">TC +1</span><span class="bt"><i class="" style="width:40.28%"></i></span><span class="bv">16.1%</span></div><div class="br"><span class="bl">TC +2</span><span class="bt"><i class="" style="width:21.72%"></i></span><span class="bv">8.7%</span></div><div class="br"><span class="bl">TC +3</span><span class="bt"><i class="" style="width:12.17%"></i></span><span class="bv">4.9%</span></div><div class="br"><span class="bl">TC +4以上</span><span class="bt"><i class="" style="width:15.49%"></i></span><span class="bv">6.2%</span></div><figcaption>TCは、ランニングカウントを残りデッキ数で割り、最も近い整数に丸めた値です。金色の棒は、平均収支がプラスになるTC+1以上です。</figcaption></figure>
+    <ul>
+    <li>TC 0以下のラウンドは、64.1%です。ここでは、最小のベットで待つ時間になります。<span class="src">（自前計算）</span></li>
+    <li>TC +3以上は11.1%で、約9ラウンドに1回しかありません。<span class="src">（自前計算）</span></li>
+    </ul>
+
+    <h2 id="h-edge">TC別の平均収支</h2>
+    <p><b>TCが1上がるごとに、平均収支は約0.4〜0.6ポイントずつ上がります。</b>TC 0で−0.32%、TC +2で+0.83%、TC +4で+1.87%です。</p>
+    <figure class="tf"><figcaption class="tcap">トゥルーカウント別の平均収支（賭け金1に対して・表どおりの基本戦略・インデックスなし）（自前の実測・2026年11月29日時点）</figcaption><div class="tablebox"><table class="dt"><thead><tr><th scope="col">TC</th><th scope="col">出る割合</th><th scope="col">平均収支</th><th scope="col">標準誤差（％ポイント）</th></tr></thead><tbody><tr><th scope="row">−3</th><td>5.13%</td><td class="hl">−2.05%</td><td>±0.04</td></tr><tr><th scope="row">−2</th><td>9.16%</td><td class="hl">−1.45%</td><td>±0.03</td></tr><tr><th scope="row">−1</th><td>17.09%</td><td class="hl">−0.81%</td><td>±0.02</td></tr><tr><th scope="row">+0</th><td>26.25%</td><td class="hl">−0.32%</td><td>±0.02</td></tr><tr><th scope="row">+1</th><td>16.11%</td><td class="hl">+0.26%</td><td>±0.02</td></tr><tr><th scope="row">+2</th><td>8.69%</td><td class="hl">+0.83%</td><td>±0.03</td></tr><tr><th scope="row">+3</th><td>4.87%</td><td class="hl">+1.34%</td><td>±0.04</td></tr><tr><th scope="row">+4</th><td>2.77%</td><td class="hl">+1.87%</td><td>±0.05</td></tr><tr><th scope="row">+5</th><td>1.55%</td><td class="hl">+2.29%</td><td>±0.07</td></tr><tr><th scope="row">+6</th><td>0.86%</td><td class="hl">+2.79%</td><td>±0.09</td></tr></tbody></table></div><p class="tnote">※ラウンド開始前のTCごとに、そのラウンドの結果を集計しました。2つの乱数シード×8,000万ラウンドの合算です。</p></figure>
+    <figure class="fg"><p class="cap">TCごとの平均収支（賭け金1に対して・目盛りは±5%・負は赤、正は緑）（自前の実測・2026年11月29日時点）</p><div class="br"><span class="bl">TC −3</span><span class="bt"><i class="neg" style="width:41.05%"></i></span><span class="bv">−2.05%</span></div><div class="br"><span class="bl">TC −2</span><span class="bt"><i class="neg" style="width:28.97%"></i></span><span class="bv">−1.45%</span></div><div class="br"><span class="bl">TC −1</span><span class="bt"><i class="neg" style="width:16.17%"></i></span><span class="bv">−0.81%</span></div><div class="br"><span class="bl">TC +0</span><span class="bt"><i class="neg" style="width:6.43%"></i></span><span class="bv">−0.32%</span></div><div class="br"><span class="bl">TC +1</span><span class="bt"><i class="pos" style="width:5.24%"></i></span><span class="bv">+0.26%</span></div><div class="br"><span class="bl">TC +2</span><span class="bt"><i class="pos" style="width:16.62%"></i></span><span class="bv">+0.83%</span></div><div class="br"><span class="bl">TC +3</span><span class="bt"><i class="pos" style="width:26.89%"></i></span><span class="bv">+1.34%</span></div><div class="br"><span class="bl">TC +4</span><span class="bt"><i class="pos" style="width:37.43%"></i></span><span class="bv">+1.87%</span></div><div class="br"><span class="bl">TC +5</span><span class="bt"><i class="pos" style="width:45.89%"></i></span><span class="bv">+2.29%</span></div><div class="br"><span class="bl">TC +6</span><span class="bt"><i class="pos" style="width:55.90%"></i></span><span class="bv">+2.79%</span></div></figure>
+    <ul>
+    <li>平均収支がプラスになるのは、TC +1からです（+0.26%、標準誤差±0.02）。<span class="src">（自前計算）</span></li>
+    <li>TC +2以上のラウンドだけを平均すると+1.44%、TC 0以下だけを平均すると−1.07%です。<span class="src">（自前計算）</span></li>
+    </ul>
+
+    <h2 id="h-spread">ベット幅を広げても、優位は小さい</h2>
+    <p><b>1〜10倍のベット幅で、賭け金あたりの平均は+0.65%、1万ラウンド後に勝ち越しているのは65%です。</b>平均がプラスでも、結果のぶれが大きいので、勝ち越す確率は、期待するほど高くなりません。</p>
+    <figure class="tf"><figcaption class="tcap">ベット幅ごとの平均の優位と、勝ち越す確率（Hi-Lo・6デッキ・75%・基本戦略のみ）（自前の実測・2026年11月29日時点）</figcaption><div class="tablebox"><table class="dt"><thead><tr><th scope="col">ベット幅</th><th scope="col">賭け金あたりの平均</th><th scope="col">平均ベット</th><th scope="col">1ラウンドの標準偏差</th><th scope="col">1,000R後に勝ち越し</th><th scope="col">1万R後に勝ち越し</th><th scope="col">95%に必要なラウンド数</th></tr></thead><tbody><tr><th scope="row">1〜1（一定額）</th><td class="hl">−0.36%</td><td>1.00</td><td>1.14</td><td>46%</td><td>38%</td><td>―</td></tr><tr><th scope="row">1〜5</th><td class="hl">+0.39%</td><td>1.62</td><td>2.35</td><td>53%</td><td>61%</td><td>367,704</td></tr><tr><th scope="row">1〜10</th><td class="hl">+0.65%</td><td>1.83</td><td>3.02</td><td>55%</td><td>65%</td><td>176,518</td></tr></tbody></table></div><p class="tnote">※ベット幅1〜Sは、TC+1以下で1単位、TC+2以上で（2×TC−1）単位、上限S単位です。標準偏差は最小ベット単位です。勝ち越す確率は、平均と標準偏差からの正規近似です。Rはラウンド。</p></figure>
+    <figure class="tf"><figcaption class="tcap">ベット幅1〜10で、続けたラウンド数ごとの結果（最小ベット単位）（自前の実測・2026年11月29日時点）</figcaption><div class="tablebox"><table class="dt"><thead><tr><th scope="col">ラウンド数</th><th scope="col">平均の収支</th><th scope="col">1標準偏差の幅</th><th scope="col">勝ち越している確率</th></tr></thead><tbody><tr><th scope="row">100</th><td>+1.2</td><td>±30</td><td>52%</td></tr><tr><th scope="row">1,000</th><td>+11.8</td><td>±95</td><td>55%</td></tr><tr><th scope="row">10,000</th><td>+118.2</td><td>±302</td><td>65%</td></tr><tr><th scope="row">100,000</th><td>+1182.4</td><td>±955</td><td>89%</td></tr></tbody></table></div><p class="tnote">※1標準偏差の幅は、結果の約2/3が入る目安です。</p></figure>
+    <ul>
+    <li>100ラウンドでは、平均+1.2に対し、ぶれが±30です。ぶれのほうが、約26倍大きくなります。<span class="src">（自前計算）</span></li>
+    <li>1時間に100ラウンド打つと仮定すると、1万ラウンドは100時間です。それでも勝ち越すのは65%で、35%は負けています。<span class="src">（自前計算）</span></li>
+    <li>ベット幅を広げるほど平均の優位は上がりますが、標準偏差も増えます。</li>
+    </ul>
+    <a class="cta" href="/">Hi-Loの数え方を練習する<small>BJトレーナーの「カウンティング」モード（仮想チップ・無料）</small></a>
+
+    <h2 id="h-pen">切り直しが早いと、優位はさらに小さい</h2>
+    <p><b>配るのが3.0デッキまでだと、1〜10倍でも優位は+0.16%、5.0デッキまで配ると+0.84%です。</b>残りのデッキが少ないほどTCが大きく動き、有利な局面が増えるためです。</p>
+    <figure class="tf"><figcaption class="tcap">切り直しの位置（配ったデッキ数）ごとの平均の優位（賭け金あたり）（自前の実測・2026年11月29日時点）</figcaption><div class="tablebox"><table class="dt"><thead><tr><th scope="col">配ったデッキ数</th><th scope="col">自前 1〜5</th><th scope="col">自前 1〜10</th><th scope="col">Wizard of Odds 1〜5／1〜10</th></tr></thead><tbody><tr><th scope="row">3.0デッキ（50%）</th><td>+0.08%</td><td>+0.16%</td><td>―</td></tr><tr><th scope="row">4.0デッキ（67%）</th><td>+0.28%</td><td>+0.48%</td><td>0.157%／0.368%</td></tr><tr><th scope="row">4.5デッキ（75%）</th><td>+0.39%</td><td>+0.65%</td><td>0.300%／0.587%</td></tr><tr><th scope="row">5.0デッキ（83%）</th><td>+0.51%</td><td>+0.84%</td><td>0.469%／0.837%</td></tr></tbody></table></div><p class="tnote">※Wizard of Odds の値は、インデックスプレー（Illustrious 18・Fab 4）を使った Hi-Lo の6デッキの表（2026年11月29日に確認）。自前は基本戦略のみで、ベット表も違うため、完全には比べられません。</p></figure>
+    <ul>
+    <li>自前の値は、Wizard of Odds の値と、同じ桁で並びました（1〜10・5.0デッキで0.840%と0.837%）。<span class="src">（自前計算）</span></li>
+    <li>切り直しが浅い卓や、毎ラウンドシャッフルする機械では、優位がほとんど残りません。</li>
+    </ul>
+
+    <h2 id="h-real">実際の卓で効かなくなる事情</h2>
+    <p><b>この数字は、理想的な前提の上限に近い値です。</b>実際の卓には、次のような事情があります。</p>
+    <ul>
+    <li>ベット幅の変化が目立つ：TC+2以上で賭け金を3倍以上にする打ち方は、見ていれば分かります。カジノ側は、ベット幅の変化などからカウンティングを見抜く対策を取ります（PokerNewsの解説に、検出の方法が載っています・2026年11月29日に確認）。カウンティングを歓迎しないカジノが多く、見抜かれると、その卓での勝負を断られることがあるとされます。<span class="src">（自前計算）</span></li>
+    <li>数え間違い：1枚の見落としで、その後のTCがずれ続けます。数字では、この影響は入っていません。<span class="src">（自前計算）</span></li>
+    <li>複数人の卓：他の客の札も数える必要があり、1ラウンドに配られる札が増えます。<span class="src">（自前計算）</span></li>
+    <li>日本国内：法律で認められていない賭博は犯罪です。オンラインカジノの利用も推奨しません。</li>
+    </ul>
+
+    <h2 id="h-how">計算方法と、確かめたこと</h2>
+    <h3>1｜シミュレーション</h3>
+    <p>本アプリの戦略表（Wizard of Odds の戦略表と全マス一致）で、6デッキのシューを75%まで配り、1ラウンドずつ打ちました。各ラウンドの前に、Hi-Loのランニングカウントを残りデッキ数で割り、最も近い整数に丸めてTCとしました。結果を、TCごとに集計しています。</p>
+    <h3>2｜検算</h3>
+    <ul>
+    <li>乱数シードの一致：2つの独立なシード（各8,000万ラウンド）で、一定額の平均収支は−0.366%と−0.354%で、標準誤差0.013%の範囲です。<span class="src">（自前計算）</span></li>
+    <li>標準偏差：1ラウンドの標準偏差は1.141で、Wizard of Oddsの掲載値1.142（6デッキ・S17・DAS・レイトサレンダー・Aの再スプリットなどのルール）と一致しました。<span class="src">（自前計算）</span></li>
+    <li>優位の大きさ：配るのが4.5デッキまでのとき、自前の1〜10倍は0.647%で、Wizard of Oddsの0.587%と同じ桁でした。<span class="src">（自前計算）</span></li>
+    </ul>
+    <p>他の記事との違い：2026年11月29日に、検索で上位の解説（PokerNewsのカウンティングガイドなど）を開きました。Hi-Loの点数とTCの例は載っていましたが、TCごとの平均収支、ベット幅ごとの優位、勝ち越す確率の数字は載っていませんでした。この記事は、これらの数字を自前のシミュレーションで足しています。出典の一つ：</p>
+    <ul><li><span style="overflow-wrap:anywhere">https://www.pokernews.com/casino/blackjack/how-to-count-cards-in-blackjack.htm</span></li></ul>
+
+    <h2 id="h-limit">この計算の限界</h2>
+    <ul>
+    <li>基本戦略のみで、TCに応じて手を変える「インデックスプレー」は入っていません。入れると優位は少し増えます（Wizard of Oddsの値との差）。</li>
+    <li>ベット表は、この記事の決め方だけです。別のベット表では、数字が変わります。</li>
+    <li>勝ち越す確率は、平均と標準偏差からの正規近似です。破産（資金が尽きること）は入っていません。</li>
+    <li>数え間違いや、卓での対策は、数字に入っていません。</li>
+    <li>これは、確率の仕組みを知るための解説で、賭けを勧めるものでも、勝つことを保証するものでもありません。</li>
+    </ul>
+
+    <h2 id="h-faq">よくある質問</h2>
+    <details class="q" open><summary>カードカウンティングは、勝てる方法ですか？</summary><p>平均の優位はありますが、小さく、勝つ保証はありません。ベット幅1〜10倍で賭け金あたり+0.65%、1万ラウンド後に勝ち越すのは65%です。</p></details><details class="q" open><summary>カウンティングは違法ですか？</summary><p>法律の扱いは国や地域で違い、この記事では判断しません。多くのカジノは、カウンティングを歓迎しません。日本国内では、法律で認められていない賭博そのものが犯罪です。</p></details><details class="q" open><summary>Hi-Loより高度な方式は、優位が大きいですか？</summary><p>点数の細かい方式のほうが、除去の効果をよく反映します。ただし、数えるのが難しくなり、実際には数え間違いが増えます。この記事は、Hi-Loだけを計算しています。</p></details><details class="q" open><summary>なぜ、TC 0以下のラウンドが多いのですか？</summary><p>ランニングカウントは、配られるごとに増減するので、0付近に集まりやすくなります。TC+1以上は35.9%、TC −1以下は37.9%です。</p></details>
+
+    <h2 id="h-end">まとめと次の一歩</h2>
+    <ul>
+    <li>有利になるのは、TC+1以上の35.9%です。<span class="src">（自前計算）</span></li>
+    <li>ベット幅1〜10倍で、賭け金あたり+0.65%。1万ラウンド後に勝ち越すのは65%です。<span class="src">（自前計算）</span></li>
+    <li>切り直しが浅いほど優位は小さくなり、数え間違いや卓の対策は数字に入っていません。</li>
+    </ul>
+    <p>次の1アクションは、<a href="/">BJトレーナー</a>のカウンティングモードで、連続配りのランニングカウントを10回、続けて当てることです。基本戦略は、<a href="/articles/basic-strategy">ベーシックストラテジー表の記事</a>で確かめられます。</p>
+    <div class="related"><b>あわせて読む</b>
+      <a href="/articles/basic-strategy">ベーシックストラテジー表を、ディーラーのバースト率から読む</a>
+      <a href="/articles/free-bet-blackjack">フリーベット・ブラックジャックのハウスエッジ：Push 22のコストを計算</a>
+      <a href="/articles/">解説記事の一覧</a>
+    </div>
+
+  </main>
+<!-- SL-TOOLS-NAV v1 -->
+<nav class="sl-tools" aria-label="勝負ラボのツール">
+  <p class="sl-tools__lead">勝負ラボのツール</p>
+  <ul class="sl-tools__list">
+  <li><a href="https://shoubu-lab.com/" data-sl="gto"><span class="sl-tools__t">GTO Coach</span><span class="sl-tools__d">ポーカーの正解手を全ストリートで練習</span></a></li>
+  <li><a href="https://rule.shoubu-lab.com/" data-sl="rules"><span class="sl-tools__t">ポーカー ルール入門</span><span class="sl-tools__d">役・進行・用語をゼロから対人デビューまで</span></a></li>
+  <li><span class="sl-tools__cur" aria-current="page"><span class="sl-tools__t">ブラックジャック</span><span class="sl-tools__d">ベーシックストラテジー＆カウンティング（いまここ）</span></span></li>
+  <li><a href="https://shoubu-lab.com/betting/" data-sl="betting"><span class="sl-tools__t">ベッティングシステム</span><span class="sl-tools__d">マーチンゲール法ほか5法の破綻を実測</span></a></li>
+  <li><a href="https://shoubu-lab.com/edge/" data-sl="edge"><span class="sl-tools__t">還元率ランキング</span><span class="sl-tools__d">控除率・期待値・ケリー基準の計算機</span></a></li>
+  <li><a href="https://shoubu-lab.com/koei/" data-sl="koei"><span class="sl-tools__t">公営競技の資金管理</span><span class="sl-tools__d">競馬・競艇で同じ手法を検証する</span></a></li>
+  <li><a href="https://shoubu-lab.com/hall/" data-sl="hall"><span class="sl-tools__t">ホールデータラボ</span><span class="sl-tools__d">城南8店の実測値と、外れた検証記録</span></a></li>
+  </ul>
+</nav>
+<script>
+/* SL-TOOLS-NAV v1: ツール間の回遊をGA4に送る */
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('.sl-tools a[data-sl]'):null;
+  if(!a||typeof window.gtag!=='function')return;
+  window.gtag('event','tool_nav_click',{tool:a.getAttribute('data-sl'),from_host:location.hostname,link_url:a.href});
+},true);
+</script>
+  <footer class="pagefoot">
+    <a href="/">BJトレーナー</a>
+    <a href="/articles/">解説記事</a>
+    <a href="/privacy">プライバシーポリシー</a>
+    <a href="/disclaimer">免責事項</a>
+    <a href="/operator">運営者情報</a>
+    <a href="/contact">お問い合わせ</a>
+    <span class="cw">© 2026 勝負ラボ（Shoubu Lab）</span>
+  </footer>
+</div>
+</body>
+</html>

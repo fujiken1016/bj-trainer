@@ -399,6 +399,17 @@
   .sf-links a:hover{color:var(--gold)}
   .sf-note{font-size:11.5px; color:var(--ink-dim); line-height:1.7; max-width:520px; margin:0 auto 10px}
   .sf-cw{font-size:11px; color:var(--ink-dim); opacity:.7; letter-spacing:.04em}
+  /* 解説記事への導線（J787・BJ内の新設） */
+  .arts{max-width:760px; margin:34px auto 0; padding:22px 18px; background:var(--panel); border:1px solid var(--border); border-radius:14px}
+  .arts h2{font-family:var(--serif); font-weight:600; font-size:19px; color:var(--gold); margin:0 0 7px}
+  .arts-lead{font-size:14px; color:var(--ink-dim); line-height:1.85; margin:0 0 14px}
+  .arts-list{list-style:none; margin:0; padding:0; display:grid; gap:10px}
+  .arts-list a{display:block; text-decoration:none; color:var(--ink); background:#00000026; border:1px solid var(--border); border-radius:12px; padding:13px 15px; min-height:48px; box-sizing:border-box}
+  .arts-list a:hover{border-color:var(--gold)}
+  .arts-list .at{display:block; font-weight:700; font-size:15px; color:var(--gold); line-height:1.55}
+  .arts-list .ad{display:block; font-size:14px; color:var(--ink-dim); line-height:1.75; margin-top:3px}
+  .arts-more{display:inline-block; margin-top:10px; padding:12px 0; font-size:14px; color:var(--gold); min-height:48px; box-sizing:border-box}
+  .artlink{display:inline-block; font-size:14px; line-height:1.7; padding:12px 0; min-height:48px; box-sizing:border-box; color:var(--gold)}
   /* 学びを深める本（アフィリエイト書籍紹介） */
   .books{max-width:760px; margin:34px auto 0; padding:22px 18px; background:var(--panel); border:1px solid var(--border); border-radius:14px}
   .books-head{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:7px}
@@ -754,7 +765,7 @@ header.hd{display:block;text-align:center}
       <div class="fbnote" id="rule-pending" role="status"></div>
     </div>
     </details>
-    <div class="fbnote" id="fbnote" style="margin-bottom:18px">Free Bet（6デッキ・H17・Push22 固定／Wizard of Odds 実ベット表準拠）：フリーダブル<b>9/10/11</b>とフリースプリット<b>10以外の全ペア</b>は常に実行（<b>5,5はダブル・10,10はスタンド</b>）。ソフトは<b>A,2〜A,4は常にヒット</b>。ディーラー22はプッシュ。<b>サレンダー</b>はテーブル次第なので左のトグルで切替可。他トグルは無効。</div>
+    <div class="fbnote" id="fbnote" style="margin-bottom:18px">Free Bet（6デッキ・H17・Push22 固定／Wizard of Odds 実ベット表準拠）：フリーダブル<b>9/10/11</b>とフリースプリット<b>10以外の全ペア</b>は常に実行（<b>5,5はダブル・10,10はスタンド</b>）。ソフトは<b>A,2〜A,4は常にヒット</b>。ディーラー22はプッシュ。<b>サレンダー</b>はテーブル次第なので左のトグルで切替可。他トグルは無効。 <a class="artlink" href="/articles/free-bet-blackjack">Free Betのハウスエッジを数字で見る ▸</a></div>
     <div style="height:10px"></div>
 
     <div class="expbar" id="expbar">
@@ -875,9 +886,21 @@ header.hd{display:block;text-align:center}
       <div class="cactions">
         <button class="btn gold" id="startBtn">スタート</button>
       </div>
-      <div class="foot">ランニング=場全体の累計。連続配りモードは最後にRCを入力。タグ付けは1枚ずつ ±を押して反射を鍛える。</div>
+      <div class="foot">ランニング=場全体の累計。連続配りモードは最後にRCを入力。タグ付けは1枚ずつ ±を押して反射を鍛える。 <a class="artlink" href="/articles/card-counting-limits">カウンティングの限界を数字で見る ▸</a></div>
     </div>
   </div>
+
+  <!-- ===== 解説記事（J787）：アプリ → 記事の導線 ===== -->
+  <section class="arts" id="articles" aria-label="解説記事">
+    <h2>📖 解説記事</h2>
+    <p class="arts-lead">練習で使っている戦略表や数字の根拠を、自前の計算とシミュレーションで確かめた解説です（学習用・現金は扱いません）。</p>
+    <ul class="arts-list">
+      <li><a href="/articles/basic-strategy"><span class="at">ベーシックストラテジー表を、ディーラーのバースト率から読む</span><span class="ad">6デッキ・S17の表と、手ごとの期待値</span></a></li>
+      <li><a href="/articles/free-bet-blackjack"><span class="at">フリーベット・ブラックジャックを、Push 22と無料チップの確率で読む</span><span class="ad">ディーラーが22になる割合と、ハウスエッジ</span></a></li>
+      <li><a href="/articles/card-counting-limits"><span class="at">カードカウンティングの限界を、Hi-Loの数字で確かめる</span><span class="ad">有利な局面の割合と、勝ち越す確率</span></a></li>
+    </ul>
+    <a class="arts-more" href="/articles/">解説記事の一覧 ▸</a>
+  </section>
 
   <!-- ===== 学びを深める本（楽天アフィリエイト・書籍のみ／賭博系リンクは掲載しない） ===== -->
   <section class="books" id="books" aria-label="学びを深める本">
@@ -937,6 +960,7 @@ document.addEventListener('click',function(e){
     <div class="sf-links">
       <a href="privacy.html">プライバシーポリシー</a>
       <a href="disclaimer.html">免責事項</a>
+      <a href="/articles/">解説記事</a>
       <a href="operator.html">運営者情報</a>
       <a href="contact.html">お問い合わせ</a>
     </div>
