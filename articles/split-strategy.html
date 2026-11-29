@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ブラックジャックのスプリット表｜A,A・8,8は全部分け、10,10は分けない</title>
+<meta name="description" content="ブラックジャックでペアを分ける表を、無限デッキの期待値計算と6デッキの乱数試行で確認。A,Aと8,8は全上札で分け、得の約62％を占める。10,10を毎回分けると平均の損が約6ポイント増える。DASの有無の違いも。学習用で、勝つ保証はありません。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://bj.shoubu-lab.com/articles/split-strategy">
+<meta name="theme-color" content="#123a2e">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ブラックジャックのスプリット表｜A,A・8,8は全部分け、10,10は分けない">
+<meta property="og:description" content="ブラックジャックでペアを分ける表を、無限デッキの期待値計算と6デッキの乱数試行で確認。A,Aと8,8は全上札で分け、得の約62％を占める。10,10を毎回分けると平均の損が約6ポイント増える。DASの有無の違いも。学習用で、勝つ保証はありません。">
+<meta property="og:url" content="https://bj.shoubu-lab.com/articles/split-strategy">
+<meta property="og:site_name" content="勝負ラボ">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://bj.shoubu-lab.com/articles/og_split-strategy.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://bj.shoubu-lab.com/articles/og_split-strategy.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ブラックジャックのスプリット表｜A,A・8,8は全部分け、10,10は分けない", "description": "ブラックジャックでペアを分ける表を、無限デッキの期待値計算と6デッキの乱数試行で確認。A,Aと8,8は全上札で分け、得の約62％を占める。10,10を毎回分けると平均の損が約6ポイント増える。DASの有無の違いも。学習用で、勝つ保証はありません。", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "inLanguage": "ja", "image": "https://bj.shoubu-lab.com/articles/og_split-strategy.jpg", "mainEntityOfPage": "https://bj.shoubu-lab.com/articles/split-strategy", "author": {"@type": "Organization", "name": "勝負ラボ（Shoubu Lab）"}, "publisher": {"@type": "Organization", "name": "勝負ラボ（Shoubu Lab）"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BJトレーナー", "item": "https://bj.shoubu-lab.com/"}, {"@type": "ListItem", "position": 2, "name": "解説記事", "item": "https://bj.shoubu-lab.com/articles/"}, {"@type": "ListItem", "position": 3, "name": "スプリット表", "item": "https://bj.shoubu-lab.com/articles/split-strategy"}]}</script>
+<link rel="stylesheet" href="/legal.css">
+<link rel="stylesheet" href="/articles/articles.css">
+<!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
+<script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)shoubu-lab\.com$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-2VF02QTTNV');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2VF02QTTNV';document.head.appendChild(s);})();</script>
+<!-- 外部（収益先）離脱クリック計測。正本＝~/Desktop/claude/tools/oc_shared.js -->
+<script src="/oc.js" defer></script>
+<style>
+
+/* === 勝負ラボ 共通ツールナビ (SL-TOOLS-NAV v1) === */
+.sl-tools{
+  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#eef2ff))));
+  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#8b96c9)));
+  --slt-line:var(--border,var(--line,var(--d-line,#2a3566)));
+  --slt-acc:var(--gold,var(--warn,#ffd23e));
+  margin:32px 0 20px;padding:18px 0 2px;
+  border-top:1px solid var(--slt-line);
+}
+.sl-tools__lead{margin:0 0 12px;padding:0;font-size:16px;font-weight:700;line-height:1.3;color:var(--slt-acc);}
+.sl-tools__list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.sl-tools__list li{margin:0;padding:0;}
+.sl-tools__list li::before{content:none;}
+.sl-tools a,.sl-tools .sl-tools__cur{
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
+  min-height:48px;padding:11px 14px;border-radius:12px;
+  border:1px solid var(--slt-line);background:rgba(0,0,0,.28);
+  color:var(--slt-ink);text-decoration:none;margin:0;
+}
+.sl-tools a:hover{border-color:var(--slt-acc);background:rgba(0,0,0,.45);}
+.sl-tools .sl-tools__cur{border-style:dashed;}
+.sl-tools__t{font-size:16px;font-weight:700;line-height:1.3;}
+.sl-tools__d{font-size:14px;line-height:1.8;color:var(--slt-sub);}
+@media(max-width:420px){.sl-tools__list{grid-template-columns:1fr;}}
+</style>
+</head>
+<body class="art">
+<div class="doc">
+  <nav class="crumb">
+    <span class="brand">勝負ラボ<small>Shoubu Lab</small></span>
+    <span class="sep">/</span><a href="/">BJトレーナー</a><span class="sep">/</span><a href="/articles/">解説記事</a><span class="sep">/</span><span>スプリット表</span>
+  </nav>
+  <main class="card">
+    <h1>ブラックジャックのスプリットを、期待値で読む</h1>
+    <p class="updated">公開日・最終更新日：2026年11月30日</p>
+    <div class="notice"><b>このページについて</b>：確率の計算を確かめる学習用の解説です。<b>現金・賭け金・賞金・ポイント等は一切扱わず、換金・出金の仕組みもありません。</b>表の数値はすべて計算上のもので、勝つことを保証しません。日本国内で法律の認めていない賭博は犯罪です。当サイトは、賭けを勧めるページではなく、オンラインカジノ等の紹介・誘導も行いません。ギャンブルは依存のリスクを伴います。お困りの場合は、お住まいの都道府県・政令指定都市の精神保健福祉センターなど、公的な相談窓口をご利用ください。</div>
+
+    <p class="lead">スプリットは、同じ数字の2枚を、2つの手に分けるルールです。<b>分けるかどうかは、「分けた2手の期待値の合計」が「分けないときの最善」より高いかで決まります。</b>ペア別・上札別に、期待値を厳密に比べて、分ける手と、その得の大きさ、間違えたときの損を洗い出しました。</p>
+    <div class="kpi"><div class="k"><span class="n">+0.58%</span><span class="l">スプリットがある卓の差（無限デッキ・厳密。6デッキの乱数では+0.56%）</span></div><div class="k"><span class="n">62%</span><span class="l">A,Aと8,8が占める得</span></div><div class="k"><span class="n">5.9ポイント</span><span class="l">10,10を毎回分けたときの収支の悪化（乱数）</span></div></div>
+    <nav class="toc" aria-label="目次"><p class="tocT">目次</p><ol><li><a href="#h-concl">結論：分けるのは、A,A・8,8と、弱い上札の小さなペア</a></li><li><a href="#h-rule">スプリットの仕組み</a></li><li><a href="#h-chart">分ける表</a></li><li><a href="#h-which">手ごとの期待値</a></li><li><a href="#h-size">得は、A,Aと8,8に集中する</a></li><li><a href="#h-pair">ペアを配られた1手の結果</a></li><li><a href="#h-err">間違いの損：10,10を分けると桁違いに損</a></li><li><a href="#h-das">DASとH17で、表はどう変わるか</a></li><li><a href="#h-how">計算方法と、確かめたこと</a></li><li><a href="#h-woo">外部の数字との照合</a></li><li><a href="#h-limit">この計算の限界</a></li><li><a href="#h-faq">よくある質問</a></li><li><a href="#h-end">まとめと次の一歩</a></li></ol></nav>
+    <h2 id="h-concl">結論：分けるのは、A,A・8,8と、弱い上札の小さなペア</h2>
+    <ul>
+    <li><b>A,Aと8,8は、すべての上札で分けます。</b>8,8は、合計16で弱い手です。上札10でも、分けると損が−0.54から−0.48に減ります。<span class="src">（自前計算）</span></li>
+    <li>2,2・3,3・7,7は上札2〜7、6,6は2〜6、4,4は5〜6だけです。9,9は、7・10・Aのときだけ分けず、スタンドします。<span class="src">（自前計算）</span></li>
+    <li>5,5と10,10は、分けません。5,5は10としてダブル（上札10とAはヒット）、10,10は20としてスタンドが、ずっと得です。<span class="src">（自前計算）</span></li>
+    <li>スプリットがある卓は、ない卓より、平均の損が約0.56ポイント小さくなります（乱数・6デッキ・S17）。得の約62％は、A,Aと8,8です。<span class="src">（自前計算）</span></li>
+    </ul>
+    <p class="tnote">※「賭け金1あたり」は計算上の単位で、実際の金銭は扱いません。特記のない限り、無限デッキ・ディーラーがホールカードを確認する卓・DASあり・4手まで再スプリット・Aは1枚ずつで再スプリットなし・サレンダーなしです。</p>
+
+    <h2 id="h-rule">スプリットの仕組み</h2>
+    <ul>
+    <li class="t">最初の2枚が同じ数字のときに、同じ額の賭けを足して、2つの手に分けます。</li>
+    <li class="t">それぞれの手に、新しい1枚が配られ、別々に打ちます。</li>
+    <li class="t">Aを分けた手には、1枚ずつしか配られません（BJトレーナー〔本サイト〕のエンジンと、この記事の前提）。</li>
+    </ul>
+    <p><b>2つの手の勝ち負けは、別々に決まります。</b>分けると、賭け金が2倍になるので、期待値も損も、2倍の幅で動きます。</p>
+    <p>分けた後の手にダブルできる卓を、DAS（ダブル・アフター・スプリット）といいます。DASの有無で、小さなペアの分け方が変わります（あとで扱います）。</p>
+
+    <h2 id="h-chart">分ける表</h2>
+    <p><b>分けるか、分けないかを、ペアと上札の全部で、厳密に比べた表です。</b>紫のPが、スプリットです。ほかの文字は、分けないときの最善（S・H・D）です。</p>
+    <div class="legend"><span><i class="cH" style="background:#2f7d5b;color:#fff">H</i>ヒット（もう1枚引く）</span><span><i style="background:#b1463a;color:#fff">S</i>スタンド（引かない）</span><span><i style="background:#c99a3c;color:#241f10">D</i>ダブルダウン</span><span><i style="background:#6f5aa6;color:#fff">P</i>スプリット</span></div>
+    <figure class="tf"><figcaption class="tcap">ペアの表（P＝スプリット。ほかの文字は、分けないときの最善・S17・DASあり）（厳密計算・2026年11月30日時点）</figcaption><div class="tablebox fit"><table class="chart"><thead><tr><th scope="col"></th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th><th scope="col">A</th></tr></thead><tbody><tr><th scope="row">2,2</th><td class="cP">P</td><td class="cP">P</td><td class="cP">P</td><td class="cP">P</td><td class="cP">P</td><td class="cP">P</td><td class="cH">H</td><td class="cH">H</td><td class="cH">H</td><td class="cH">H</td></tr><tr><th scope="row">3,3</th><td class="cP">P</td><td class="cP">P</td><td class="cP">P</td><td class="cP">P</td><td class="cP">P</td><td class="cP">P</td><td class="cH">H</td><td class="cH">H</td><td class="cH">H</td><td class="cH">H</td></tr><tr><th scope="row">4,4</th><td class="cH">H</td><td class="cH">H</td><td class="cH">H</td><td class="cP">P</td><td class="cP">P</td><td class="cH">H</td><td class="cH">H</td><td class="cH">H</td><td class="cH">H</td><td class="cH">H</td></tr><tr><th scope="row">5,5</th><td class="cD">D</td><td class="cD">D</td><td class="cD">D</td><td class="cD">D</td><td class="cD">D</td><td class="cD">D</td><td class="cD">D</td><td class="cD">D</td><td class="cH">H</td><td class="cH">H</td></tr><tr><th scope="row">6,6</th><td class="cP">P</td><td class="cP">P</td><td class="cP">P</td><td class="cP">P</td><td class="cP">P</td><td class="cH">H</td><td class="cH">H</td><td class="cH">H</td><td class="cH">H</td><td class="cH">H</td></tr><tr><th scope="row">7,7</th><td class="cP">P</td><td class="cP">P</td><td class="cP">P</td><td class="cP">P</td><td class="cP">P</td><td class="cP">P</td><td class="cH">H</td><td class="cH">H</td><td class="cH">H</td><td class="cH">H</td></tr><tr><th scope="row">8,8</th><td class="cP">P</td><td class="cP">P</td><td class="cP">P</td><td class="cP">P</td><td class="cP">P</td><td class="cP">P</td><td class="cP">P</td><td class="cP">P</td><td class="cP">P</td><td class="cP">P</td></tr><tr><th scope="row">9,9</th><td class="cP">P</td><td class="cP">P</td><td class="cP">P</td><td class="cP">P</td><td class="cP">P</td><td class="cS">S</td><td class="cP">P</td><td class="cP">P</td><td class="cS">S</td><td class="cS">S</td></tr><tr><th scope="row">10,10</th><td class="cS">S</td><td class="cS">S</td><td class="cS">S</td><td class="cS">S</td><td class="cS">S</td><td class="cS">S</td><td class="cS">S</td><td class="cS">S</td><td class="cS">S</td><td class="cS">S</td></tr><tr><th scope="row">A,A</th><td class="cP">P</td><td class="cP">P</td><td class="cP">P</td><td class="cP">P</td><td class="cP">P</td><td class="cP">P</td><td class="cP">P</td><td class="cP">P</td><td class="cP">P</td><td class="cP">P</td></tr></tbody></table></div></figure>
+    <ul>
+    <li>A,Aと8,8は、全マスでPです。<span class="src">（自前計算）</span></li>
+    <li>9,9は、2〜6・8・9で分けます。7・10・Aでは、スタンドのほうが得です。<span class="src">（自前計算）</span></li>
+    <li>7,7は2〜7、2,2・3,3は2〜7、6,6は2〜6、4,4は5・6で分けます。<span class="src">（自前計算）</span></li>
+    <li>5,5は、上札2〜9でダブル、10とAでヒットです。10,10は、全部スタンドです。<span class="src">（自前計算）</span></li>
+    <li>本アプリの表と比べると、80マス（5,5と10,10を除く8種類のペア×上札10）のうち80マスで、分けるかどうかが一致しました。<span class="src">（自前計算）</span></li>
+    </ul>
+
+    <h2 id="h-which">手ごとの期待値</h2>
+    <figure class="tf"><figcaption class="tcap">代表的なペアの期待値（賭け金1あたり・無限デッキ・ディーラーBJなし確認後）（厳密計算・2026年11月30日時点）</figcaption><div class="tablebox"><table class="dt"><thead><tr><th scope="col">手</th><th scope="col">分ける</th><th scope="col">分けない（最善）</th><th scope="col">差（分ける−分けない）</th><th scope="col">判定</th></tr></thead><tbody><tr><th scope="row">8,8 vs 10</th><td>−0.481</td><td>−0.540（ヒット）</td><td class="hl">+0.059</td><td><b>分ける</b></td></tr><tr><th scope="row">8,8 vs A</th><td>−0.373</td><td>−0.517（ヒット）</td><td class="hl">+0.145</td><td><b>分ける</b></td></tr><tr><th scope="row">A,A vs A</th><td>+0.109</td><td>−0.020（ヒット）</td><td class="hl">+0.130</td><td><b>分ける</b></td></tr><tr><th scope="row">9,9 vs 7</th><td>+0.370</td><td>+0.400（スタンド）</td><td class="hl">−0.030</td><td>スタンド（分けない）</td></tr><tr><th scope="row">9,9 vs 10</th><td>−0.297</td><td>−0.178（スタンド）</td><td class="hl">−0.118</td><td>スタンド（分けない）</td></tr><tr><th scope="row">10,10 vs 6</th><td>+0.468</td><td>+0.704（スタンド）</td><td class="hl">−0.236</td><td>スタンド（分けない）</td></tr><tr><th scope="row">5,5 vs 6</th><td>+0.045</td><td>+0.576（ダブル）</td><td class="hl">−0.530</td><td>ダブル（分けない）</td></tr><tr><th scope="row">4,4 vs 5</th><td>+0.082</td><td>+0.071（ヒット）</td><td class="hl">+0.011</td><td><b>分ける</b></td></tr><tr><th scope="row">4,4 vs 4</th><td>−0.012</td><td>+0.039（ヒット）</td><td class="hl">−0.050</td><td>ヒット（分けない）</td></tr><tr><th scope="row">6,6 vs 7</th><td>−0.257</td><td>−0.213（ヒット）</td><td class="hl">−0.044</td><td>ヒット（分けない）</td></tr><tr><th scope="row">2,2 vs 8</th><td>−0.174</td><td>−0.159（ヒット）</td><td class="hl">−0.015</td><td>ヒット（分けない）</td></tr><tr><th scope="row">7,7 vs 7</th><td>−0.050</td><td>−0.321（ヒット）</td><td class="hl">+0.271</td><td><b>分ける</b></td></tr><tr><th scope="row">7,7 vs 8</th><td>−0.389</td><td>−0.372（ヒット）</td><td class="hl">−0.017</td><td>ヒット（分けない）</td></tr></tbody></table></div><p class="tnote">※差がプラスなら分けるほうが得、マイナスなら分けないほうが得です。「分ける」は、2つに分けた手の合計（賭け金2枚ぶん）を、最初の賭け金1あたりにした値で、4手までの再スプリット・ダブルアフタースプリットを含みます。</p></figure>
+    <ul>
+    <li>8,8 vs 10は、分けると−0.481で、ヒットやスタンドの−0.540より、約0.06得です。「分けても勝てる」わけではなく、「損が減る」分け方です。<span class="src">（自前計算）</span></li>
+    <li>8,8 vs Aは、分けると−0.373で、ヒットの−0.517より0.14得です。上札がAのときは、どの打ち方も損です。分けて、8から2手をやり直すほうが、損が小さくなります（理由は、分けて測っていません）。<span class="src">（自前計算）</span></li>
+    <li>9,9 vs 7は、スタンドが+0.400で、分ける+0.370より0.03得です。18が、ディーラーの7（最も多いのは17）に勝ちやすいからです。<span class="src">（自前計算）</span></li>
+    <li>10,10 vs 6は、スタンドが+0.704です。分けると+0.468で、0.24損です。20は、分ける理由がありません。<span class="src">（自前計算）</span></li>
+    <li>5,5 vs 6は、10としてダブルすると+0.576です。分ける+0.045より、0.53得です。<span class="src">（自前計算）</span></li>
+    </ul>
+    <a class="cta" href="/">スプリットの判断を、練習で確かめる<small>BJトレーナーの「ストラテジー」でスプリット（P）を選びます（仮想チップ・換金不可・無料）</small></a>
+
+    <h2 id="h-size">得は、A,Aと8,8に集中する</h2>
+    <p>ペアを分けて得する場面は、ラウンド全体の約2.6％です（無限デッキの厳密計算で、分ける上札の確率を足した値）。<b>その得の約62％が、A,Aと8,8です。</b></p>
+    <figure class="fg"><p class="cap">分けることで増える得の内訳（1ラウンドあたり・S17・目盛りは0.2ポイントまで）（厳密計算・2026年11月30日時点）</p><div class="br"><span class="bl">A,A</span><span class="bt"><i class="" style="width:90.45%"></i></span><span class="bv">+0.181%</span></div><div class="br"><span class="bl">8,8</span><span class="bt"><i class="" style="width:87.32%"></i></span><span class="bv">+0.175%</span></div><div class="br"><span class="bl">7,7</span><span class="bt"><i class="dim" style="width:36.78%"></i></span><span class="bv">+0.074%</span></div><div class="br"><span class="bl">9,9</span><span class="bt"><i class="dim" style="width:21.52%"></i></span><span class="bv">+0.043%</span></div><div class="br"><span class="bl">6,6</span><span class="bt"><i class="dim" style="width:20.48%"></i></span><span class="bv">+0.041%</span></div><div class="br"><span class="bl">2,2</span><span class="bt"><i class="dim" style="width:15.49%"></i></span><span class="bv">+0.031%</span></div><div class="br"><span class="bl">3,3</span><span class="bt"><i class="dim" style="width:14.37%"></i></span><span class="bv">+0.029%</span></div><div class="br"><span class="bl">4,4</span><span class="bt"><i class="dim" style="width:1.08%"></i></span><span class="bv">+0.002%</span></div><figcaption>A,Aと8,8だけで、全体の約62％です。</figcaption></figure>
+    <ul>
+    <li>A,Aは+0.18%、8,8は+0.17%（1ラウンドあたり）で、ほぼ同じ大きさです。<span class="src">（自前計算）</span></li>
+    <li>7,7は+0.07%、9,9は+0.04%、6,6は+0.04%です。<span class="src">（自前計算）</span></li>
+    <li>4,4は+0.002%と、ほぼゼロです。DASがある卓の、5・6のときだけの、わずかな得です。<span class="src">（自前計算）</span></li>
+    </ul>
+
+    <h2 id="h-pair">ペアを配られた1手の結果</h2>
+    <p>ペアは、ラウンドの約13.8％で配られます（10,10を含む）。ペアごとの、分ける価値は、次のとおりです。</p>
+    <figure class="tf"><figcaption class="tcap">ペアを配られた1手あたりの、表どおりと「ペアを全部やめる」の平均（6デッキ・S17・乱数・最初の賭け金1あたり）（自前の乱数・2026年11月30日時点）</figcaption><div class="tablebox"><table class="dt"><thead><tr><th scope="col">最初の2枚</th><th scope="col">ラウンドに占める割合</th><th scope="col">表で分ける上札</th><th scope="col">表どおり</th><th scope="col">全部やめる</th><th scope="col">差</th></tr></thead><tbody><tr><th scope="row">A,A</th><td>0.54%</td><td>すべて</td><td>+0.382</td><td>+0.053</td><td class="hl">+0.329</td></tr><tr><th scope="row">8,8</th><td>0.54%</td><td>すべて</td><td>−0.076</td><td>−0.386</td><td class="hl">+0.309</td></tr><tr><th scope="row">9,9</th><td>0.54%</td><td>2〜6・8・9</td><td>+0.120</td><td>+0.045</td><td class="hl">+0.075</td></tr><tr><th scope="row">7,7</th><td>0.54%</td><td>2〜7</td><td>−0.211</td><td>−0.345</td><td class="hl">+0.134</td></tr><tr><th scope="row">6,6</th><td>0.54%</td><td>2〜6</td><td>−0.206</td><td>−0.284</td><td class="hl">+0.078</td></tr><tr><th scope="row">3,3</th><td>0.54%</td><td>2〜7</td><td>−0.145</td><td>−0.202</td><td class="hl">+0.057</td></tr><tr><th scope="row">2,2</th><td>0.54%</td><td>2〜7</td><td>−0.099</td><td>−0.158</td><td class="hl">+0.059</td></tr><tr><th scope="row">4,4</th><td>0.54%</td><td>5・6</td><td>−0.076</td><td>−0.081</td><td class="hl">+0.005</td></tr><tr><th scope="row">5,5</th><td>0.54%</td><td>なし</td><td>+0.275</td><td>+0.274</td><td class="hl">+0.001</td></tr><tr><th scope="row">10,10</th><td>8.94%</td><td>なし</td><td>+0.659</td><td>+0.659</td><td class="hl">±0.000</td></tr></tbody></table></div><p class="tnote">※10,10は、10・J・Q・Kの組合せ全部です。「ラウンドに占める割合」は、全ラウンドを分母に、ディーラーのブラックジャックのラウンドを除いた回数を数えています。</p></figure>
+    <ul>
+    <li>A,Aは、表どおりで1手の平均が+0.382です。分けなければ+0.053で、差は大きいです。<span class="src">（自前計算）</span></li>
+    <li>8,8は、表どおりでも、1手の平均が−0.076とマイナスです。分けなければ−0.386で、さらに悪化します。<span class="src">（自前計算）</span></li>
+    <li>5,5と10,10は、分けないので、表どおりも全部やめるも、同じ値です（差は誤差の範囲です）。<span class="src">（自前計算）</span></li>
+    </ul>
+
+    <h2 id="h-err">間違いの損：10,10を分けると桁違いに損</h2>
+    <p>スプリットの間違いは、2種類あります。分けるべき手を分けないミスと、分けてはいけない手を分けるミスです。</p>
+    <figure class="fg"><p class="cap">間違いの損（表どおりとの差・1ラウンドあたり・6デッキS17・乱数・目盛りは6ポイントまで）（自前の乱数・2026年11月30日時点）</p><div class="br"><span class="bl">8,8を分けない</span><span class="bt"><i class="neg" style="width:2.68%"></i></span><span class="bv">−0.16%</span></div><div class="br"><span class="bl">ペアを全部やめる</span><span class="bt"><i class="neg" style="width:9.29%"></i></span><span class="bv">−0.56%</span></div><div class="br"><span class="bl">10,10を毎回分ける</span><span class="bt"><i class="neg" style="width:97.58%"></i></span><span class="bv">−5.85%</span></div><figcaption>10,10の分けすぎは、桁違いの損です。</figcaption></figure>
+    <figure class="tf"><figcaption class="tcap">表どおりと、間違った打ち方の平均の収支（6デッキ・S17・サレンダーなし・1ラウンドあたり）（自前の乱数・2026年11月30日時点）</figcaption><div class="tablebox"><table class="dt"><thead><tr><th scope="col">打ち方</th><th scope="col">平均</th><th scope="col">表どおりとの差</th></tr></thead><tbody><tr><th scope="row">表どおり（スプリットあり）</th><td>−0.44%</td><td class="hl">—</td></tr><tr><th scope="row">8,8を分けない（ヒット・スタンドで打つ）</th><td>−0.60%</td><td class="hl">−0.16%（±0.01）</td></tr><tr><th scope="row">ペアを全部やめる（同じ合計として打つ）</th><td>−0.99%</td><td class="hl">−0.56%（±0.01）</td></tr><tr><th scope="row">10,10を毎回分ける</th><td>−6.29%</td><td class="hl">−5.85%（±0.01）</td></tr></tbody></table></div><p class="tnote">※ラウンド数は各4億（2シードの合計）、「ペアを全部やめる」と「8,8を分けない」は、同じ表で、スプリットの代わりに同じ合計のヒット・スタンド・ダブルをします。（±）は標準誤差です。</p></figure>
+    <ul>
+    <li><b>10,10を毎回分けると、平均の損が約5.9ポイント増えます。</b>20は、すでに強い手です。2つの10にばらすと、勝ちやすい20を手放します。<span class="src">（自前計算）</span></li>
+    <li>8,8を分けないと、約0.16ポイント損です。16は、ヒットでもスタンドでも弱い手だからです。<span class="src">（自前計算）</span></li>
+    <li>ペアを全部やめると、約0.56ポイント損です。「ペアを分けない」のも、はっきり損です。<span class="src">（自前計算）</span></li>
+    </ul>
+
+    <h2 id="h-das">DASとH17で、表はどう変わるか</h2>
+    <p>DASがない卓では、小さなペアの分け方が変わります。</p>
+    <figure class="tf"><figcaption class="tcap">DASがあるかないかで、分け方が変わるマス（分ける−分けないの差・S17）（厳密計算・2026年11月30日時点）</figcaption><div class="tablebox"><table class="dt"><thead><tr><th scope="col">手</th><th scope="col">DASあり</th><th scope="col">DASなし</th></tr></thead><tbody><tr><th scope="row">2,2 vs 2</th><td>+0.031</td><td>−0.037</td></tr><tr><th scope="row">2,2 vs 3</th><td>+0.067</td><td>−0.017</td></tr><tr><th scope="row">3,3 vs 2</th><td>+0.003</td><td>−0.060</td></tr><tr><th scope="row">3,3 vs 3</th><td>+0.051</td><td>−0.030</td></tr><tr><th scope="row">4,4 vs 5</th><td>+0.011</td><td>−0.096</td></tr><tr><th scope="row">4,4 vs 6</th><td>+0.036</td><td>−0.093</td></tr><tr><th scope="row">6,6 vs 2</th><td>+0.041</td><td>−0.028</td></tr></tbody></table></div><p class="tnote">※差がプラスなら分けるほうが得です。DASなしは、分けた後の手にダブルできない卓です。DASありの表との差は、これらの7マスだけです。</p></figure>
+    <ul>
+    <li>DASがないと、2,2と3,3は、上札2・3で分けません。4,4は、5・6でも分けません。6,6は、上札2で分けません。<span class="src">（自前計算）</span></li>
+    <li>厳密計算で、DASなしの得は+0.43%、DASありは+0.58%で、差は約0.14ポイントです。乱数（6デッキ）の、表どおりの平均は、DASありで−0.44%、DASなしで−0.58%で、差は約0.14ポイントです。<span class="src">（自前計算）</span></li>
+    <li>ディーラーがソフト17でも引く（H17）卓は、サレンダーなしなら、ペアの分け方は、S17と同じでした（厳密計算の得は+0.57%）。<span class="src">（自前計算）</span></li>
+    </ul>
+
+    <h2 id="h-how">計算方法と、確かめたこと</h2>
+    <h3>1｜厳密計算</h3>
+    <p>無限デッキで、ディーラーの最終結果の確率（ブラックジャックでないと確認した後）を出し、分ける・分けないの期待値を比べました。分けた後の手は、ヒット・スタンド・ダブル（DASあり）を最善に選びます。同じ数字が出たら、4手まで、再スプリットします（Aは再スプリットなし）。</p>
+    <h3>2｜表との照合</h3>
+    <p>本アプリの表と、80マスで比べて、80マスが一致しました。DASなしの表とも、80マスで80マスが一致しました。</p>
+    <h3>3｜乱数による照合</h3>
+    <p>本アプリのエンジンで、表どおりに2億ラウンド×2シード回しました。ペア別の得は、厳密計算と乱数で、ほぼ同じ大きさです。</p>
+    <figure class="tf"><figcaption class="tcap">ペア別の得：厳密計算と乱数の比較（1ラウンドあたり・S17・ポイント）（自前の乱数・2026年11月30日時点）</figcaption><div class="tablebox"><table class="dt"><thead><tr><th scope="col">最初の2枚</th><th scope="col">厳密計算（無限デッキ）</th><th scope="col">乱数（6デッキ）</th></tr></thead><tbody><tr><th scope="row">A,A</th><td>0.181</td><td class="hl">0.179</td></tr><tr><th scope="row">8,8</th><td>0.175</td><td class="hl">0.167</td></tr><tr><th scope="row">7,7</th><td>0.074</td><td class="hl">0.073</td></tr><tr><th scope="row">9,9</th><td>0.043</td><td class="hl">0.041</td></tr><tr><th scope="row">6,6</th><td>0.041</td><td class="hl">0.042</td></tr><tr><th scope="row">3,3</th><td>0.029</td><td class="hl">0.031</td></tr><tr><th scope="row">2,2</th><td>0.031</td><td class="hl">0.032</td></tr><tr><th scope="row">4,4</th><td>0.002</td><td class="hl">0.003</td></tr><tr><th scope="row">合計</th><td>0.575</td><td class="hl">0.557</td></tr></tbody></table></div><p class="tnote">※乱数は、表どおりと「ペアを全部やめる」の、ペア別の収支の差です。合計は、ラウンド全体の平均の差です。</p></figure>
+    <h2 id="h-woo">外部の数字との照合</h2>
+    <p>Wizard of Oddsの、6デッキの表と、分ける場合の期待値を比べました。8,8・9,9・A,Aは、上札10マスの全部で、差が0.02以下でした。10,10は、差が最大0.07あります（無限デッキと6デッキの、10の枚数の減り方の違いが原因と考えられますが、確かめていません）。</p>
+    <figure class="tf"><figcaption class="tcap">Wizard of Oddsの6デッキの値との比較（分ける場合の期待値・DASあり・賭け金1あたり）</figcaption><div class="tablebox"><table class="dt"><thead><tr><th scope="col">最初の2枚</th><th scope="col">自前 vs 10</th><th scope="col">WoO vs 10</th><th scope="col">自前 vs 6</th><th scope="col">WoO vs 6</th><th scope="col">上札2〜Aの10マスでの最大の差</th></tr></thead><tbody><tr><th scope="row">8,8</th><td>−0.481</td><td>−0.475</td><td>+0.409</td><td>+0.406</td><td>0.009</td></tr><tr><th scope="row">A,A</th><td>+0.180</td><td>+0.182</td><td>+0.667</td><td>+0.682</td><td>0.019</td></tr><tr><th scope="row">9,9</th><td>−0.297</td><td>−0.310</td><td>+0.471</td><td>+0.464</td><td>0.013</td></tr><tr><th scope="row">10,10</th><td>−0.371</td><td>−0.420</td><td>+0.468</td><td>+0.445</td><td>0.067</td></tr></tbody></table></div><p class="tnote">※Wizard of Oddsは、Appendix 9の「6デッキ・S17・4手まで再スプリット・Aは1枚ずつ」の表（2026年11月30日に取得）です。自前は無限デッキなので、札の減り方の違いぶんだけ差が出ます。「最大の差」は、上札2〜Aの10マスの中で、絶対値が最大のものです。</p></figure>
+    <p>Wizard of Oddsとの違い：数値の照合には、Appendix 9（6デッキ・2026年11月30日取得）を使いました。casino.orgの解説は、ペアごとに分ける上札を示していますが、期待値の数字はありません。この記事は、手ごとの期待値、得の大きさ、間違いの損、DASの差を足しています。</p>
+    <ul>
+    <li><span style="overflow-wrap:anywhere">https://wizardofodds.com/games/blackjack/appendix/9/6ds17r4/</span></li>
+    <li><span style="overflow-wrap:anywhere">https://www.casino.org/blog/split-strategy-blackjack/</span></li>
+    </ul>
+
+    <h2 id="h-limit">この計算の限界</h2>
+    <ul>
+    <li>厳密計算は、無限デッキです。6デッキや1デッキは、札の減り方で、少し違います（10,10 vs 10で約0.05の差）。<span class="src">（自前計算）</span></li>
+    <li>手ごとの値は、分けた後の手の、ヒット・スタンド・ダブルを、最善に選ぶ前提です。同じ合計でも、組合せで少し変わるマス（たとえば、1デッキでの境目）は、扱っていません。<span class="src">（自前計算）</span></li>
+    <li>サレンダーなし、ブラックジャックの配当は3:2だけです。サレンダーがあれば、8,8 vs 10やAのときは、別の判断になります（<a href="/articles/surrender">サレンダーの記事</a>）。<span class="src">（自前計算）</span></li>
+    <li><b>これは、確率の仕組みを知るための解説で、賭けを勧めるものではありません。</b>スプリットを正しくしても、平均の収支は、マイナスです。</li>
+    </ul>
+
+    <h2 id="h-faq">よくある質問</h2>
+    <details class="q" open><summary>8,8は、なぜ全部分けるのですか？</summary><p>8,8は、合計16で、ヒットでもスタンドでも弱い手です。分けると、8から新しく始められるので、上札が10のときでも、−0.48と、−0.54から損が減ります。</p></details><details class="q" open><summary>9,9を分けないのは、どんなときですか？</summary><p>上札が7・10・Aのときです。合計18が、7に勝ちやすく、10とAでは、分けるより、スタンドの損が小さいからです。</p></details><details class="q" open><summary>10,10を分けてはいけないのは、なぜですか？</summary><p>20は、上札6でも、スタンドが+0.704と強いです。分けると+0.468で、手放すことになります。乱数では、毎回分けると、平均の損が約6ポイント増えました。</p></details><details class="q" open><summary>DASがないと、何が変わりますか？</summary><p>2,2と3,3は上札2・3で、4,4は5・6で、6,6は上札2で、分けません。小さなペアの価値が、下がるからです。</p></details><details class="q" open><summary>5,5は、なぜ分けないのですか？</summary><p>10として、ダブルするほうが、得だからです（上札2〜9）。分けると、5が2つの弱い手になります。</p></details>
+
+    <h2 id="h-end">まとめと次の一歩</h2>
+    <ul>
+    <li>A,Aと8,8は、全部分けます。小さなペア（2,2・3,3・7,7・6,6・4,4）は、弱い上札のときだけです。<span class="src">（自前計算）</span></li>
+    <li>9,9は7・10・A以外で分け、5,5と10,10は分けません。<span class="src">（自前計算）</span></li>
+    <li>スプリットがある卓は、平均の損が約0.56ポイント小さいです。10,10を毎回分けると、約5.9ポイント損です。<span class="src">（自前計算）</span></li>
+    </ul>
+    <p>次の1アクションは、<a href="/">BJトレーナー</a>で、ペアの表を、上札別に練習することです。ダブルの数字は、<a href="/articles/double-down">ダブルダウンの記事</a>で確かめられます。</p>
+    <div class="related"><b>あわせて読む</b>
+      <a href="/articles/double-down">ブラックジャックのダブルダウン：得が大きいのは11 vs 6、しすぎは損</a>
+      <a href="/articles/basic-strategy">ベーシックストラテジー表を、ディーラーのバースト率から読む</a>
+      <a href="/articles/number-of-decks">ブラックジャックのデッキ数｜1デッキと8デッキで平均の収支は約0.6ポイント違う</a>
+      <a href="/articles/strategy-by-decks">ブラックジャックの基本戦略表は、デッキ数で14マス違う</a>
+      <a href="/articles/">解説記事の一覧</a>
+    </div>
+
+  </main>
+<!-- SL-TOOLS-NAV v1 -->
+<nav class="sl-tools" aria-label="勝負ラボのツール">
+  <p class="sl-tools__lead">勝負ラボのツール</p>
+  <ul class="sl-tools__list">
+  <li><a href="https://shoubu-lab.com/" data-sl="gto"><span class="sl-tools__t">GTO Coach</span><span class="sl-tools__d">ポーカーの正解手を全ストリートで練習</span></a></li>
+  <li><a href="https://rule.shoubu-lab.com/" data-sl="rules"><span class="sl-tools__t">ポーカー ルール入門</span><span class="sl-tools__d">役・進行・用語をゼロから対人デビューまで</span></a></li>
+  <li><span class="sl-tools__cur" aria-current="page"><span class="sl-tools__t">ブラックジャック</span><span class="sl-tools__d">ベーシックストラテジー＆カウンティング（いまここ）</span></span></li>
+  <li><a href="https://shoubu-lab.com/betting/" data-sl="betting"><span class="sl-tools__t">ベッティングシステム</span><span class="sl-tools__d">マーチンゲール法ほか5法の破綻を実測</span></a></li>
+  <li><a href="https://shoubu-lab.com/edge/" data-sl="edge"><span class="sl-tools__t">還元率ランキング</span><span class="sl-tools__d">控除率・期待値・ケリー基準の計算機</span></a></li>
+  <li><a href="https://shoubu-lab.com/koei/" data-sl="koei"><span class="sl-tools__t">公営競技の資金管理</span><span class="sl-tools__d">競馬・競艇で同じ手法を検証する</span></a></li>
+  <li><a href="https://shoubu-lab.com/hall/" data-sl="hall"><span class="sl-tools__t">ホールデータラボ</span><span class="sl-tools__d">城南8店の実測値と、外れた検証記録</span></a></li>
+  </ul>
+</nav>
+<script>
+/* SL-TOOLS-NAV v1: ツール間の回遊をGA4に送る */
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('.sl-tools a[data-sl]'):null;
+  if(!a||typeof window.gtag!=='function')return;
+  window.gtag('event','tool_nav_click',{tool:a.getAttribute('data-sl'),from_host:location.hostname,link_url:a.href});
+},true);
+</script>
+  <footer class="pagefoot">
+    <a href="/">BJトレーナー</a>
+    <a href="/articles/">解説記事</a>
+    <a href="/privacy">プライバシーポリシー</a>
+    <a href="/disclaimer">免責事項</a>
+    <a href="/operator">運営者情報</a>
+    <a href="/contact">お問い合わせ</a>
+    <span class="cw">© 2026 勝負ラボ（Shoubu Lab）</span>
+  </footer>
+</div>
+</body>
+</html>

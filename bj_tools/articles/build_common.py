@@ -75,15 +75,16 @@ import re as _re
 def _tag(html):
     def f(m):
         t=m.group(0)
-        if _re.search(r'\d',t) and '実測' not in t and '※' not in t and 'https' not in t and 'class="t"' not in t:
+        if _re.search(r'\d',t) and '実測' not in t and '※' not in t and 'https' not in t and 'class="t"' not in t and '<a href="#' not in t and '出典' not in t:
             return t[:-5]+'<span class="src">（自前計算）</span></li>'
         return t
     return _re.sub(r'<li>(?:(?!<li>).)*?</li>',f,html,flags=_re.S)
-def page(slug,title,desc,h1,body,toc,crumb_title,og,depends=None,kind='article'):
+def page(slug,title,desc,h1,body,toc,crumb_title,og,depends=None,kind='article',date=None):
+    DATE_=date or DATE; JD='2026年11月29日' if not date else _re.sub(r'^(\d+)-0?(\d+)-0?(\d+)$',r'\1年\2月\3日',date)
     body=_tag(body)
     url=f'{SITE}/articles/{slug}' if slug else f'{SITE}/articles/'
     tocH='<nav class="toc" aria-label="目次"><p class="tocT">目次</p><ol>'+''.join(f'<li><a href="#{i}">{t}</a></li>' for i,t in toc)+'</ol></nav>' if toc else ''
-    ld={"@context":"https://schema.org","@type":"Article","headline":title,"description":desc,"datePublished":DATE,"dateModified":DATE,"inLanguage":"ja","image":f"{SITE}/{og}","mainEntityOfPage":url,"author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）"}}
+    ld={"@context":"https://schema.org","@type":"Article","headline":title,"description":desc,"datePublished":DATE_,"dateModified":DATE_,"inLanguage":"ja","image":f"{SITE}/{og}","mainEntityOfPage":url,"author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）"}}
     bc=[{"@type":"ListItem","position":1,"name":"BJトレーナー","item":SITE+"/"},{"@type":"ListItem","position":2,"name":"解説記事","item":SITE+"/articles/"}]
     if slug: bc.append({"@type":"ListItem","position":3,"name":crumb_title,"item":url})
     if not slug: ld={"@context":"https://schema.org","@type":"CollectionPage","name":title,"description":desc,"url":url,"inLanguage":"ja"}
@@ -125,7 +126,7 @@ def page(slug,title,desc,h1,body,toc,crumb_title,og,depends=None,kind='article')
   </nav>
   <main class="card">
     <h1>{h1}</h1>
-    <p class="updated">公開日・最終更新日：2026年11月29日</p>
+    <p class="updated">公開日・最終更新日：{JD}</p>
     {NOTICE}
 {body}
   </main>

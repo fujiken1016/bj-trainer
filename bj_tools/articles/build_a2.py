@@ -181,6 +181,8 @@ def build():
       <a href="/articles/surrender">ブラックジャックのサレンダー：するのは15対10と16対9・10・Aだけ</a>
       <a href="/articles/double-down">ブラックジャックのダブルダウン：得が大きいのは11 vs 6、しすぎは損</a>
       <a href="/articles/number-of-decks">ブラックジャックのデッキ数：1デッキと8デッキで平均の収支は約0.6ポイント違う</a>
+      <a href="/articles/split-strategy">ブラックジャックのスプリット表：A,Aと8,8は全部分け、10,10を分けると損</a>
+      <a href="/articles/strategy-by-decks">ブラックジャックの基本戦略表は、デッキ数で14マス違う</a>
       <a href="/articles/">解説記事の一覧</a>
     </div>
 """

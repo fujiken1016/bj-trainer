@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ブラックジャックの基本戦略表はデッキ数で14マス違う｜1デッキ・2デッキ・6デッキの違いと損</title>
+<meta name="description" content="ブラックジャックの基本戦略表を、1デッキ・2デッキ・4〜8デッキで比べると、違うのは14マス。各マスの得と、表を取り違えたときの損を乱数で測定。学習用で、勝つ保証はありません。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://bj.shoubu-lab.com/articles/strategy-by-decks">
+<meta name="theme-color" content="#123a2e">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ブラックジャックの基本戦略表はデッキ数で14マス違う｜1デッキ・2デッキ・6デッキの違いと損">
+<meta property="og:description" content="ブラックジャックの基本戦略表を、1デッキ・2デッキ・4〜8デッキで比べると、違うのは14マス。各マスの得と、表を取り違えたときの損を乱数で測定。学習用で、勝つ保証はありません。">
+<meta property="og:url" content="https://bj.shoubu-lab.com/articles/strategy-by-decks">
+<meta property="og:site_name" content="勝負ラボ">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://bj.shoubu-lab.com/articles/og_strategy-by-decks.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://bj.shoubu-lab.com/articles/og_strategy-by-decks.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ブラックジャックの基本戦略表はデッキ数で14マス違う｜1デッキ・2デッキ・6デッキの違いと損", "description": "ブラックジャックの基本戦略表を、1デッキ・2デッキ・4〜8デッキで比べると、違うのは14マス。各マスの得と、表を取り違えたときの損を乱数で測定。学習用で、勝つ保証はありません。", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "inLanguage": "ja", "image": "https://bj.shoubu-lab.com/articles/og_strategy-by-decks.jpg", "mainEntityOfPage": "https://bj.shoubu-lab.com/articles/strategy-by-decks", "author": {"@type": "Organization", "name": "勝負ラボ（Shoubu Lab）"}, "publisher": {"@type": "Organization", "name": "勝負ラボ（Shoubu Lab）"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BJトレーナー", "item": "https://bj.shoubu-lab.com/"}, {"@type": "ListItem", "position": 2, "name": "解説記事", "item": "https://bj.shoubu-lab.com/articles/"}, {"@type": "ListItem", "position": 3, "name": "デッキ数別の表", "item": "https://bj.shoubu-lab.com/articles/strategy-by-decks"}]}</script>
+<link rel="stylesheet" href="/legal.css">
+<link rel="stylesheet" href="/articles/articles.css">
+<!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
+<script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)shoubu-lab\.com$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-2VF02QTTNV');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2VF02QTTNV';document.head.appendChild(s);})();</script>
+<!-- 外部（収益先）離脱クリック計測。正本＝~/Desktop/claude/tools/oc_shared.js -->
+<script src="/oc.js" defer></script>
+<style>
+
+/* === 勝負ラボ 共通ツールナビ (SL-TOOLS-NAV v1) === */
+.sl-tools{
+  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#eef2ff))));
+  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#8b96c9)));
+  --slt-line:var(--border,var(--line,var(--d-line,#2a3566)));
+  --slt-acc:var(--gold,var(--warn,#ffd23e));
+  margin:32px 0 20px;padding:18px 0 2px;
+  border-top:1px solid var(--slt-line);
+}
+.sl-tools__lead{margin:0 0 12px;padding:0;font-size:16px;font-weight:700;line-height:1.3;color:var(--slt-acc);}
+.sl-tools__list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.sl-tools__list li{margin:0;padding:0;}
+.sl-tools__list li::before{content:none;}
+.sl-tools a,.sl-tools .sl-tools__cur{
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
+  min-height:48px;padding:11px 14px;border-radius:12px;
+  border:1px solid var(--slt-line);background:rgba(0,0,0,.28);
+  color:var(--slt-ink);text-decoration:none;margin:0;
+}
+.sl-tools a:hover{border-color:var(--slt-acc);background:rgba(0,0,0,.45);}
+.sl-tools .sl-tools__cur{border-style:dashed;}
+.sl-tools__t{font-size:16px;font-weight:700;line-height:1.3;}
+.sl-tools__d{font-size:14px;line-height:1.8;color:var(--slt-sub);}
+@media(max-width:420px){.sl-tools__list{grid-template-columns:1fr;}}
+</style>
+</head>
+<body class="art">
+<div class="doc">
+  <nav class="crumb">
+    <span class="brand">勝負ラボ<small>Shoubu Lab</small></span>
+    <span class="sep">/</span><a href="/">BJトレーナー</a><span class="sep">/</span><a href="/articles/">解説記事</a><span class="sep">/</span><span>デッキ数別の表</span>
+  </nav>
+  <main class="card">
+    <h1>ブラックジャックの基本戦略表を、デッキ数で比べる</h1>
+    <p class="updated">公開日・最終更新日：2026年11月30日</p>
+    <div class="notice"><b>このページについて</b>：確率の計算を確かめる学習用の解説です。<b>現金・賭け金・賞金・ポイント等は一切扱わず、換金・出金の仕組みもありません。</b>表の数値はすべて計算上のもので、勝つことを保証しません。日本国内で法律の認めていない賭博は犯罪です。当サイトは、賭けを勧めるページではなく、オンラインカジノ等の紹介・誘導も行いません。ギャンブルは依存のリスクを伴います。お困りの場合は、お住まいの都道府県・政令指定都市の精神保健福祉センターなど、公的な相談窓口をご利用ください。</div>
+
+    <p class="lead">ブラックジャックの基本戦略表は、デッキ数で少し変わります。<b>1デッキ・2デッキ・4〜8デッキの3つの表を比べると、違うのは、全290マスのうち、14マスだけです。</b>どのマスが違うのか、違いの得はどれくらいか、表を取り違えたら、何ポイント損かを、乱数で測りました。</p>
+    <div class="kpi"><div class="k"><span class="n">14マス</span><span class="l">1デッキ表と6デッキ表で違うマス</span></div><div class="k"><span class="n">4マス</span><span class="l">2デッキ表と6デッキ表で違うマス</span></div><div class="k"><span class="n">0.042</span><span class="l">6デッキで1デッキ表を使う損（ポイント）</span></div></div>
+    <nav class="toc" aria-label="目次"><p class="tocT">目次</p><ol><li><a href="#h-concl">結論：違うのは14マスだけで、取り違えの損は小さい</a></li><li><a href="#h-list">どのマスが違うか</a></li><li><a href="#h-size">違いの大きさは、マスで違う</a></li><li><a href="#h-big">大きい違いは、数マスだけ</a></li><li><a href="#h-total">全部あわせると、どれくらいの損か</a></li><li><a href="#h-two">2デッキの表</a></li><li><a href="#h-why">なぜ、デッキ数で表が変わるのか</a></li><li><a href="#h-how">計算方法と、確かめたこと</a></li><li><a href="#h-limit">この計算の限界</a></li><li><a href="#h-faq">よくある質問</a></li><li><a href="#h-end">まとめと次の一歩</a></li></ol></nav>
+    <h2 id="h-concl">結論：違うのは14マスだけで、取り違えの損は小さい</h2>
+    <ul>
+    <li><b>1デッキの表と、4〜8デッキの表で違うのは、14マスです。</b>ハード4マス、ソフト5マス、ペア5マスです。<span class="src">（自前計算）</span></li>
+    <li>2デッキの表は、4〜8デッキの表と、4マスしか違いません。1デッキの表との違いは、10マスです。<span class="src">（自前計算）</span></li>
+    <li>1デッキの条件では、1デッキの表どおりに打つと、期待値が高くなります（計算上）。14マスのうち、13マスは、差がはっきり出ました。<span class="src">（自前計算）</span></li>
+    <li>全部あわせても、損得は、1ラウンドあたり約0.03〜0.04ポイントです。<b>表を取り違えた損は、小さいです。</b><span class="src">（自前計算）</span></li>
+    </ul>
+    <p class="tnote">※特記のない限り、S17・DASあり・サレンダーなし・ホールカードを確認する卓です。表は、BJトレーナー（本サイト）のエンジンの出力を、そのまま使いました。違う14マスの判断は、乱数で独立に確かめています（Wizard of Oddsの1デッキ・2デッキの表は画像で、文字では照合できていません）。「ポイント」は、賭け金の1％（0.01）です。「+7.18」は、賭け金1あたり+0.0718の意味です。「賭け金」は計算上の単位で、実際の金銭は扱いません。</p>
+
+    <h2 id="h-list">どのマスが違うか</h2>
+    <figure class="tf"><figcaption class="tcap">表どうしで、判断が違うマスの数（全290マスのうち）（本アプリの表・2026年11月30日時点）</figcaption><div class="tablebox"><table class="dt"><thead><tr><th scope="col">比べる表</th><th scope="col">違うマスの数</th></tr></thead><tbody><tr><th scope="row">1デッキ と 4〜8デッキ</th><td class="hl">14マス</td></tr><tr><th scope="row">1デッキ と 2デッキ</th><td class="hl">10マス</td></tr><tr><th scope="row">2デッキ と 4〜8デッキ</th><td class="hl">4マス</td></tr></tbody></table></div></figure>
+    <p>3つの表で、判断が違うマスの一覧です。<b>ほとんどが、「1デッキでは、ダブルやスプリットが増える」違いです。</b></p>
+    <figure class="tf"><figcaption class="tcap">1デッキ・2デッキ・4〜8デッキで、判断が違うマス（S17・DASあり・サレンダーなし）（本アプリの表・2026年11月30日時点）</figcaption><div class="tablebox"><table class="dt"><thead><tr><th scope="col">手</th><th scope="col">1デッキ</th><th scope="col">2デッキ</th><th scope="col">4〜8デッキ</th></tr></thead><tbody><tr><th scope="row">ハード8 vs 5</th><td class="l">ダブル</td><td class="l">ヒット</td><td class="l">ヒット</td></tr><tr><th scope="row">ハード8 vs 6</th><td class="l">ダブル</td><td class="l">ヒット</td><td class="l">ヒット</td></tr><tr><th scope="row">ハード9 vs 2</th><td class="l">ダブル</td><td class="l">ダブル</td><td class="l">ヒット</td></tr><tr><th scope="row">ハード11 vs A</th><td class="l">ダブル</td><td class="l">ダブル</td><td class="l">ヒット</td></tr><tr><th scope="row">ソフト13（A,2） vs 4</th><td class="l">ダブル</td><td class="l">ヒット</td><td class="l">ヒット</td></tr><tr><th scope="row">ソフト14（A,3） vs 4</th><td class="l">ダブル</td><td class="l">ヒット</td><td class="l">ヒット</td></tr><tr><th scope="row">ソフト17（A,6） vs 2</th><td class="l">ダブル</td><td class="l">ヒット</td><td class="l">ヒット</td></tr><tr><th scope="row">ソフト18（A,7） vs A</th><td class="l">スタンド</td><td class="l">ヒット</td><td class="l">ヒット</td></tr><tr><th scope="row">ソフト19（A,8） vs 6</th><td class="l">ダブル</td><td class="l">スタンド</td><td class="l">スタンド</td></tr><tr><th scope="row">3,3 vs 8</th><td class="l">分ける</td><td class="l">ヒット</td><td class="l">ヒット</td></tr><tr><th scope="row">4,4 vs 4</th><td class="l">分ける</td><td class="l">ヒット</td><td class="l">ヒット</td></tr><tr><th scope="row">6,6 vs 7</th><td class="l">分ける</td><td class="l">分ける</td><td class="l">ヒット</td></tr><tr><th scope="row">7,7 vs 8</th><td class="l">分ける</td><td class="l">分ける</td><td class="l">ヒット</td></tr><tr><th scope="row">7,7 vs 10</th><td class="l">スタンド</td><td class="l">ヒット</td><td class="l">ヒット</td></tr></tbody></table></div><p class="tnote">※ハード5〜17、ソフト13〜20、ペア8種類（5,5と10,10を除く）の、上札10通りずつ（合計290マス）のうち、上の14マス以外の276マスは、3つの表で同じです。</p></figure>
+    <ul>
+    <li>1デッキだけダブルになるのは、ハード8 vs 5・6、ハード9 vs 2、ハード11 vs A、ソフト13・14 vs 4、ソフト17 vs 2、ソフト19 vs 6です。<span class="src">（自前計算）</span></li>
+    <li>1デッキでスプリットになるのは、3,3 vs 8、4,4 vs 4、6,6 vs 7、7,7 vs 8です（6,6 vs 7と7,7 vs 8は、2デッキもスプリットです）。<span class="src">（自前計算）</span></li>
+    <li>7,7 vs 10は、1デッキはスタンド、ほかはヒットです。ソフト18 vs Aは、1デッキはスタンド、ほかはヒットです。<span class="src">（自前計算）</span></li>
+    <li>2デッキの表が、1デッキと同じなのは、ハード9 vs 2、ハード11 vs A、6,6 vs 7、7,7 vs 8の4マスです。残りの10マスは、2デッキでは、4〜8デッキと同じです。<span class="src">（自前計算）</span></li>
+    </ul>
+    <a class="cta" href="/">デッキ数を切り替えて、表の違いを確かめる<small>BJトレーナーの「ストラテジー」でデッキ数を選びます（仮想チップ・換金不可・無料）</small></a>
+
+    <h2 id="h-size">違いの大きさは、マスで違う</h2>
+    <p>各マスで、同じシャッフルを2通りに打ち比べて、差を測りました（賭け金1あたり）。</p>
+    <figure class="tf"><figcaption class="tcap">各マスで、デッキ数の表どおりに打つ得（賭け金1あたり・ポイント・±は標準誤差）（自前の乱数・2026年11月30日時点）</figcaption><div class="tablebox"><table class="dt"><thead><tr><th scope="col">手</th><th scope="col">1デッキ表／6デッキ表</th><th scope="col">1デッキの卓：1デッキ表の得</th><th scope="col">6デッキの卓：1デッキ表の損</th></tr></thead><tbody><tr><th scope="row">6,6 vs 7</th><td>分ける／ヒット</td><td class="hl">+7.18±0.07</td><td>−2.88±0.07</td></tr><tr><th scope="row">ハード11 vs A</th><td>ダブル／ヒット</td><td class="hl">+4.33±0.03</td><td>−2.23±0.03</td></tr><tr><th scope="row">7,7 vs 8</th><td>分ける／ヒット</td><td class="hl">+2.84±0.07</td><td>−1.17±0.07</td></tr><tr><th scope="row">4,4 vs 4</th><td>分ける／ヒット</td><td class="hl">+2.70±0.10</td><td>−4.04±0.09</td></tr><tr><th scope="row">ハード9 vs 2</th><td>ダブル／ヒット</td><td class="hl">+2.39±0.02</td><td>−0.73±0.03</td></tr><tr><th scope="row">ソフト14（A,3） vs 4</th><td>ダブル／ヒット</td><td class="hl">+1.87±0.05</td><td>−1.47±0.05</td></tr><tr><th scope="row">ハード8 vs 6</th><td>ダブル／ヒット</td><td class="hl">+1.21±0.03</td><td>−2.19±0.03</td></tr><tr><th scope="row">3,3 vs 8</th><td>分ける／ヒット</td><td class="hl">+0.91±0.07</td><td>−1.02±0.07</td></tr><tr><th scope="row">ソフト18（A,7） vs A</th><td>スタンド／ヒット</td><td class="hl">+0.83±0.04</td><td>−0.53±0.04</td></tr><tr><th scope="row">ソフト17（A,6） vs 2</th><td>ダブル／ヒット</td><td class="hl">+0.64±0.04</td><td>−0.54±0.04</td></tr><tr><th scope="row">7,7 vs 10</th><td>スタンド／ヒット</td><td class="hl">+0.64±0.05</td><td>−6.18±0.05</td></tr><tr><th scope="row">ハード8 vs 5</th><td>ダブル／ヒット</td><td class="hl">+0.60±0.03</td><td>−5.67±0.03</td></tr><tr><th scope="row">ソフト13（A,2） vs 4</th><td>ダブル／ヒット</td><td class="hl">+0.46±0.05</td><td>−3.46±0.05</td></tr><tr><th scope="row">ソフト19（A,8） vs 6</th><td>ダブル／スタンド</td><td class="hl">+0.01±0.07</td><td>−1.34±0.07</td></tr></tbody></table></div><p class="tnote">※「1デッキの卓」は、1デッキの卓で、1デッキの表の判断を、6デッキの表の判断と比べた差です（プラスなら、1デッキの表が得）。「6デッキの卓」は、6デッキの卓で、1デッキの表の判断を、6デッキの表の判断と比べた差です（マイナスなら、1デッキの表を使うと損）。ディーラーのブラックジャックを除いた条件つきの値です。</p></figure>
+    <h2 id="h-big">大きい違いは、数マスだけ</h2>
+    <figure class="fg"><p class="cap">1デッキの卓で、1デッキの表どおりに打つ得（6デッキの表との差・ポイント・目盛りは8ポイントまで）（自前の乱数・2026年11月30日時点）</p><div class="br"><span class="bl">6,6 vs 7</span><span class="bt"><i class="" style="width:89.72%"></i></span><span class="bv">+7.18</span></div><div class="br"><span class="bl">ハード11 vs A</span><span class="bt"><i class="" style="width:54.11%"></i></span><span class="bv">+4.33</span></div><div class="br"><span class="bl">7,7 vs 8</span><span class="bt"><i class="" style="width:35.46%"></i></span><span class="bv">+2.84</span></div><div class="br"><span class="bl">4,4 vs 4</span><span class="bt"><i class="" style="width:33.73%"></i></span><span class="bv">+2.70</span></div><div class="br"><span class="bl">ハード9 vs 2</span><span class="bt"><i class="" style="width:29.91%"></i></span><span class="bv">+2.39</span></div><div class="br"><span class="bl">ソフト14（A,3） vs 4</span><span class="bt"><i class="" style="width:23.41%"></i></span><span class="bv">+1.87</span></div><div class="br"><span class="bl">ハード8 vs 6</span><span class="bt"><i class="" style="width:15.13%"></i></span><span class="bv">+1.21</span></div><figcaption>最も差が大きいのは6,6 vs 7（約7ポイント）で、次がハード11 vs A（約4ポイント）です。</figcaption></figure>
+    <figure class="fg"><p class="cap">6デッキの卓で、1デッキの表どおりに打つ損（6デッキの表との差・ポイント・目盛りは7ポイントまで）（自前の乱数・2026年11月30日時点）</p><div class="br"><span class="bl">7,7 vs 10</span><span class="bt"><i class="neg" style="width:88.30%"></i></span><span class="bv">6.18</span></div><div class="br"><span class="bl">ハード8 vs 5</span><span class="bt"><i class="neg" style="width:81.00%"></i></span><span class="bv">5.67</span></div><div class="br"><span class="bl">4,4 vs 4</span><span class="bt"><i class="neg" style="width:57.78%"></i></span><span class="bv">4.04</span></div><div class="br"><span class="bl">ソフト13（A,2） vs 4</span><span class="bt"><i class="neg" style="width:49.41%"></i></span><span class="bv">3.46</span></div><div class="br"><span class="bl">6,6 vs 7</span><span class="bt"><i class="dim" style="width:41.18%"></i></span><span class="bv">2.88</span></div><div class="br"><span class="bl">ハード11 vs A</span><span class="bt"><i class="dim" style="width:31.92%"></i></span><span class="bv">2.23</span></div><div class="br"><span class="bl">ハード8 vs 6</span><span class="bt"><i class="dim" style="width:31.33%"></i></span><span class="bv">2.19</span></div><figcaption>大きいのは、上の3マスです。</figcaption></figure>
+    <ul>
+    <li>1デッキの卓では、14マスのうち13マスで、1デッキの表どおりのほうが得でした（乱数・2026年11月30日時点）。6,6 vs 7は約7.2ポイント、ハード11 vs Aは約4.3ポイント得です。<span class="src">（自前計算）</span></li>
+    <li>残りの1マス、ソフト19 vs 6は（乱数・2026年11月30日時点）、+0.01ポイント（±0.07）と、差を測れませんでした。ダブルとスタンドが、ほぼ同じ値です。<span class="src">（自前計算）</span></li>
+    <li>逆に、6デッキの卓で、1デッキの表を使うと、14マスの全部で損です（乱数・2026年11月30日時点）。大きいのは、7,7 vs 10（約6.2ポイント）とハード8 vs 5（約5.7ポイント）です。<span class="src">（自前計算）</span></li>
+    </ul>
+
+    <h2 id="h-total">全部あわせると、どれくらいの損か</h2>
+    <p><b>表を取り違えても、1ラウンドあたりの損は、約0.03〜0.04ポイントです。</b>違うマスが出るのは、ラウンドの約1.6％だからです。</p>
+    <figure class="tf"><figcaption class="tcap">表を取り違えたときの、1ラウンドあたりの損（上の違うマスだけの合計・ポイント）（自前の乱数・2026年11月30日時点）</figcaption><div class="tablebox"><table class="dt"><thead><tr><th scope="col">卓</th><th scope="col">使う表</th><th scope="col">違うマスが出る割合</th><th scope="col">1ラウンドあたりの損</th></tr></thead><tbody><tr><th scope="row">1デッキ</th><td>6デッキの表（1デッキ表との14マスの違い）</td><td>1.6%</td><td class="hl">0.029</td></tr><tr><th scope="row">2デッキ</th><td>6デッキの表（2デッキ表との4マスの違い）</td><td>0.6%</td><td class="hl">0.003</td></tr><tr><th scope="row">6デッキ</th><td>1デッキの表（14マスの違い）</td><td>1.6%</td><td class="hl">0.042</td></tr></tbody></table></div><p class="tnote">※「違うマスが出る割合」は、ラウンド全体のうち、その卓で、判断が違うマスの最初の2枚と上札になる割合です。損は、その割合で重みをつけた合計です。</p></figure>
+    <ul>
+    <li>1デッキの卓で、6デッキの表を使うと、1ラウンドあたり約0.029ポイント損です。違うマスが出るのは、ラウンドの約1.6％です。<span class="src">（自前計算）</span></li>
+    <li>6デッキの卓で、1デッキの表を使うと、約0.042ポイント損です。違うマスは、約1.6％のラウンドで出ます。<span class="src">（自前計算）</span></li>
+    <li>2デッキの卓で、6デッキの表を使う損は、約0.003ポイントです。測定の誤差と、同程度の大きさです。<span class="src">（自前計算）</span></li>
+    </ul>
+    <p>比べると、平均の損は、表どおりに打つ6デッキ・S17で約0.4ポイントです（<a href="/articles/number-of-decks">デッキ数の記事</a>）。<b>表の取り違えの損は、その約1割です。</b>ただし、1回ごとの判断は、取り違えると、数ポイントの損になるマスがあります。</p>
+
+    <h2 id="h-two">2デッキの表</h2>
+    <p>2デッキの表は、4つのマスだけが、4〜8デッキの表と違います。</p>
+    <figure class="tf"><figcaption class="tcap">2デッキの卓で、2デッキの表どおりに打つ得（6デッキの表との差・ポイント）（自前の乱数・2026年11月30日時点）</figcaption><div class="tablebox"><table class="dt"><thead><tr><th scope="col">手</th><th scope="col">2デッキ表／6デッキ表</th><th scope="col">2デッキの卓での得</th></tr></thead><tbody><tr><th scope="row">ハード9 vs 2</th><td>ダブル／ヒット</td><td class="hl">+0.53±0.03</td></tr><tr><th scope="row">ハード11 vs A</th><td>ダブル／ヒット</td><td class="hl">+0.28±0.03</td></tr><tr><th scope="row">6,6 vs 7</th><td>分ける／ヒット</td><td class="hl">+0.89±0.07</td></tr><tr><th scope="row">7,7 vs 8</th><td>分ける／ヒット</td><td class="hl">+0.22±0.07</td></tr></tbody></table></div><p class="tnote">※2デッキの表は、これら4マスだけが、6デッキの表と違います。1デッキの表だけの違い10マスは、2デッキでは、6デッキと同じ判断です。</p></figure>
+    <ul>
+    <li>ハード9 vs 2とハード11 vs Aは、2デッキでダブルです。ハード11 vs Aの得は、約0.28ポイントで、1デッキの約4.3ポイントより、小さいです。<span class="src">（自前計算）</span></li>
+    <li>6,6 vs 7と7,7 vs 8は、2デッキでスプリットです。<span class="src">（自前計算）</span></li>
+    <li>ソフト18 vs Aは、2デッキでヒットです。（出典：Wizard of Oddsの2デッキのページ。2枚のソフト18に限り、S17でヒットが−0.100359、スタンドが−0.100502で、ヒットがほんのわずかに有利と書いています。）</li>
+    </ul>
+
+    <h2 id="h-why">なぜ、デッキ数で表が変わるのか</h2>
+    <p>デッキが少ないと、<b>自分の2枚とディーラーの上札が、残りの札の構成を、大きく変えます。</b>ただし、マスごとの理由は、この記事では、分けて測っていません。</p>
+    <p>考えられる理由は、次のとおりです。ダブルは、次に引く札が、10かどうかで、大きく変わります。1デッキでは、配られた札のぶんだけ、残りの札の構成が動きます。その結果、ハード8 vs 5のように、無限デッキでは損なダブルが、得になるマスが出ます（ほかのマスの理由は、測っていません）。</p>
+    <p>たとえば、ハード8 vs 5は、無限デッキの厳密計算で、ダブルがヒットより約6.7ポイント損です。1デッキの乱数では、ダブルが約0.6ポイント得に、変わりました。</p>
+    <figure class="tf"><figcaption class="tcap">例：ハード8 vs 5の、ヒットとダブルの期待値（賭け金1あたり・0.01＝1ポイント）（2026年11月30日時点）</figcaption><div class="tablebox"><table class="dt"><thead><tr><th scope="col">前提</th><th scope="col">ヒット</th><th scope="col">ダブル</th><th scope="col">ダブル−ヒット</th></tr></thead><tbody><tr><th scope="row">無限デッキ（厳密計算）</th><td>+0.071</td><td>+0.003</td><td class="hl">−0.067</td></tr><tr><th scope="row">1デッキ（乱数・ディーラーBJを除く）</th><td>+0.135</td><td>+0.141</td><td class="hl">+0.006</td></tr><tr><th scope="row">6デッキ（乱数・ディーラーBJを除く）</th><td>+0.081</td><td>+0.024</td><td class="hl">−0.057</td></tr></tbody></table></div><p class="tnote">※3,5と2,6など、同じ合計8になる最初の2枚の組合せの平均です。差がプラスなら、ダブルが得です。無限デッキは厳密計算、1・6デッキは乱数です。</p></figure>
+    <ul>
+    <li>同じ手でも、デッキ数で、判断が逆になります。</li>
+    <li>6デッキの卓では、ダブルが、ヒットより約5.7ポイント損です（乱数・2026年11月30日）。<span class="src">（自前計算）</span></li>
+    </ul>
+
+    <h2 id="h-how">計算方法と、確かめたこと</h2>
+    <h3>1｜表</h3>
+    <p>本アプリの判断のエンジンから、デッキ数ごと（1・2・6＝4〜8）に、S17・DASあり・サレンダーなしの表を書き出して、全マスを比べました。</p>
+    <h3>2｜乱数（対にした比較）</h3>
+    <p>最初の2枚とディーラーの上札を固定して、靴を新しく混ぜ、同じ札の並びで、2つの打ち方（たとえば、ダブルとヒット）を打ち比べました。最初の判断のあとは、その卓の表どおりに打ちます。ハードとソフトは、同じ合計になる最初の2枚の組合せを、出る確率で重みづけして、平均しています。1マスあたり、1組合せ800万回です。</p>
+    <p>ホールカードの確認後の条件なので、ディーラーのブラックジャックは外しています（その確率も、重みに入れています）。</p>
+    <h3>3｜外部の数字との照合</h3>
+    <p>Wizard of Oddsの1デッキと2デッキの基本戦略は、表が画像で、文字では、マスごとの判断を確認できませんでした。そこで、本アプリの表の判断を、乱数で、14マスの全部について、独立に確かめました（上の表）。</p>
+    <p>Wizard of Oddsとの違い：2026年11月30日に、Wizard of Oddsの、1デッキ・2デッキ・4〜8デッキの戦略のページを開きました。4〜8デッキの表は、1枚に、まとめられています。ページには、1デッキと2デッキの例外の、付録へのリンクはありますが、3つの表の違うマスの一覧と、それぞれの損得は、ありませんでした。この記事は、違うマスの一覧と、マスごとの得と、取り違えの損を足しています。</p>
+    <ul>
+    <li><span style="overflow-wrap:anywhere">https://wizardofodds.com/games/blackjack/strategy/1-deck/</span></li>
+    <li><span style="overflow-wrap:anywhere">https://wizardofodds.com/games/blackjack/strategy/2-decks/</span></li>
+    <li><span style="overflow-wrap:anywhere">https://wizardofodds.com/games/blackjack/strategy/4-decks/</span></li>
+    </ul>
+
+    <h2 id="h-limit">この計算の限界</h2>
+    <ul>
+    <li>デッキ数が同じでも、実際の卓は、靴の途中で配ります。ここは、毎回新しく混ぜた靴の値です。</li>
+    <li>4〜8デッキは、1つの表として扱いました。4デッキと8デッキの、細かい違いは、測っていません。<span class="src">（自前計算）</span></li>
+    <li>S17・サレンダーなしだけです。H17やサレンダーがあると、違うマスは変わります。<span class="src">（自前計算）</span></li>
+    <li>違うマスの一覧（14マス）は、本アプリの表の出力です。残りの276マスが同じであることは、乱数では測っていません。<span class="src">（自前計算）</span></li>
+    <li>各マスの値は、最初の2枚の合計ごとの平均です。同じ合計でも、組合せ（たとえば、2,6と3,5）で、判断が変わる例外があります（Wizard of Oddsの付録）。<span class="src">（自前計算）</span></li>
+    <li><b>これは、確率の仕組みを知るための解説で、賭けを勧めるものではありません。</b>どの表で打っても、平均の収支は、マイナスです。</li>
+    </ul>
+
+    <h2 id="h-faq">よくある質問</h2>
+    <details class="q" open><summary>1デッキの表と6デッキの表は、どれくらい違いますか？</summary><p>違うのは、14マスだけです。ほとんどが、1デッキでダブルやスプリットが増える違いで、ほかのマスは、同じ判断です。</p></details><details class="q" open><summary>表を取り違えたら、大きく損しますか？</summary><p>1ラウンドあたりでは、約0.03〜0.04ポイントです。ただし、1つのマスで見ると、約5〜7ポイントの損になるものもあります。</p></details><details class="q" open><summary>4デッキと8デッキで、表は違いますか？</summary><p>Wizard of Oddsは、4〜8デッキを1つの表にしています。この記事も、同じ表で扱いました。細かい違いは、測っていません。</p></details><details class="q" open><summary>2デッキの表は、どう違いますか？</summary><p>4〜8デッキの表と、4マス（ハード9 vs 2、ハード11 vs A、6,6 vs 7、7,7 vs 8）だけ違います。</p></details><details class="q" open><summary>1デッキの表は、いつ使いますか？</summary><p>BJトレーナーのデッキ数の設定が、1デッキのときです。</p></details>
+
+    <h2 id="h-end">まとめと次の一歩</h2>
+    <ul>
+    <li>1デッキの表と6デッキの表で違うのは、14マスだけです。ほとんどが、1デッキでダブルやスプリットが増える違いです。<span class="src">（自前計算）</span></li>
+    <li>2デッキの表は、6デッキと4マスしか違いません。<span class="src">（自前計算）</span></li>
+    <li>取り違えの損は、1ラウンドあたり約0.03〜0.04ポイントと、小さいです。ただし、マスによっては、5〜7ポイントの損です。<span class="src">（自前計算）</span></li>
+    </ul>
+    <p>次の1アクションは、<a href="/">BJトレーナー</a>で、デッキ数を切り替えて、違う14マスを練習することです。ペアの表は、<a href="/articles/split-strategy">スプリットの記事</a>で確かめられます。</p>
+    <div class="related"><b>あわせて読む</b>
+      <a href="/articles/split-strategy">ブラックジャックのスプリット表｜A,Aと8,8は全部分け、10,10を分けると損</a>
+      <a href="/articles/number-of-decks">ブラックジャックのデッキ数｜1デッキと8デッキで平均の収支は約0.6ポイント違う</a>
+      <a href="/articles/double-down">ブラックジャックのダブルダウン：得が大きいのは11 vs 6、しすぎは損</a>
+      <a href="/articles/">解説記事の一覧</a>
+    </div>
+
+  </main>
+<!-- SL-TOOLS-NAV v1 -->
+<nav class="sl-tools" aria-label="勝負ラボのツール">
+  <p class="sl-tools__lead">勝負ラボのツール</p>
+  <ul class="sl-tools__list">
+  <li><a href="https://shoubu-lab.com/" data-sl="gto"><span class="sl-tools__t">GTO Coach</span><span class="sl-tools__d">ポーカーの正解手を全ストリートで練習</span></a></li>
+  <li><a href="https://rule.shoubu-lab.com/" data-sl="rules"><span class="sl-tools__t">ポーカー ルール入門</span><span class="sl-tools__d">役・進行・用語をゼロから対人デビューまで</span></a></li>
+  <li><span class="sl-tools__cur" aria-current="page"><span class="sl-tools__t">ブラックジャック</span><span class="sl-tools__d">ベーシックストラテジー＆カウンティング（いまここ）</span></span></li>
+  <li><a href="https://shoubu-lab.com/betting/" data-sl="betting"><span class="sl-tools__t">ベッティングシステム</span><span class="sl-tools__d">マーチンゲール法ほか5法の破綻を実測</span></a></li>
+  <li><a href="https://shoubu-lab.com/edge/" data-sl="edge"><span class="sl-tools__t">還元率ランキング</span><span class="sl-tools__d">控除率・期待値・ケリー基準の計算機</span></a></li>
+  <li><a href="https://shoubu-lab.com/koei/" data-sl="koei"><span class="sl-tools__t">公営競技の資金管理</span><span class="sl-tools__d">競馬・競艇で同じ手法を検証する</span></a></li>
+  <li><a href="https://shoubu-lab.com/hall/" data-sl="hall"><span class="sl-tools__t">ホールデータラボ</span><span class="sl-tools__d">城南8店の実測値と、外れた検証記録</span></a></li>
+  </ul>
+</nav>
+<script>
+/* SL-TOOLS-NAV v1: ツール間の回遊をGA4に送る */
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('.sl-tools a[data-sl]'):null;
+  if(!a||typeof window.gtag!=='function')return;
+  window.gtag('event','tool_nav_click',{tool:a.getAttribute('data-sl'),from_host:location.hostname,link_url:a.href});
+},true);
+</script>
+  <footer class="pagefoot">
+    <a href="/">BJトレーナー</a>
+    <a href="/articles/">解説記事</a>
+    <a href="/privacy">プライバシーポリシー</a>
+    <a href="/disclaimer">免責事項</a>
+    <a href="/operator">運営者情報</a>
+    <a href="/contact">お問い合わせ</a>
+    <span class="cw">© 2026 勝負ラボ（Shoubu Lab）</span>
+  </footer>
+</div>
+</body>
+</html>
