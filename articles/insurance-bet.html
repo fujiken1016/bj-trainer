@@ -188,14 +188,6 @@
   <li><a href="https://shoubu-lab.com/hall/" data-sl="hall"><span class="sl-tools__t">ホールデータラボ</span><span class="sl-tools__d">城南8店の実測値と、外れた検証記録</span></a></li>
   </ul>
 </nav>
-<script>
-/* SL-TOOLS-NAV v1: ツール間の回遊をGA4に送る */
-document.addEventListener('click',function(e){
-  var a=e.target&&e.target.closest?e.target.closest('.sl-tools a[data-sl]'):null;
-  if(!a||typeof window.gtag!=='function')return;
-  window.gtag('event','tool_nav_click',{tool:a.getAttribute('data-sl'),from_host:location.hostname,link_url:a.href});
-},true);
-</script>
   <footer class="pagefoot">
     <a href="/">BJトレーナー</a>
     <a href="/articles/">解説記事</a>
@@ -205,6 +197,14 @@ document.addEventListener('click',function(e){
     <a href="/contact">お問い合わせ</a>
     <span class="cw">© 2026 勝負ラボ（Shoubu Lab）</span>
   </footer>
+<script>
+/* SL-TOOLS-NAV v1: ツール間の回遊をGA4に送る */
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('.sl-tools a[data-sl]'):null;
+  if(!a||typeof window.gtag!=='function')return;
+  window.gtag('event','tool_nav_click',{tool:a.getAttribute('data-sl'),from_host:location.hostname,link_url:a.href});
+},true);
+</script>
 </div>
 </body>
 </html>

@@ -24,17 +24,19 @@ body{
 .card{background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:30px 28px}
 .eye{display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; border-radius:16px; margin:0 0 22px}
 .eye-cap{font-size:14px; color:var(--ink-dim); margin:-14px 0 20px}
-h1{word-break:auto-phrase; font-family:var(--serif); font-weight:600; font-size:clamp(24px,5vw,30px); color:#f6f1e2; margin:0 0 6px; letter-spacing:.3px; text-wrap:balance}
+h1{word-break:auto-phrase; font-family:var(--serif); font-weight:600; font-size:clamp(28.8px,7.7vw,34px); line-height:1.45; color:#f6f1e2; margin:0 0 8px; letter-spacing:0; text-wrap:balance}
 .updated{font-size:14px; color:var(--ink-dim); margin:0 0 26px; letter-spacing:.04em}
-h2{font-family:var(--serif); font-weight:600; font-size:23px; color:var(--gold); margin:30px 0 10px; padding-top:18px; border-top:1px solid var(--border)}
+h2{font-family:var(--serif); font-weight:600; font-size:23px; color:var(--gold); margin:30px 0 10px; padding-top:18px; border-top:1px solid var(--border); word-break:auto-phrase; text-wrap:balance}
 h2:first-of-type{border-top:0; padding-top:0}
-h3{font-size:18px; color:#f2ecdc; margin:18px 0 6px}
-p{margin:0 0 12px; font-size:15px; color:var(--ink)}
+h3{font-size:20px; line-height:1.5; word-break:auto-phrase; text-wrap:balance; color:#f2ecdc; margin:18px 0 6px}
+p{margin:0 0 16px; font-size:16px; color:var(--ink); text-wrap:balance}
 ul,ol{margin:0 0 14px; padding-left:22px}
-li{font-size:15px; margin-bottom:7px}
+li{font-size:16px; margin-bottom:8px; text-wrap:balance}
+/* 共通ツールナビの説明文：最終行に1〜3字だけ残らないよう文節で均等に折る（ポーカー側 _legal.css と同じ） */
+nav.sl-tools .sl-tools__d,nav.sl-tools .sl-tools__t{word-break:auto-phrase;line-break:strict;text-wrap:balance}
 a{color:var(--gold)}
 b,strong{color:#f2ecdc}
-.lead{font-size:15px; color:var(--ink); background:#cba24c12; border-left:3px solid var(--gold); border-radius:0 8px 8px 0; padding:12px 15px; margin:0 0 22px}
+.lead{font-size:16px; color:var(--ink); background:#cba24c12; border-left:3px solid var(--gold); border-radius:0 8px 8px 0; padding:12px 15px; margin:0 0 22px}
 .note{font-size:14px; color:var(--ink-dim); background:#00000030; border:1px solid var(--border); border-radius:12px; padding:12px 14px; margin:16px 0}
 table.info{width:100%; border-collapse:collapse; margin:8px 0 16px; font-size:14px}
 table.info th,table.info td{border:1px solid var(--border); padding:9px 12px; text-align:left; vertical-align:top}
@@ -44,8 +46,9 @@ table.info th{background:#00000030; color:var(--ink-dim); white-space:nowrap; wi
 .pagefoot a{color:var(--ink-dim); text-decoration:none; display:inline-block; padding:12px 4px}
 .pagefoot a:hover{color:var(--gold)}
 .pagefoot .cw{width:100%; text-align:center; color:var(--ink-dim); opacity:.7; margin-top:6px; font-size:14px; letter-spacing:.04em}
+@media (max-width:360px){ h1{font-size:26px} }
 @media (max-width:560px){
   body{padding:14px 12px 48px}
-  .card{padding:22px 18px}
+  .card{padding:22px 16px}
   table.info th{width:40%}
 }

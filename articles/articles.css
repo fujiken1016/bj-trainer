@@ -5,8 +5,9 @@
 .art h1{margin-bottom:14px}
 .art h2,.art h3,.art .toc a{word-break:auto-phrase;text-wrap:pretty}
 .art h2{scroll-margin-top:12px}
-.art p,.art li{font-size:15px;line-height:1.95}
-.art .lead{font-size:15px}
+.art p,.art li{font-size:16px;line-height:1.95}
+.art p{margin-bottom:16px}
+.art .lead{font-size:16px}
 .kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 20px}
 .kpi .k{background:#00000030;border:1px solid var(--border);border-radius:12px;padding:12px 10px;text-align:center}
 .kpi .n{display:block;font-family:var(--serif);font-size:30px;line-height:1.15;color:var(--gold);font-variant-numeric:tabular-nums}
@@ -56,7 +57,7 @@ td.cH{background:#2f7d5b;color:#fff}td.cS{background:#b1463a;color:#fff}td.cD{ba
 .related b{display:block;color:#f2ecdc;margin-bottom:4px;font-size:15px}
 .related a{display:block;padding:11px 0;min-height:48px;box-sizing:border-box;line-height:1.6;font-size:15px}
 .art details{margin:0 0 8px}
-.art h3{font-size:17px}
+.art h3{font-size:20px}
 .alist{list-style:none;padding:0;margin:0 0 6px;display:grid;gap:12px}
 .alist li{margin:0}
 .alist a{display:block;text-decoration:none;color:var(--ink);background:#00000026;border:1px solid var(--border);border-radius:12px;padding:14px 16px;min-height:48px;box-sizing:border-box}
@@ -65,6 +66,8 @@ td.cH{background:#2f7d5b;color:#fff}td.cS{background:#b1463a;color:#fff}td.cD{ba
 .alist .d{display:block;font-size:14px;color:var(--ink-dim);line-height:1.8;margin-top:4px}
 .alist .k{display:block;font-size:14px;color:#f2ecdc;margin-top:6px;line-height:1.7}
 @media(max-width:560px){.art .card{padding:20px 16px}.kpi .n{font-size:24px}.kpi{gap:8px}}
+/* J922：スマホは3つの数字を縦に並べ、数字と説明を横に置く（3列だと「5.9ポイント」が語の途中で折れる） */
+@media(max-width:560px){.kpi{grid-template-columns:1fr}.kpi .k{display:flex;align-items:center;gap:14px;text-align:left;padding:10px 14px}.kpi .n{flex:0 0 5.8em;font-size:22px;white-space:nowrap;text-align:center}.kpi .l{margin-top:0;flex:1}}
 
 figure.tf{margin:10px 0 14px}
 .art details.q{border:1px solid var(--border);border-radius:12px;background:#00000022;margin:0 0 10px;padding:0 14px}
@@ -85,10 +88,13 @@ figure.tf{margin:10px 0 14px}
 
 .tcap{font-size:14px;color:var(--ink-dim);line-height:1.7;margin:0 0 6px}
 
-.art h1{font-size:clamp(26px,7vw,34px);line-height:1.5}
+.art h1{font-size:clamp(28.8px,7.7vw,36px);line-height:1.45;letter-spacing:0}
+@media(max-width:360px){.art h1{font-size:26px}}
 .art .crumb a{display:inline-block;padding:11px 0;min-height:48px;box-sizing:border-box;line-height:1.5}
 .art details.q summary{word-break:auto-phrase;text-wrap:balance}
 @media(max-width:560px){.br{flex-wrap:wrap;row-gap:2px}.br .bl{flex:1 0 100%}.br .bt{flex:1}.br .bv{flex:0 0 5.2em}}
 .art .kpi .l,.art .cap,.art .tcap,.art .updated,.art p,.art li{word-break:auto-phrase;text-wrap:pretty}
 .art .kpi .l{text-wrap:balance}
 .art .updated{text-wrap:balance}
+
+.art figcaption,.art td.l,.art .fg figcaption{text-wrap:pretty;word-break:auto-phrase}
