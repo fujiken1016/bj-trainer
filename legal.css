@@ -20,7 +20,7 @@ body{
 .crumb a:hover{text-decoration:underline}
 .crumb .sep{opacity:.4}
 .brand{font-family:var(--serif); font-size:15px; color:#f6f1e2; letter-spacing:.02em}
-.brand small{font-family:var(--ui); font-size:14px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); display:block; margin-top:1px}
+.brand small{font-family:var(--ui); font-size:14px; letter-spacing:.04em; color:var(--gold); display:block; margin-top:1px}
 .card{background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:30px 28px}
 .eye{display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; border-radius:16px; margin:0 0 22px}
 .eye-cap{font-size:14px; color:var(--ink-dim); margin:-14px 0 20px}
