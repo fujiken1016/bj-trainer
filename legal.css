@@ -28,14 +28,14 @@ h1{word-break:auto-phrase; font-family:var(--serif); font-weight:600; font-size:
 .updated{font-size:14px; color:var(--ink-dim); margin:0 0 26px; letter-spacing:.04em}
 h2{font-family:var(--serif); font-weight:600; font-size:23px; color:var(--gold); margin:30px 0 10px; padding-top:18px; border-top:1px solid var(--border); word-break:auto-phrase; text-wrap:balance}
 h2:first-of-type{border-top:0; padding-top:0}
-h3{font-size:20px; line-height:1.5; word-break:auto-phrase; text-wrap:balance; color:#f2ecdc; margin:18px 0 6px}
+h3{font-size:20px; line-height:1.5; word-break:auto-phrase; text-wrap:balance; color:#f2ecdc; margin:20px 0 6px}
 p{margin:0 0 16px; font-size:16px; color:var(--ink); text-wrap:balance}
 ul,ol{margin:0 0 14px; padding-left:22px}
 li{font-size:16px; margin-bottom:8px; text-wrap:balance}
 /* 共通ツールナビの説明文：最終行に1〜3字だけ残らないよう文節で均等に折る（ポーカー側 _legal.css と同じ） */
 nav.sl-tools .sl-tools__d,nav.sl-tools .sl-tools__t{word-break:auto-phrase;line-break:strict;text-wrap:balance}
 a{color:var(--gold)}
-b,strong{color:#f2ecdc}
+b,strong{color:#f2ecdc; font-weight:700}
 .lead{font-size:16px; color:var(--ink); background:#cba24c12; border-left:3px solid var(--gold); border-radius:0 8px 8px 0; padding:12px 15px; margin:0 0 22px}
 .note{font-size:14px; color:var(--ink-dim); background:#00000030; border:1px solid var(--border); border-radius:12px; padding:12px 14px; margin:16px 0}
 table.info{width:100%; border-collapse:collapse; margin:8px 0 16px; font-size:14px}
