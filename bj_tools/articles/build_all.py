@@ -2,7 +2,7 @@
 import os, sys
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from build_common import *
-import build_a1, build_a2, build_a3, build_a4, build_a5, build_a6, build_a7, build_a8, build_a9
+import build_a1, build_a2, build_a3, build_a4, build_a5, build_a6, build_a7, build_a8, build_a9, build_a10
 OUT=os.path.join(HERE,'..','..','articles')
 def index():
     a=build_a1; 
@@ -18,6 +18,7 @@ def index():
       <li><a href="/articles/number-of-decks"><span class="t">デッキ数による違いを、平均の収支で読む</span><span class="d">1・2・4・6・8デッキで、表どおりに打ったときの平均の収支と、ブラックジャック・バースト・ダブルの違いを数えます。</span><span class="k">実測（2026年11月29日時点）：1デッキと8デッキで約0.6ポイント差／4デッキ以降はほぼ同じ</span></a></li>
       <li><a href="/articles/split-strategy"><span class="t">スプリットを、期待値の比較で読む</span><span class="d">分ける手と分けない手を、ペア別・上札別の期待値で洗い出し、得の大きさ、間違いの損、DASの有無による違いを確かめます。</span><span class="k">計算（2026年11月30日時点）：A,Aと8,8が得の約62%／10,10を毎回分けると平均の損が約5.9ポイント増える</span></a></li>
       <li><a href="/articles/strategy-by-decks"><span class="t">デッキ数による基本戦略表の違いを読む</span><span class="d">1デッキ・2デッキ・4〜8デッキの表で、判断が違うマスと、そのマスの得、表を取り違えたときの損を乱数で測ります。</span><span class="k">乱数（2026年11月30日時点）：違うのは14マスだけ／取り違えの損は1ラウンドあたり約0.03〜0.04ポイント</span></a></li>
+      <li><a href="/articles/s17-vs-h17"><span class="t">S17とH17で、基本戦略が変わるマスを読む</span><span class="d">ディーラーがソフト17で引く卓と引かない卓で、判断が変わるマスと、そのマスの得、表を取り違えたときの損を乱数と厳密計算で測ります。</span><span class="k">乱数（2026年11月30日時点）：変わるのは6マス（サレンダーなしなら3マス）／取り違えの損は1ラウンドあたり約0.01〜0.03ポイント</span></a></li>
     </ul>
     <h2 id="h-policy">この記事群のルール</h2>
     <ul>
@@ -31,5 +32,5 @@ def index():
       '本アプリの戦略エンジンと自前のシミュレーションで、ブラックジャックの基本戦略、フリーベット、カードカウンティングを数字で確かめる解説記事の一覧。学習用で、勝つ保証はありません。',
       'ブラックジャックを、数字で確かめる解説記事',body,None,'解説記事','articles/og_articles.jpg',date='2026-11-30')
 os.makedirs(OUT,exist_ok=True)
-for name,h in (('index.html',index()),('basic-strategy.html',build_a1.build()),('free-bet-blackjack.html',build_a2.build()),('card-counting-limits.html',build_a3.build()),('insurance-bet.html',build_a4.build()),('surrender.html',build_a5.build()),('double-down.html',build_a6.build()),('number-of-decks.html',build_a7.build()),('split-strategy.html',build_a8.build()),('strategy-by-decks.html',build_a9.build())):
+for name,h in (('index.html',index()),('basic-strategy.html',build_a1.build()),('free-bet-blackjack.html',build_a2.build()),('card-counting-limits.html',build_a3.build()),('insurance-bet.html',build_a4.build()),('surrender.html',build_a5.build()),('double-down.html',build_a6.build()),('number-of-decks.html',build_a7.build()),('split-strategy.html',build_a8.build()),('strategy-by-decks.html',build_a9.build()),('s17-vs-h17.html',build_a10.build())):
     open(os.path.join(OUT,name),'w',encoding='utf-8').write(h); print(name,len(h))

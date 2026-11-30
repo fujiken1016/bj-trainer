@@ -112,7 +112,7 @@ def page(slug,title,desc,h1,body,toc,crumb_title,og,depends=None,kind='article',
 <meta name="twitter:image" content="{SITE}/{og}">
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>
 <script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":bc},ensure_ascii=False)}</script>
-<link rel="stylesheet" href="/legal.css">
+<link rel="stylesheet" href="/legal.css?v=j936">
 <link rel="stylesheet" href="/articles/articles.css">
 {GA}
 <style>
@@ -130,7 +130,7 @@ def page(slug,title,desc,h1,body,toc,crumb_title,og,depends=None,kind='article',
     {NOTICE}
 {body}
   </main>
-{NAV}
+{NAV.split('<script>',1)[0].rstrip()}
   <footer class="pagefoot">
     <a href="/">BJトレーナー</a>
     <a href="/articles/">解説記事</a>
@@ -140,6 +140,7 @@ def page(slug,title,desc,h1,body,toc,crumb_title,og,depends=None,kind='article',
     <a href="/contact">お問い合わせ</a>
     <span class="cw">© 2026 勝負ラボ（Shoubu Lab）</span>
   </footer>
+<script>{NAV.split('<script>',1)[1]}
 </div>
 </body>
 </html>

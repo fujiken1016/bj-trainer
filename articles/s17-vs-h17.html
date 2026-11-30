@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ブラックジャックのS17とH17で基本戦略が変わるのは6マス｜変わる手と得・損</title>
+<meta name="description" content="ブラックジャックで、ディーラーがソフト17で引く（H17）か引かない（S17）かで、基本戦略表が変わるのは6マス（サレンダーなしなら3マス）。各マスの得と、表を取り違えた損を、乱数と厳密計算で測定。学習用で、勝つ保証はありません。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://bj.shoubu-lab.com/articles/s17-vs-h17">
+<meta name="theme-color" content="#123a2e">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ブラックジャックのS17とH17で基本戦略が変わるのは6マス｜変わる手と得・損">
+<meta property="og:description" content="ブラックジャックで、ディーラーがソフト17で引く（H17）か引かない（S17）かで、基本戦略表が変わるのは6マス（サレンダーなしなら3マス）。各マスの得と、表を取り違えた損を、乱数と厳密計算で測定。学習用で、勝つ保証はありません。">
+<meta property="og:url" content="https://bj.shoubu-lab.com/articles/s17-vs-h17">
+<meta property="og:site_name" content="勝負ラボ">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://bj.shoubu-lab.com/articles/og_s17-vs-h17.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://bj.shoubu-lab.com/articles/og_s17-vs-h17.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ブラックジャックのS17とH17で基本戦略が変わるのは6マス｜変わる手と得・損", "description": "ブラックジャックで、ディーラーがソフト17で引く（H17）か引かない（S17）かで、基本戦略表が変わるのは6マス（サレンダーなしなら3マス）。各マスの得と、表を取り違えた損を、乱数と厳密計算で測定。学習用で、勝つ保証はありません。", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "inLanguage": "ja", "image": "https://bj.shoubu-lab.com/articles/og_s17-vs-h17.jpg", "mainEntityOfPage": "https://bj.shoubu-lab.com/articles/s17-vs-h17", "author": {"@type": "Organization", "name": "勝負ラボ（Shoubu Lab）"}, "publisher": {"@type": "Organization", "name": "勝負ラボ（Shoubu Lab）"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BJトレーナー", "item": "https://bj.shoubu-lab.com/"}, {"@type": "ListItem", "position": 2, "name": "解説記事", "item": "https://bj.shoubu-lab.com/articles/"}, {"@type": "ListItem", "position": 3, "name": "S17とH17の表の違い", "item": "https://bj.shoubu-lab.com/articles/s17-vs-h17"}]}</script>
+<link rel="stylesheet" href="/legal.css?v=j936">
+<link rel="stylesheet" href="/articles/articles.css">
+<!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
+<script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)shoubu-lab\.com$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-2VF02QTTNV');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2VF02QTTNV';document.head.appendChild(s);})();</script>
+<!-- 外部（収益先）離脱クリック計測。正本＝~/Desktop/claude/tools/oc_shared.js -->
+<script src="/oc.js" defer></script>
+<style>
+
+/* === 勝負ラボ 共通ツールナビ (SL-TOOLS-NAV v1) === */
+.sl-tools{
+  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#eef2ff))));
+  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#8b96c9)));
+  --slt-line:var(--border,var(--line,var(--d-line,#2a3566)));
+  --slt-acc:var(--gold,var(--warn,#ffd23e));
+  margin:32px 0 20px;padding:18px 0 2px;
+  border-top:1px solid var(--slt-line);
+}
+.sl-tools__lead{margin:0 0 12px;padding:0;font-size:16px;font-weight:700;line-height:1.3;color:var(--slt-acc);}
+.sl-tools__list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.sl-tools__list li{margin:0;padding:0;}
+.sl-tools__list li::before{content:none;}
+.sl-tools a,.sl-tools .sl-tools__cur{
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
+  min-height:48px;padding:11px 14px;border-radius:12px;
+  border:1px solid var(--slt-line);background:rgba(0,0,0,.28);
+  color:var(--slt-ink);text-decoration:none;margin:0;
+}
+.sl-tools a:hover{border-color:var(--slt-acc);background:rgba(0,0,0,.45);}
+.sl-tools .sl-tools__cur{border-style:dashed;}
+.sl-tools__t{font-size:16px;font-weight:700;line-height:1.3;}
+.sl-tools__d{font-size:14px;line-height:1.8;color:var(--slt-sub);}
+@media(max-width:420px){.sl-tools__list{grid-template-columns:1fr;}}
+</style>
+</head>
+<body class="art">
+<div class="doc">
+  <nav class="crumb">
+    <span class="brand">勝負ラボ<small>Shoubu Lab</small></span>
+    <span class="sep">/</span><a href="/">BJトレーナー</a><span class="sep">/</span><a href="/articles/">解説記事</a><span class="sep">/</span><span>S17とH17の表の違い</span>
+  </nav>
+  <main class="card">
+    <h1>ブラックジャックの基本戦略表を、S17とH17で比べる</h1>
+    <p class="updated">公開日・最終更新日：2026年11月30日</p>
+    <div class="notice"><b>このページについて</b>：確率の計算を確かめる学習用の解説です。<b>現金・賭け金・賞金・ポイント等は一切扱わず、換金・出金の仕組みもありません。</b>表の数値はすべて計算上のもので、勝つことを保証しません。日本国内で法律の認めていない賭博は犯罪です。当サイトは、賭けを勧めるページではなく、オンラインカジノ等の紹介・誘導も行いません。ギャンブルは依存のリスクを伴います。お困りの場合は、お住まいの都道府県・政令指定都市の精神保健福祉センターなど、公的な相談窓口をご利用ください。</div>
+
+    <p class="lead">ブラックジャックには、ディーラーが「ソフト17（Aを11と数えた17）で、引く（H17）」卓と、「引かない（S17）」卓があります。<b>基本戦略表を比べると、変わるのは、全290マスのうち、レイトサレンダーがある卓で6マス、サレンダーがない卓で3マスだけです。</b>どのマスが変わるのか、変わる得はどれくらいか、表を取り違えた損は何ポイントかを、乱数と厳密計算で測りました。</p>
+    <div class="kpi"><div class="k"><span class="n">6マス</span><span class="l">H17で変わるマス（サレンダーあり）</span></div><div class="k"><span class="n">3マス</span><span class="l">サレンダーなしで変わるマス</span></div><div class="k"><span class="n">0.012〜0.026</span><span class="l">取り違えの損（1ラウンド・ポイント）</span></div></div>
+    <nav class="toc" aria-label="目次"><p class="tocT">目次</p><ol><li><a href="#h-concl">結論：変わるのは6マスだけ、得は小さい</a></li><li><a href="#h-list">どのマスが変わるか</a></li><li><a href="#h-gain">変わるマスの得</a></li><li><a href="#h-rev">逆に、S17の卓でH17の表を使うと損</a></li><li><a href="#h-total">全部あわせると、どれくらいか</a></li><li><a href="#h-why">なぜ、H17で表が変わるのか</a></li><li><a href="#h-find">卓がS17かH17かを、どう見分けるか</a></li><li><a href="#h-how">計算方法</a></li><li><a href="#h-check">確かめたこと</a></li><li><a href="#h-limit">この計算の限界</a></li><li><a href="#h-faq">よくある質問</a></li><li><a href="#h-end">まとめと次の一歩</a></li></ol></nav>
+    <h2 id="h-concl">結論：変わるのは6マスだけ、得は小さい</h2>
+    <ul>
+    <li><b>変わるのは、ハード11 vs A、ソフト18 vs 2、ソフト19 vs 6、ハード15 vs A、ハード17 vs A、8,8 vs Aの6マスです。</b>6マスのうち4マスで、上札はAです。<span class="src">（自前計算）</span></li>
+    <li>サレンダーがない卓では、ハード11 vs A、ソフト18 vs 2、ソフト19 vs 6の3マスだけが、ダブルに変わります。<span class="src">（自前計算）</span></li>
+    <li>H17の卓で、H17の表どおりに打つ得は、マスごとに約0.3〜1.6ポイントです（6デッキの乱数・2026年11月30日時点）。大きいのは、8,8 vs Aのサレンダーです。<span class="src">（自前計算）</span></li>
+    <li>全部あわせても、表を取り違えた損は、1ラウンドあたり約0.012〜0.026ポイントです（逆向き、S17の卓でH17の表を使うほうが大きい）。違うマスが出るのは、ラウンドの約1.2％です（乱数・2026年11月30日時点）。<b>取り違えの損は、とても小さいです。</b><span class="src">（自前計算）</span></li>
+    </ul>
+    <p class="tnote">※特記のない限り、6デッキ・DASあり・ブラックジャック3:2払い・ホールカードを確認する卓です。用語：上札＝ディーラーの見えている札／ハード＝Aを11と数えない手／ソフト＝Aを11と数えている手／DAS＝分けた手にもダブルができるルール／サレンダー＝賭け金の半分を失って降りること。表は、BJトレーナー（本サイト）のエンジンの出力を、そのまま使いました。変わる6マスは、Wizard of Oddsの4デッキのページの、H17の変更点6つと同じです（2026年11月30日に開いて照合）。「ポイント」は、賭け金の1％（0.01）です。「+1.24」は、賭け金1あたり+0.0124の意味です。「賭け金」は計算上の単位で、実際の金銭は扱いません。</p>
+
+    <h2 id="h-list">どのマスが変わるか</h2>
+    <figure class="tf"><figcaption class="tcap">S17とH17で、判断が変わる6マス（6デッキ・DAS・レイトサレンダーあり）（本アプリの表・2026年11月30日時点）</figcaption><div class="tablebox fit"><table class="chart"><thead><tr><th scope="col"></th><th scope="col">S17</th><th scope="col">H17</th></tr></thead><tbody><tr><th scope="row">ハード11 vs A</th><td class="cH">H</td><td class="cD">D</td></tr><tr><th scope="row">ソフト18 vs 2</th><td class="cS">S</td><td class="cD">D</td></tr><tr><th scope="row">ソフト19 vs 6</th><td class="cS">S</td><td class="cD">D</td></tr><tr><th scope="row">ハード15 vs A</th><td class="cH">H</td><td class="cR">R</td></tr><tr><th scope="row">ハード17 vs A</th><td class="cS">S</td><td class="cR">R</td></tr><tr><th scope="row">8,8 vs A</th><td class="cP">P</td><td class="cR">R</td></tr></tbody></table></div></figure>
+    <div class="legend"><span><i class="cH" style="background:#2f7d5b;color:#fff">H</i>ヒット（もう1枚引く）</span><span><i style="background:#b1463a;color:#fff">S</i>スタンド（引かない）</span><span><i style="background:#c99a3c;color:#241f10">D</i>ダブルダウン</span><span><i style="background:#6f5aa6;color:#fff">P</i>スプリット</span><span><i style="background:#5f6b6a;color:#fff">R</i>サレンダー</span></div>
+    <p>6マスのうち4マスが、上札Aです。H17では、Aに対して、ハード15・ハード17・8,8がサレンダーになり、ハード11がダブルになります。</p>
+    <ul>
+    <li>ダブルに変わるのは、ハード11 vs A、ソフト18（A,7） vs 2、ソフト19（A,8） vs 6の3マスです。表では、ソフト18・ソフト19と略しています。S17では、ハード11 vs Aはヒット、ソフト18とソフト19はスタンドです。<span class="src">（自前計算）</span></li>
+    <li>サレンダーなしの卓では、サレンダーの3マスは変わりません（表の出力で、サレンダーなし・6デッキ・DASあり）。<span class="src">（自前計算）</span></li>
+    <li>サレンダーに変わるのは、ハード15 vs A（S17はヒット）、ハード17 vs A（S17はスタンド）、8,8 vs A（S17は分ける）の3マスです。サレンダーのない卓では、この3マスは、S17と同じです。<span class="src">（自前計算）</span></li>
+    <li>残りの284マスは、S17もH17も、同じ判断です（サレンダーあり・本アプリの表の出力）。<span class="src">（自前計算）</span></li>
+    </ul>
+    <a class="cta" href="/">S17とH17を切り替えて、表の違いを確かめる<small>BJトレーナーの「ストラテジー」でディーラーのルールを選びます（仮想チップ・換金不可・無料）</small></a>
+
+    <h2 id="h-gain">変わるマスの得</h2>
+    <p>H17の卓で、同じシャッフルを2通りに打ち比べて、H17の表の手が、S17の表の手より、どれだけ得かを測りました（賭け金1あたり）。</p>
+    <figure class="tf"><figcaption class="tcap">H17の卓で、H17の表どおりに打つ得（S17の表の手との差・賭け金1あたりのポイント）（自前の乱数・2026年11月30日時点）</figcaption><div class="tablebox"><table class="dt"><thead><tr><th scope="col">手</th><th scope="col">S17の表の手→H17の表の手</th><th scope="col">乱数（6デッキ）</th><th scope="col">厳密計算（無限デッキ）</th></tr></thead><tbody><tr><th scope="row">ハード11 vs A</th><td>ヒット→ダブル</td><td class="hl">+1.24</td><td>+0.07</td></tr><tr><th scope="row">ソフト18 vs 2</th><td>スタンド→ダブル</td><td class="hl">+0.35</td><td>+0.44</td></tr><tr><th scope="row">ソフト19 vs 6</th><td>スタンド→ダブル</td><td class="hl">+0.99</td><td>+0.79</td></tr><tr><th scope="row">ハード15 vs A</th><td>ヒット→サレンダー</td><td class="hl">+0.82</td><td>+0.69</td></tr><tr><th scope="row">ハード17 vs A</th><td>スタンド→サレンダー</td><td class="hl">+1.35</td><td>+1.56</td></tr><tr><th scope="row">8,8 vs A</th><td>分ける→サレンダー</td><td class="hl">+1.56</td><td>+2.42</td></tr></tbody></table></div><p class="tnote">※乱数は、最初の2枚と上札を固定して、同じシャッフルで2つの打ち方を打ち比べた差です（1マス800〜1,000万回・ディーラーBJを除く）。誤差は標準誤差です。ダブルのマスは±0.03〜0.07です。サレンダーのマスは、サレンダー＝−0.5との差で、誤差は約±0.08以内（1回の結果のばらつきからの概算）です。厳密計算は、最初の2枚の合計ごとの平均で、デッキは無限です。</p></figure>
+    <figure class="fg"><p class="cap">H17の卓で、H17の表どおりに打つ得（ポイント・目盛りは2ポイントまで）（自前の乱数・2026年11月30日時点）</p><div class="br"><span class="bl">8,8 vs A</span><span class="bt"><i class="" style="width:100.00%"></i></span><span class="bv">+1.56</span></div><div class="br"><span class="bl">ハード17 vs A</span><span class="bt"><i class="" style="width:86.46%"></i></span><span class="bv">+1.35</span></div><div class="br"><span class="bl">ハード11 vs A</span><span class="bt"><i class="" style="width:79.26%"></i></span><span class="bv">+1.24</span></div><div class="br"><span class="bl">ソフト19 vs 6</span><span class="bt"><i class="" style="width:62.99%"></i></span><span class="bv">+0.99</span></div><div class="br"><span class="bl">ハード15 vs A</span><span class="bt"><i class="" style="width:52.56%"></i></span><span class="bv">+0.82</span></div><div class="br"><span class="bl">ソフト18 vs 2</span><span class="bt"><i class="" style="width:22.15%"></i></span><span class="bv">+0.35</span></div><figcaption>大きいのは、サレンダーに変わる3マスと、ソフト19 vs 6です。</figcaption></figure>
+    <ul>
+    <li>最も大きいのは、8,8 vs Aです。S17の表の「分ける」より、サレンダーが約1.6ポイント得です（乱数・2026年11月30日時点）。ただし、この手が出るのは、ラウンドの約0.03％です（厳密な確率）。<span class="src">（自前計算）</span></li>
+    <li>ハード17 vs Aは、スタンドより、サレンダーが約1.4ポイント、ハード15 vs Aは、ヒットより、サレンダーが約0.8ポイント得です（乱数・2026年11月30日時点）。<span class="src">（自前計算）</span></li>
+    <li>ソフト19 vs 6は、スタンドより、ダブルが約1.0ポイント、ソフト18 vs 2は約0.3ポイント得です（乱数・2026年11月30日時点）。<span class="src">（自前計算）</span></li>
+    <li>ハード11 vs Aは、6デッキの乱数（2026年11月30日時点）で、ヒットより、ダブルが約1.2ポイント得です。<b>無限デッキの厳密計算では、差は約0.07ポイントしかありません（厳密計算・2026年11月30日時点）。</b>最初の2枚の組合せ別に見ると、小さい札が抜けるほどダブルが有利です（2,9で+0.82、3,8で+1.12、4,7で+1.42、5,6で+1.60ポイント・乱数）。10の割合が残りの札で相対的に増えるためと考えられますが、理由は分けて確かめていません。<span class="src">（自前計算）</span></li>
+    </ul>
+
+    <h2 id="h-rev">逆に、S17の卓でH17の表を使うと損</h2>
+    <p>H17の表は、S17の卓では、そのまま使えません。S17の卓で、H17の表の手を選ぶと、次のように損です。</p>
+    <figure class="tf"><figcaption class="tcap">S17の卓で、H17の表どおりに打つ損（H17の表の手と、S17の表の手の差・ポイント）（自前の乱数・2026年11月30日時点）</figcaption><div class="tablebox"><table class="dt"><thead><tr><th scope="col">手</th><th scope="col">H17の表の手</th><th scope="col">S17の卓での損得</th></tr></thead><tbody><tr><th scope="row">ハード11 vs A</th><td>ダブル</td><td class="hl">−2.17</td></tr><tr><th scope="row">ソフト18 vs 2</th><td>ダブル</td><td class="hl">−0.25</td></tr><tr><th scope="row">ソフト19 vs 6</th><td>ダブル</td><td class="hl">−1.50</td></tr><tr><th scope="row">ハード15 vs A</th><td>サレンダー</td><td class="hl">−1.82</td></tr><tr><th scope="row">ハード17 vs A</th><td>サレンダー</td><td class="hl">−2.40</td></tr><tr><th scope="row">8,8 vs A</th><td>サレンダー</td><td class="hl">−13.61</td></tr></tbody></table></div><p class="tnote">※マイナスは、S17の卓で、H17の表の手を選ぶと損、の意味です。サレンダーは−0.5との差です。</p></figure>
+    <figure class="fg"><p class="cap">S17の卓で、H17の表の手を選ぶ損（ポイント・目盛りは14ポイントまで）（自前の乱数・2026年11月30日時点）</p><div class="br"><span class="bl">8,8 vs A</span><span class="bt"><i class="neg" style="width:100.00%"></i></span><span class="bv">13.61</span></div><div class="br"><span class="bl">ハード17 vs A</span><span class="bt"><i class="neg" style="width:17.62%"></i></span><span class="bv">2.40</span></div><div class="br"><span class="bl">ハード11 vs A</span><span class="bt"><i class="neg" style="width:15.92%"></i></span><span class="bv">2.17</span></div><div class="br"><span class="bl">ハード15 vs A</span><span class="bt"><i class="neg" style="width:13.34%"></i></span><span class="bv">1.82</span></div><div class="br"><span class="bl">ソフト19 vs 6</span><span class="bt"><i class="neg" style="width:11.00%"></i></span><span class="bv">1.50</span></div><div class="br"><span class="bl">ソフト18 vs 2</span><span class="bt"><i class="dim" style="width:1.86%"></i></span><span class="bv">0.25</span></div><figcaption>8,8 vs Aのサレンダーだけが、突き抜けて損です。</figcaption></figure>
+    <ul>
+    <li>S17の卓で、H17の表の手を選ぶと、<b>6マスのすべてで、損</b>でした（乱数・2026年11月30日時点）。<span class="src">（自前計算）</span></li>
+    <li>いちばん損なのは、8,8 vs Aのサレンダーです。S17の卓では、分けるより、約13.6ポイント損です（乱数・2026年11月30日時点）。<span class="src">（自前計算）</span></li>
+    <li>ソフト18 vs 2のダブルは、S17の卓でのスタンドとの差が、約0.25ポイント（±0.07）と、小さい値です（乱数・2026年11月30日時点）。<span class="src">（自前計算）</span></li>
+    </ul>
+
+    <h2 id="h-total">全部あわせると、どれくらいか</h2>
+    <p><b>表を取り違えても、1ラウンドあたりの損は、約0.026ポイント以下です。</b>違うマスが出るのは、ラウンドの約1.2％だけだからです。</p>
+    <figure class="fg"><p class="cap">各マスが出る割合（ラウンド全体のうち・％・目盛りは0.4％まで）（無限デッキの厳密な確率・2026年11月30日時点）</p><div class="br"><span class="bl">ハード15 vs A</span><span class="bt"><i class="" style="width:100.00%"></i></span><span class="bv">0.378</span></div><div class="br"><span class="bl">ハード17 vs A</span><span class="bt"><i class="" style="width:83.33%"></i></span><span class="bv">0.315</span></div><div class="br"><span class="bl">ハード11 vs A</span><span class="bt"><i class="" style="width:66.67%"></i></span><span class="bv">0.252</span></div><div class="br"><span class="bl">ソフト18 vs 2</span><span class="bt"><i class="" style="width:24.07%"></i></span><span class="bv">0.091</span></div><div class="br"><span class="bl">ソフト19 vs 6</span><span class="bt"><i class="" style="width:24.07%"></i></span><span class="bv">0.091</span></div><div class="br"><span class="bl">8,8 vs A</span><span class="bt"><i class="" style="width:8.33%"></i></span><span class="bv">0.032</span></div><figcaption>6マスを全部あわせても、ラウンドの約1.2％です。</figcaption></figure>
+    <figure class="tf"><figcaption class="tcap">表を取り違えたときの、1ラウンドあたりの損（上の違うマスだけの合計・ポイント）（自前の乱数・2026年11月30日時点）</figcaption><div class="tablebox"><table class="dt"><thead><tr><th scope="col">卓</th><th scope="col">使う表</th><th scope="col">違うマスが出る割合</th><th scope="col">1ラウンドあたりの損</th></tr></thead><tbody><tr><th scope="row">H17</th><td>S17の表（レイトサレンダーあり・6マスが違う）</td><td>1.16%</td><td class="hl">0.0122</td></tr><tr><th scope="row">S17</th><td>H17の表（レイトサレンダーあり・6マスが違う）</td><td>1.16%</td><td class="hl">0.0258</td></tr><tr><th scope="row">H17</th><td>S17の表（サレンダーなし・3マスが違う）</td><td>0.43%</td><td class="hl">0.0043</td></tr><tr><th scope="row">S17</th><td>H17の表（サレンダーなし・3マスが違う）</td><td>0.43%</td><td class="hl">0.0071</td></tr></tbody></table></div><p class="tnote">※「違うマスが出る割合」は、ラウンド全体のうち、その卓で、判断が違うマスの最初の2枚と上札になる割合です（無限デッキの確率・ディーラーBJで終わる回を除く）。損は、その割合で重みをつけた、各マスの乱数の差の合計です。</p></figure>
+    <ul>
+    <li>H17の卓で、S17の表を使うと、1ラウンドあたり約0.0122ポイント損です（乱数・2026年11月30日時点）。<span class="src">（自前計算）</span></li>
+    <li>S17の卓で、H17の表を使うと、約0.0258ポイント損です（乱数・2026年11月30日時点）。H17の卓でS17の表を使う損の、約2.1倍です。<span class="src">（自前計算）</span></li>
+    <li>Wizard of Oddsは、H17の表をS17の卓で使う損は、逆の約2.3倍と書いています（2026年11月30日に確認）。この記事の約2.1倍は、近い値ですが、同じではありません。違いの理由は、確かめていません。<span class="src">（自前計算）</span></li>
+    <li>比べると、H17にすること自体の、平均の損の増えかたは、約0.2ポイントです（<a href="/articles/number-of-decks">デッキ数の記事</a>・実測・2026年11月29日時点）。<b>表の取り違えの損は、その、約13％以下です。</b></li>
+    </ul>
+    <p>1回ごとの判断は、取り違えると、マスによっては、1〜2ポイント以上の損になります（乱数・2026年11月30日時点）。ただし、そのマスが出るのは、ごくまれです。</p>
+
+    <h2 id="h-why">なぜ、H17で表が変わるのか</h2>
+    <p>H17では、ディーラーがソフト17で、もう1枚引きます。ソフト17は、引いても、バーストしません。そのため、ディーラーの最終結果が、変わります。</p>
+    <figure class="fg"><p class="cap">ディーラーがバーストする割合（上札別・6デッキ・ディーラーのBJを除く・H17−S17・ポイント・目盛りは3ポイントまで）（自前の厳密計算・2026年11月30日時点）</p><div class="br"><span class="bl">上札 2</span><span class="bt"><i class="" style="width:10.52%"></i></span><span class="bv">+0.32</span></div><div class="br"><span class="bl">上札 3</span><span class="bt"><i class="" style="width:9.21%"></i></span><span class="bv">+0.28</span></div><div class="br"><span class="bl">上札 4</span><span class="bt"><i class="" style="width:8.88%"></i></span><span class="bv">+0.27</span></div><div class="br"><span class="bl">上札 5</span><span class="bt"><i class="" style="width:4.09%"></i></span><span class="bv">+0.12</span></div><div class="br"><span class="bl">上札 6</span><span class="bt"><i class="" style="width:54.73%"></i></span><span class="bv">+1.64</span></div><div class="br"><span class="bl">上札 A</span><span class="bt"><i class="" style="width:100.00%"></i></span><span class="bv">+3.42</span></div><figcaption>H17で、ディーラーのバースト率が変わる上札は、2〜6とAだけです（7〜10は、ソフト17にならないので変わりません）。</figcaption></figure>
+    <ul>
+    <li>上札Aでは、バースト率が、約3.4ポイント上がります（16.7％→20.1％・厳密計算・2026年11月30日時点）。上札6でも、約1.6ポイント上がります（42.3％→43.9％）。<span class="src">（自前計算）</span></li>
+    <li>上札A・6は、ソフト17になりやすい上札です。S17では、そこで止まって、17になっていました。H17では、引くので、17で終わる割合が、約10.5ポイント（上札A）、約5.1ポイント（上札6）下がります（厳密計算・2026年11月30日時点）。<span class="src">（自前計算）</span></li>
+    <li>ダブルの3マスのうち、ソフト19 vs 6は、上札6の列です。ハード11 vs Aは、上札Aの列です。ダブルにする得は、ディーラーの最終結果が、変わった結果です。<span class="src">（自前計算）</span></li>
+    </ul>
+    <p>マスごとの理由は、この記事では、分けて測っていません。ここまでは、ディーラーの最終結果の変化と、表の変化が、同じ上札に出る、という事実です。</p>
+
+    <h2 id="h-find">卓がS17かH17かを、どう見分けるか</h2>
+    <p>卓の表示で見分けます。BJトレーナーでは、ディーラーのルールを「S17」「H17」から選べます。</p>
+    <figure class="tf"><figcaption class="tcap">卓の表示と、ルールの対応（解説サイトの説明・2026年11月30日に確認）</figcaption><div class="tablebox"><table class="dt"><thead><tr><th scope="col">卓の表示（英語）</th><th scope="col">ルール</th></tr></thead><tbody><tr><th scope="row">Dealer stands on all 17s</th><td class="l">S17（すべての17で引かない）</td></tr><tr><th scope="row">Dealer hits soft 17／Dealer must hit soft 17</th><td class="l">H17（ソフト17で引く）</td></tr></tbody></table></div><p class="tnote">※表示は、卓や国で違います。不明なときは、ディーラーに確認します。出典：<span style="overflow-wrap:anywhere">https://trainblackjack.app/strategy/s17-vs-h17/</span>（2026年11月30日に開いた）。</p></figure>
+
+    <h2 id="h-how">計算方法</h2>
+    <ul>
+    <li><b>表：</b>本アプリの判断のエンジンから、4つの表を書き出して、全290マスを比べました。S17とH17、サレンダーなしとレイトサレンダーありの組合せで、6デッキ・DASあり・ホールカード確認の卓です。<span class="src">（自前計算）</span></li>
+    <li><b>乱数（対にした比較）：</b>最初の2枚とディーラーの上札を固定して、靴を新しく混ぜ、同じ札の並びで、2つの打ち方（たとえば、ダブルとスタンド）を打ち比べました。最初の判断のあとは、その卓の表どおりに打ちます。ハードとソフトは、同じ合計になる最初の2枚の組合せを、出る確率で重みづけして、平均しています。サレンダーのマスは、サレンダーの価値を、−0.5（賭け金の半分を失う）として、もう一方の手の期待値と比べました。1マスあたり、800〜1,000万回です（2026年11月30日実施）。ディーラーのブラックジャックは、ホールカード確認で終わるので、外しています。<span class="src">（自前計算）</span></li>
+    <li><b>厳密計算：</b>デッキが無限の場合の、ヒット・スタンド・ダブル・スプリットの期待値を、ディーラーの最終結果の厳密な確率から、再帰で計算しました。この計算で出る、最善手は、本アプリの表（6デッキ）と、全290マスのうち、サレンダーなし・サレンダーありのどちらでも、S17で288マス、H17で289マスが一致しました。一致しなかったのは、ソフト13 vs 5（S17・H17）と、ソフト15 vs 4（S17）です。いずれも、無限デッキでは、ダブルとヒットの差が、約0.1〜0.7ポイント以内の、僅差のマスです（厳密計算・2026年11月30日時点。6デッキの表は、ダブル）。変わる6マスは、全部、一致しています。<span class="src">（自前計算）</span></li>
+    </ul>
+    <h2 id="h-check">確かめたこと</h2>
+    <figure class="tf"><figcaption class="tcap">確かめたことの一覧</figcaption><div class="tablebox"><table class="dt"><thead><tr><th scope="col">確かめたこと</th><th scope="col">結果</th></tr></thead><tbody><tr><th scope="row">変わる6マス（本アプリの表）と、Wizard of Oddsの4デッキのページ</th><td class="l">6つとも一致</td></tr><tr><th scope="row">厳密計算の最善手と、本アプリの表（290マス）</th><td class="l">S17で288マス・H17で289マスが一致（不一致は僅差の3マス）</td></tr><tr><th scope="row">ハード11 vs Aのダブルとヒット（5,6の手だけ・別実装）</th><td class="l">本アプリは+1.60、別実装は約+1.5ポイントで、ほぼ一致</td></tr><tr><th scope="row">取り違えの損の倍率（S17の卓÷H17の卓）</th><td class="l">この記事は約2.1倍・Wizard of Oddsは約2.3倍（差があり、原因は未確認）</td></tr></tbody></table></div><p class="tnote">※いずれも2026年11月30日の確認です。</p></figure>
+    <p>ハード11 vs Aのダブルとヒットは、別のプログラム（Python・6デッキ・H17・5,6の手だけ・150万回・2026年11月30日実施）でも測りました。ダブルが約+12.3、ヒットが約+10.8で、差は約+1.5ポイントでした。本アプリのエンジンの乱数で、5,6だけを見ると+1.60ポイントで、ほぼ一致します（全組合せの平均は+1.24）。</p>
+    <h3>外部の数字との照合</h3>
+    <p>変わる6マスの一覧は、Wizard of Oddsの4デッキの戦略のページにある、H17の変更点と、全部一致しました（サレンダーは15 vs A・8,8 vs A・17 vs A、ダブルは11 vs A・ソフト18 vs 2・ソフト19 vs 6）。ただし、ページには、各マスの得の数字や、取り違えの損の絶対値はなく、倍率（約2.3倍）だけがあります。この記事は、各マスの得と、損の大きさを足しています。</p>
+    <ul>
+    <li><span style="overflow-wrap:anywhere">https://wizardofodds.com/games/blackjack/strategy/4-decks/</span></li>
+    <li><span style="overflow-wrap:anywhere">https://trainblackjack.app/strategy/s17-vs-h17/</span>（変わる6マスの一覧・H17のハウスエッジの増加は約0.22％と記載・マスごとの得の数字は無し）</li>
+    <li><span style="overflow-wrap:anywhere">https://www.unfinishedman.com/what-is-the-17-rule-in-blackjack/</span>（同じ6マス・マスごとの得の数字は無し）</li>
+    </ul>
+
+    <h2 id="h-limit">この計算の限界</h2>
+    <ul>
+    <li>この記事の実測は、デッキ数6だけです。1・2デッキなどでは、変わるマスの数が違う可能性があります。測っていません。デッキ数による表の違いは、<a href="/articles/strategy-by-decks">デッキ数別の表の記事</a>にあります。</li>
+    <li>DASあり・ホールカードを確認する卓です。ホールカードを引かない卓（ヨーロッパ式）や、DASなしでは、変わるマスが違います。</li>
+    <li>毎回、新しく混ぜた靴の値です。実際の卓の、靴の途中の札の偏りは入っていません。</li>
+    <li>ハードとソフトの各マスの値は、最初の2枚の合計ごとの平均です。同じ合計でも、組合せで、判断が変わる例外があります。<span class="src">（自前計算）</span></li>
+    <li>サレンダーは、レイト（ホールカード確認のあと）だけです。アーリーサレンダーは、測っていません。</li>
+    <li><b>これは、確率の仕組みを知るための解説で、賭けを勧めるものではありません。</b>この前提（6デッキ・3:2払い）の卓では、どの表で打っても、平均の収支は、マイナスです。<span class="src">（自前計算）</span></li>
+    </ul>
+
+    <h2 id="h-faq">よくある質問</h2>
+    <details class="q" open><summary>S17とH17で、基本戦略表は、どれくらい違いますか？</summary><p>レイトサレンダーがある卓で6マス、ない卓で3マスだけです。残りは、同じ判断です。</p></details><details class="q" open><summary>表を取り違えたら、大きく損しますか？</summary><p>1ラウンドあたりでは、約0.01〜0.03ポイントです（乱数・2026年11月30日時点）。違うマスが出るのが、ラウンドの約1.2％だけだからです。</p></details><details class="q" open><summary>6マスのうち、得が大きいのは、どれですか？</summary><p>乱数では、8,8 vs Aとハード17 vs Aのサレンダーです。ただし、サレンダーがない卓では使えません。出る割合は、8,8 vs Aで約0.03％、ハード17 vs Aで約0.3％と、まれです（厳密な確率・2026年11月30日時点）。</p></details><details class="q" open><summary>H17の卓だけ、サレンダーを使いますか？</summary><p>表では、サレンダーがある卓で、ハード15・ハード17・8,8がAに対して、サレンダーです。サレンダーがない卓では、この3マスは、S17と同じです。</p></details><details class="q" open><summary>H17にすると、プレイヤーは不利ですか？</summary><p>はい。H17にすると、平均の損が、約0.2ポイント増えます（デッキ数の記事の計算・乱数）。</p></details>
+
+    <h2 id="h-end">まとめと次の一歩</h2>
+    <ul>
+    <li>S17とH17で変わるのは、サレンダーありの卓で6マス、なしの卓で3マスです。変わる6マスのうち、4マスは上札Aです。<span class="src">（自前計算）</span></li>
+    <li>H17の卓で、H17の表どおりに打つ得は、マスごとに、約0.3〜1.6ポイントです（乱数・2026年11月30日時点）。<span class="src">（自前計算）</span></li>
+    <li>表の取り違えの損は、1ラウンドあたり約0.012〜0.026ポイントと、小さいです（乱数・2026年11月30日時点）。<span class="src">（自前計算）</span></li>
+    </ul>
+    <p>次の1アクションは、<a href="/">BJトレーナー</a>で、ディーラーのルールをH17に切り替えて、変わる6マスを練習することです。サレンダーの対象は、<a href="/articles/surrender">サレンダーの記事</a>で確かめられます。</p>
+    <div class="related"><b>あわせて読む</b>
+      <a href="/articles/surrender">ブラックジャックのサレンダー｜対象の手と、得の大きさ</a>
+      <a href="/articles/strategy-by-decks">ブラックジャックの基本戦略表はデッキ数で14マス違う</a>
+      <a href="/articles/double-down">ブラックジャックのダブルダウン：得が大きいのは11 vs 6、しすぎは損</a>
+      <a href="/articles/">解説記事の一覧</a>
+    </div>
+
+  </main>
+<!-- SL-TOOLS-NAV v1 -->
+<nav class="sl-tools" aria-label="勝負ラボのツール">
+  <p class="sl-tools__lead">勝負ラボのツール</p>
+  <ul class="sl-tools__list">
+  <li><a href="https://shoubu-lab.com/" data-sl="gto"><span class="sl-tools__t">GTO Coach</span><span class="sl-tools__d">ポーカーの正解手を全ストリートで練習</span></a></li>
+  <li><a href="https://rule.shoubu-lab.com/" data-sl="rules"><span class="sl-tools__t">ポーカー ルール入門</span><span class="sl-tools__d">役・進行・用語をゼロから対人デビューまで</span></a></li>
+  <li><span class="sl-tools__cur" aria-current="page"><span class="sl-tools__t">ブラックジャック</span><span class="sl-tools__d">ベーシックストラテジー＆カウンティング（いまここ）</span></span></li>
+  <li><a href="https://shoubu-lab.com/betting/" data-sl="betting"><span class="sl-tools__t">ベッティングシステム</span><span class="sl-tools__d">マーチンゲール法ほか5法の破綻を実測</span></a></li>
+  <li><a href="https://shoubu-lab.com/edge/" data-sl="edge"><span class="sl-tools__t">還元率ランキング</span><span class="sl-tools__d">控除率・期待値・ケリー基準の計算機</span></a></li>
+  <li><a href="https://shoubu-lab.com/koei/" data-sl="koei"><span class="sl-tools__t">公営競技の資金管理</span><span class="sl-tools__d">競馬・競艇で同じ手法を検証する</span></a></li>
+  <li><a href="https://shoubu-lab.com/hall/" data-sl="hall"><span class="sl-tools__t">ホールデータラボ</span><span class="sl-tools__d">城南8店の実測値と、外れた検証記録</span></a></li>
+  </ul>
+</nav>
+  <footer class="pagefoot">
+    <a href="/">BJトレーナー</a>
+    <a href="/articles/">解説記事</a>
+    <a href="/privacy">プライバシーポリシー</a>
+    <a href="/disclaimer">免責事項</a>
+    <a href="/operator">運営者情報</a>
+    <a href="/contact">お問い合わせ</a>
+    <span class="cw">© 2026 勝負ラボ（Shoubu Lab）</span>
+  </footer>
+<script>
+/* SL-TOOLS-NAV v1: ツール間の回遊をGA4に送る */
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('.sl-tools a[data-sl]'):null;
+  if(!a||typeof window.gtag!=='function')return;
+  window.gtag('event','tool_nav_click',{tool:a.getAttribute('data-sl'),from_host:location.hostname,link_url:a.href});
+},true);
+</script>
+</div>
+</body>
+</html>

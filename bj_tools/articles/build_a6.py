@@ -186,6 +186,7 @@ def build():
       <a href="/articles/number-of-decks">ブラックジャックのデッキ数：1デッキと8デッキで平均の収支は約0.6ポイント違う</a>
       <a href="/articles/split-strategy">ブラックジャックのスプリット表：A,Aと8,8は全部分け、10,10を分けると損</a>
       <a href="/articles/strategy-by-decks">ブラックジャックの基本戦略表は、デッキ数で14マス違う</a>
+      <a href="/articles/s17-vs-h17">ブラックジャックのS17とH17で基本戦略が変わるのは6マス</a>
       <a href="/articles/">解説記事の一覧</a>
     </div>
 """
