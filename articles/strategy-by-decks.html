@@ -60,6 +60,13 @@
 table.dt.jstk tbody th:first-child{position:sticky;left:0;z-index:1;background:#0f3329;box-shadow:2px 0 0 var(--border);white-space:normal;min-width:104px;max-width:148px;word-break:auto-phrase;text-wrap:pretty}
 table.dt.jstk thead th:first-child{position:sticky;left:0;z-index:2;background:#0c2a21;box-shadow:2px 0 0 var(--border)}
 </style>
+<style id="j1164">
+/* J1164 大手との並べ比較(K96)：①目次の番号が折り返した最後の行に付く ②パンくずのブランド名が2段・リンクが左へ潜って区切りに重なる、を直す。このページ内だけ・articles.css / legal.css 不変 */
+.art .toc a{display:block}
+.art .crumb{column-gap:4px;row-gap:0}
+.art .crumb .brand small{display:inline;margin:0 0 0 6px}
+.art .crumb a{margin-left:0;padding:11px 4px}
+</style>
 </head>
 <body class="art">
 <div class="doc">
