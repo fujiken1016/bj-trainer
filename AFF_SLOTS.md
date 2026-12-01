@@ -10,6 +10,9 @@
 | RAKUTEN_BJ_BOOK1 | カードカウンティング入門（パンローリング） | 楽天ブックス item 11481539 | 楽天アフィリ実リンク済 |
 | RAKUTEN_BJ_BOOK2 | 実践カードカウンティングでカジノに勝つ方法 | 楽天ブックス item 16519705 | 楽天アフィリ実リンク済 |
 | RAKUTEN_BJ_BOOK3 | 賭けの考え方（パンローリング） | 楽天ブックス item 11325982 | 楽天アフィリ実リンク済 |
+| RAKUTEN_BJ_CC_A／_A_IMG | 実践カードカウンティング（/articles/card-counting-limits 冒頭の本カード・J1166） | 楽天ブックス item 16519705 | 楽天アフィリ実リンク済（2026-12-02） |
+| RAKUTEN_BJ_BASIC_A／_A_IMG | カードカウンティング入門（/articles/basic-strategy・J1166） | 楽天ブックス item 11481539 | 同上 |
+| RAKUTEN_BJ_INS_A／_A_IMG | 賭けの考え方（/articles/insurance-bet・J1166） | 楽天ブックス item 11325982 | 同上 |
 | NOTE_CTA | note攻略記事への導線 | `<div id="note-cta" hidden>`（`<!-- note導線プレースホルダ -->` 直下） | 未使用（位置のみ確保） |
 
 ## 運用メモ
