@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ブラックジャックのS17とH17で基本戦略が変わるのは6マス｜変わる手と得・損</title>
 <meta name="description" content="ブラックジャックで、ディーラーがソフト17で引く（H17）か引かない（S17）かで、基本戦略表が変わるのは6マス（サレンダーなしなら3マス）。各マスの得と、表を取り違えた損を、乱数と厳密計算で測定。学習用で、勝つ保証はありません。">
-<meta name="robots" content="index,follow">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://bj.shoubu-lab.com/articles/s17-vs-h17">
 <meta name="theme-color" content="#123a2e">
 <meta property="og:type" content="article">
@@ -21,6 +21,7 @@
 <meta name="twitter:image" content="https://bj.shoubu-lab.com/articles/og_s17-vs-h17.jpg">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ブラックジャックのS17とH17で基本戦略が変わるのは6マス｜変わる手と得・損", "description": "ブラックジャックで、ディーラーがソフト17で引く（H17）か引かない（S17）かで、基本戦略表が変わるのは6マス（サレンダーなしなら3マス）。各マスの得と、表を取り違えた損を、乱数と厳密計算で測定。学習用で、勝つ保証はありません。", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "inLanguage": "ja", "image": "https://bj.shoubu-lab.com/articles/og_s17-vs-h17.jpg", "mainEntityOfPage": "https://bj.shoubu-lab.com/articles/s17-vs-h17", "author": {"@type": "Organization", "name": "勝負ラボ（Shoubu Lab）"}, "publisher": {"@type": "Organization", "name": "勝負ラボ（Shoubu Lab）"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BJトレーナー", "item": "https://bj.shoubu-lab.com/"}, {"@type": "ListItem", "position": 2, "name": "解説記事", "item": "https://bj.shoubu-lab.com/articles/"}, {"@type": "ListItem", "position": 3, "name": "S17とH17の表の違い", "item": "https://bj.shoubu-lab.com/articles/s17-vs-h17"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"S17とH17で、基本戦略表は、どれくらい違いますか？","acceptedAnswer":{"@type":"Answer","text":"レイトサレンダーがある卓で6マス、ない卓で3マスだけです。残りは、同じ判断です。"}},{"@type":"Question","name":"表を取り違えたら、大きく損しますか？","acceptedAnswer":{"@type":"Answer","text":"1ラウンドあたりでは、約0.01〜0.03ポイントです（乱数・2026年11月30日時点）。違うマスが出るのが、ラウンドの約1.2％だけだからです。"}},{"@type":"Question","name":"6マスのうち、得が大きいのは、どれですか？","acceptedAnswer":{"@type":"Answer","text":"乱数では、8,8 vs Aとハード17 vs Aのサレンダーです。ただし、サレンダーがない卓では使えません。出る割合は、8,8 vs Aで約0.03％、ハード17 vs Aで約0.3％と、まれです（厳密な確率・2026年11月30日時点）。"}},{"@type":"Question","name":"H17の卓だけ、サレンダーを使いますか？","acceptedAnswer":{"@type":"Answer","text":"表では、サレンダーがある卓で、ハード15・ハード17・8,8がAに対して、サレンダーです。サレンダーがない卓では、この3マスは、S17と同じです。"}},{"@type":"Question","name":"H17にすると、プレイヤーは不利ですか？","acceptedAnswer":{"@type":"Answer","text":"はい。H17にすると、平均の損が、約0.2ポイント増えます（デッキ数の記事の計算・乱数）。"}}]}</script>
 <link rel="stylesheet" href="/legal.css?v=j936">
 <link rel="stylesheet" href="/articles/articles.css">
 <!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
@@ -180,6 +181,8 @@ table.dt.jstk thead th:first-child{position:sticky;left:0;z-index:2;background:#
     </ul>
     <p>次の1アクションは、<a href="/">BJトレーナー</a>で、ディーラーのルールをH17に切り替えて、変わる6マスを練習することです。サレンダーの対象は、<a href="/articles/surrender">サレンダーの記事</a>で確かめられます。</p>
     <div class="related"><b>あわせて読む</b>
+      <a href="/articles/basic-strategy">ブラックジャックのベーシックストラテジー表｜上札のバースト率35〜42%から読む（6デッキ・S17）</a>
+      <a href="/articles/number-of-decks">ブラックジャックのデッキ数｜1デッキと8デッキで平均の収支は約0.6ポイント違う</a>
       <a href="/articles/surrender">ブラックジャックのサレンダー｜対象の手と、得の大きさ</a>
       <a href="/articles/strategy-by-decks">ブラックジャックの基本戦略表はデッキ数で14マス違う</a>
       <a href="/articles/double-down">ブラックジャックのダブルダウン：得が大きいのは11 vs 6、しすぎは損</a>
