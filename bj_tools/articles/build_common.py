@@ -7,7 +7,7 @@ DATE='2026-11-29'
 GA="""<!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
 <script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\\.)shoubu-lab\\.com$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-2VF02QTTNV');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2VF02QTTNV';document.head.appendChild(s);})();</script>
 <!-- 外部（収益先）離脱クリック計測。正本＝~/Desktop/claude/tools/oc_shared.js -->
-<script src="/oc.js" defer></script>"""
+<script src="/oc.js" defer></script><script src="/ja-phrase.js" defer charset="utf-8"></script>"""
 SLT_CSS=open(os.path.join(HERE,'..','..','privacy.html'),encoding='utf-8').read().split('<style>',1)[1].split('</style>',1)[0]
 NAV="""<!-- SL-TOOLS-NAV v1 -->
 <nav class="sl-tools" aria-label="勝負ラボのツール">
