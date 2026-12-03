@@ -1,0 +1,18 @@
+/* cta-tokens C — 暗色面（雀トレ・トレ飯・勝負ラボ系の既定）：金 #cba24c（BJ の --gold）。装飾の金は枠線だけ・CTAは塗り。仕様 §3-3 */
+:root{--cta-act:#cba24c;--cta-act-on:#141414;--cta-edge:#7a5f20;--cta-act-text:#cba24c;--cta-r:8px;--cta-h:52px;
+  --cta-surface:var(--card,#141c3a);--cta-soft:rgba(255,255,255,.06);--cta-line:rgba(255,255,255,.18);
+  --cta-ink:var(--text,#eef2ff);--cta-muted:var(--ink-dim,#a7b3a4);
+  --cta-deal-bg:#2a1608;--cta-deal-fg:#FFB38A;--cta-deal-line:#FF7A45;
+  --cta-g:#F2B50D;--cta-s:#D5D8DE;--cta-b:#E0A878;--cta-rank-fg:#1c1b29;--cta-star:#cba24c}
+
+/* BJ：サイトの既存トークン・既存の角丸（12/6）へ写像（WP-4）。角丸の種類を増やさない（design_sweep の ≤5 種） */
+:root{--cta-surface:var(--felt-2,#0d2c22);--cta-ink:var(--ink,#eae5d6);--cta-r:12px}
+.cta-card,.cta-lead,.cta-rank{border-radius:12px}
+html a.cta-cover,.cta-pr,.cta-pr-note,.cta-deal,.cta-facts,.cta-rank__tags li,.cta-banner__frame{border-radius:6px}
+/* BJ：.art p{font-size:16px;line-height:1.95;margin-bottom:16px} に本カードの段落が負けないよう明示（詳細度 0,2,1）。向く人の段落は表紙の下から始める（表紙の横で折れて左端がガタつくのを防ぐ） */
+.art .cta-card p{margin-bottom:0;line-height:1.7}
+.art .cta-card .cta-card__hd{font-size:1.125rem;line-height:1.4;margin-bottom:12px}
+.art .cta-card .cta-card__tt{font-size:1.0625rem;line-height:1.6}
+.art .cta-card .cta-card__by{font-size:.9375rem;line-height:1.6;margin-top:2px}
+.art .cta-card .cta-card__why{font-size:1rem;line-height:1.8;margin-top:8px;clear:both}
+.art .cta-card .cta-card__nt{font-size:.875rem;line-height:1.7;margin-top:8px}

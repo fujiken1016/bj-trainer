@@ -13,6 +13,12 @@
 | RAKUTEN_BJ_CC_A／_A_IMG | 実践カードカウンティング（/articles/card-counting-limits 冒頭の本カード・J1166） | 楽天ブックス item 16519705 | 楽天アフィリ実リンク済（2026-12-02） |
 | RAKUTEN_BJ_BASIC_A／_A_IMG | カードカウンティング入門（/articles/basic-strategy・J1166） | 楽天ブックス item 11481539 | 同上 |
 | RAKUTEN_BJ_INS_A／_A_IMG | 賭けの考え方（/articles/insurance-bet・J1166） | 楽天ブックス item 11325982 | 同上 |
+| RAKUTEN_BJ_DOUBLE_A／_A_IMG | カードカウンティング入門（/articles/double-down・WP-4 cta-card） | 楽天ブックス item 11481539 | 同上（2026-12-04） |
+| RAKUTEN_BJ_SPLIT_A／_A_IMG | カードカウンティング入門（/articles/split-strategy） | 同上 | 同上 |
+| RAKUTEN_BJ_S17_A／_A_IMG | カードカウンティング入門（/articles/s17-vs-h17） | 同上 | 同上 |
+| RAKUTEN_BJ_STRATDECKS_A／_A_IMG | カードカウンティング入門（/articles/strategy-by-decks） | 同上 | 同上 |
+| RAKUTEN_BJ_DECKS_A／_A_IMG | カードカウンティング入門（/articles/number-of-decks） | 同上 | 同上 |
+| RAKUTEN_BJ_SURR_A／_A_IMG | 賭けの考え方（/articles/surrender） | 楽天ブックス item 11325982 | 同上 |
 | NOTE_CTA | note攻略記事への導線 | `<div id="note-cta" hidden>`（`<!-- note導線プレースホルダ -->` 直下） | 未使用（位置のみ確保） |
 
 ## 運用メモ
