@@ -196,6 +196,14 @@
   .act.correct{background:var(--good); border-color:var(--good-hi); color:#eafff0}
   .act.wrong{background:var(--bad); border-color:var(--bad-hi); color:#fff0ee}
   .act.reveal{outline:2px solid var(--good-hi); outline-offset:2px}
+  /* K103(J1553)：操作ボタンは成功例（ふつうのブラックジャック/Blackjack各種）どおり1段に収める。サレンダーは別枠の副ボタン */
+  @media (max-width:560px){
+    .actions{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px}
+    .act{min-width:0; flex:none; padding:11px 2px; font-size:13px; white-space:nowrap}
+    .act[data-a="surrender"]{grid-column:1/-1; min-height:48px; background:transparent}
+    .act[data-a="surrender"] .key{display:none}
+  }
+  @media (max-width:340px){ .act{font-size:11.5px; padding:11px 0} }
 
   .feedback{min-height:24px; text-align:center; font-size:14px; display:flex; flex-direction:column; gap:4px; align-items:center; margin-top:12px}
   .feedback .verdict{font-family:var(--serif); font-size:19px}
