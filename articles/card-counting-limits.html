@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>カードカウンティングの限界｜有利なのは36%の局面、1万ラウンド後に勝ち越すのは61%〜65%（Hi-Lo計算）</title>
-<meta name="description" content="Hi-Loのカウンティングを6デッキ1.6億ラウンドで計算。有利になる局面（TC+1以上）は35.9%、ベット幅1〜10倍の平均の優位は+0.65%。1万ラウンド後に勝ち越すのは65%。学習用で、勝つ保証はありません。">
+<title>カードカウンティングとは？限界を計算｜有利なのは36%の局面、1万ラウンド後に勝ち越すのは65%（Hi-Lo）</title>
+<meta name="description" content="カードカウンティングとは何かを、Hi-Loの数え方から解説し、6デッキ1.6億ラウンドで限界を計算。有利になる局面（TC+1以上）は35.9%、ベット幅1〜10倍の平均の優位は+0.65%。1万ラウンド後に勝ち越すのは65%。学習用で、勝つ保証はありません。">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://bj.shoubu-lab.com/articles/card-counting-limits">
 <meta name="theme-color" content="#123a2e">
 <meta property="og:type" content="article">
-<meta property="og:title" content="カードカウンティングの限界｜有利なのは36%の局面、1万ラウンド後に勝ち越すのは61%〜65%（Hi-Lo計算）">
-<meta property="og:description" content="Hi-Loのカウンティングを6デッキ1.6億ラウンドで計算。有利になる局面（TC+1以上）は35.9%、ベット幅1〜10倍の平均の優位は+0.65%。1万ラウンド後に勝ち越すのは65%。学習用で、勝つ保証はありません。">
+<meta property="og:title" content="カードカウンティングとは？限界を計算｜有利なのは36%の局面、1万ラウンド後に勝ち越すのは65%（Hi-Lo）">
+<meta property="og:description" content="カードカウンティングとは何かを、Hi-Loの数え方から解説し、6デッキ1.6億ラウンドで限界を計算。有利になる局面（TC+1以上）は35.9%、ベット幅1〜10倍の平均の優位は+0.65%。1万ラウンド後に勝ち越すのは65%。学習用で、勝つ保証はありません。">
 <meta property="og:url" content="https://bj.shoubu-lab.com/articles/card-counting-limits">
 <meta property="og:site_name" content="勝負ラボ">
 <meta property="og:locale" content="ja_JP">
@@ -19,7 +19,8 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://bj.shoubu-lab.com/articles/og_card-counting-limits.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "カードカウンティングの限界｜有利なのは36%の局面、1万ラウンド後に勝ち越すのは61%〜65%（Hi-Lo計算）", "description": "Hi-Loのカウンティングを6デッキ1.6億ラウンドで計算。有利になる局面（TC+1以上）は35.9%、ベット幅1〜10倍の平均の優位は+0.65%。1万ラウンド後に勝ち越すのは65%。学習用で、勝つ保証はありません。", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "inLanguage": "ja", "image": "https://bj.shoubu-lab.com/articles/og_card-counting-limits.jpg", "mainEntityOfPage": "https://bj.shoubu-lab.com/articles/card-counting-limits", "author": {"@type": "Organization", "name": "勝負ラボ（Shoubu Lab）"}, "publisher": {"@type": "Organization", "name": "勝負ラボ（Shoubu Lab）"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "カードカウンティングの限界を、Hi-Loの数字で確かめる", "description": "カードカウンティングとは何かを、Hi-Loの数え方から解説し、6デッキ1.6億ラウンドで限界を計算。有利になる局面（TC+1以上）は35.9%、ベット幅1〜10倍の平均の優位は+0.65%。1万ラウンド後に勝ち越すのは65%。学習用で、勝つ保証はありません。", "datePublished": "2026-11-29", "dateModified": "2026-12-13", "inLanguage": "ja", "image": "https://bj.shoubu-lab.com/articles/og_card-counting-limits.jpg", "mainEntityOfPage": "https://bj.shoubu-lab.com/articles/card-counting-limits", "author": {"@type": "Organization", "name": "勝負ラボ（Shoubu Lab）"}, "publisher": {"@type": "Organization", "name": "勝負ラボ（Shoubu Lab）"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"カードカウンティングとは、何ですか？","acceptedAnswer":{"@type":"Answer","text":"配られた札に点数をつけて足し、残りの札が有利か不利かを推定する方法です。Hi-Loでは、2〜6を+1、7〜9を0、10・J・Q・K・Aを−1として数え、有利なときにだけ賭け金を増やします。ただし、有利になるのは全体の35.9%で、勝つ保証はありません。"}},{"@type":"Question","name":"カードカウンティングは、勝てる方法ですか？","acceptedAnswer":{"@type":"Answer","text":"平均の優位はありますが、小さく、勝つ保証はありません。ベット幅1〜10倍で賭け金あたり+0.65%、1万ラウンド後に勝ち越すのは65%です。"}},{"@type":"Question","name":"カウンティングは違法ですか？","acceptedAnswer":{"@type":"Answer","text":"法律の扱いは国や地域で違い、この記事では判断しません。多くのカジノは、カウンティングを歓迎しません。日本国内では、法律で認められていない賭博そのものが犯罪です。"}},{"@type":"Question","name":"Hi-Loより高度な方式は、優位が大きいですか？","acceptedAnswer":{"@type":"Answer","text":"点数の細かい方式のほうが、除去の効果をよく反映します。ただし、数えるのが難しくなり、実際には数え間違いが増えます。この記事は、Hi-Loだけを計算しています。"}},{"@type":"Question","name":"なぜ、TC 0以下のラウンドが多いのですか？","acceptedAnswer":{"@type":"Answer","text":"ランニングカウントは、配られるごとに増減するので、0付近に集まりやすくなります。TC+1以上は35.9%、TC −1以下は37.9%です。"}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BJトレーナー", "item": "https://bj.shoubu-lab.com/"}, {"@type": "ListItem", "position": 2, "name": "解説記事", "item": "https://bj.shoubu-lab.com/articles/"}, {"@type": "ListItem", "position": 3, "name": "カードカウンティングの限界", "item": "https://bj.shoubu-lab.com/articles/card-counting-limits"}]}</script>
 <link rel="stylesheet" href="/legal.css?v=j936">
 <link rel="stylesheet" href="/articles/articles.css">
@@ -94,10 +95,10 @@ table.dt.jstk thead th:first-child{position:sticky;left:0;z-index:2;background:#
   </nav>
   <main class="card">
     <h1>カードカウンティングの限界を、Hi-Loの数字で確かめる</h1>
-    <p class="updated">公開日・最終更新日：2026年11月29日</p>
+    <p class="updated">公開日：2026年11月29日・最終更新日：2026年12月13日</p>
     <div class="notice"><b>このページについて</b>：確率の計算を確かめる学習用の解説です。<b>現金・賭け金・賞金・ポイント等は一切扱わず、換金・出金の仕組みもありません。</b>表の数値はすべて計算上のもので、勝つことを保証しません。日本国内で法律の認めていない賭博は犯罪です。当サイトは、賭けを勧めるページではなく、オンラインカジノ等の紹介・誘導も行いません。ギャンブルは依存のリスクを伴います。お困りの場合は、お住まいの都道府県・政令指定都市の精神保健福祉センターなど、公的な相談窓口をご利用ください。</div>
 
-    <p class="lead">カードカウンティング（Hi-Lo）は、残りのカードが高い札に偏っているかを数え、有利なときにだけ賭け金を増やす方法です。では<b>有利になる局面は全体のどれくらいで、数えても、どれだけ勝ち越しやすくなるのか</b>。6デッキの卓を1.6億ラウンド回して、数字で確かめます。</p>
+    <p class="lead">カードカウンティングとは、残りのカードが高い札に偏っているかを数え、有利なときにだけ賭け金を増やす方法です。では<b>有利になる局面は全体のどれくらいで、数えても、どれだけ勝ち越しやすくなるのか</b>。6デッキの卓を1.6億ラウンド回して、数字で確かめます。</p>
     <div class="kpi"><div class="k"><span class="n">35.9%</span><span class="l">TC+1以上のラウンド</span></div><div class="k"><span class="n">+0.65%</span><span class="l">1〜10倍の平均の優位</span></div><div class="k"><span class="n">65%</span><span class="l">1万回後に勝ち越す率</span></div></div>
     <nav class="toc" aria-label="目次"><p class="tocT">目次</p><ol><li><a href="#h-concl">先に結論です。</a></li><li><a href="#h-hilo">Hi-Loの数え方</a></li><li><a href="#h-dist">優位になる局面は、全体の約36%</a></li><li><a href="#h-edge">TC別の平均収支</a></li><li><a href="#h-spread">ベット幅を広げても、優位は小さい</a></li><li><a href="#h-pen">切り直しが早いと、優位はさらに小さい</a></li><li><a href="#h-real">実際の卓で効かなくなる事情</a></li><li><a href="#h-how">計算方法と、確かめたこと</a></li><li><a href="#h-limit">この計算の限界</a></li><li><a href="#h-faq">よくある質問</a></li><li><a href="#h-end">まとめと次の一歩</a></li></ol></nav>
     <h2 id="h-concl">先に結論です。</h2>
@@ -198,7 +199,7 @@ table.dt.jstk thead th:first-child{position:sticky;left:0;z-index:2;background:#
     </ul>
 
     <h2 id="h-faq">よくある質問</h2>
-    <details class="q" open><summary>カードカウンティングは、勝てる方法ですか？</summary><p>平均の優位はありますが、小さく、勝つ保証はありません。ベット幅1〜10倍で賭け金あたり+0.65%、1万ラウンド後に勝ち越すのは65%です。</p></details><details class="q" open><summary>カウンティングは違法ですか？</summary><p>法律の扱いは国や地域で違い、この記事では判断しません。多くのカジノは、カウンティングを歓迎しません。日本国内では、法律で認められていない賭博そのものが犯罪です。</p></details><details class="q" open><summary>Hi-Loより高度な方式は、優位が大きいですか？</summary><p>点数の細かい方式のほうが、除去の効果をよく反映します。ただし、数えるのが難しくなり、実際には数え間違いが増えます。この記事は、Hi-Loだけを計算しています。</p></details><details class="q" open><summary>なぜ、TC 0以下のラウンドが多いのですか？</summary><p>ランニングカウントは、配られるごとに増減するので、0付近に集まりやすくなります。TC+1以上は35.9%、TC −1以下は37.9%です。</p></details>
+    <details class="q" open><summary>カードカウンティングとは、何ですか？</summary><p>配られた札に点数をつけて足し、残りの札が有利か不利かを推定する方法です。Hi-Loでは、2〜6を+1、7〜9を0、10・J・Q・K・Aを−1として数え、有利なときにだけ賭け金を増やします。ただし、有利になるのは全体の35.9%で、勝つ保証はありません。</p></details><details class="q" open><summary>カードカウンティングは、勝てる方法ですか？</summary><p>平均の優位はありますが、小さく、勝つ保証はありません。ベット幅1〜10倍で賭け金あたり+0.65%、1万ラウンド後に勝ち越すのは65%です。</p></details><details class="q" open><summary>カウンティングは違法ですか？</summary><p>法律の扱いは国や地域で違い、この記事では判断しません。多くのカジノは、カウンティングを歓迎しません。日本国内では、法律で認められていない賭博そのものが犯罪です。</p></details><details class="q" open><summary>Hi-Loより高度な方式は、優位が大きいですか？</summary><p>点数の細かい方式のほうが、除去の効果をよく反映します。ただし、数えるのが難しくなり、実際には数え間違いが増えます。この記事は、Hi-Loだけを計算しています。</p></details><details class="q" open><summary>なぜ、TC 0以下のラウンドが多いのですか？</summary><p>ランニングカウントは、配られるごとに増減するので、0付近に集まりやすくなります。TC+1以上は35.9%、TC −1以下は37.9%です。</p></details>
 
     <h2 id="h-end">まとめと次の一歩</h2>
     <ul>

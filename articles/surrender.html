@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ブラックジャックのサレンダー｜S17は15 vs 10と16 vs 9・10・Aだけ</title>
-<meta name="description" content="ブラックジャックのレイトサレンダーを計算。続けたときの期待値が−0.5より悪い手だけが対象で、S17は4つ、H17は6つ。1回の得は最大約4%、全体は6デッキで0.07%。しすぎの損も。学習用で、勝つ保証はありません。">
+<title>ブラックジャックのサレンダーとは？いつ使うか｜S17は15 vs 10と16 vs 9・10・Aだけ</title>
+<meta name="description" content="ブラックジャックのサレンダー（レイトサレンダー）とは何か、いつ使うかを計算。続けたときの期待値が−0.5より悪い手だけが対象で、S17は4つ、H17は6つ。1回の得は最大約4%、全体は6デッキで0.07%。しすぎの損も。学習用で、勝つ保証はありません。">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://bj.shoubu-lab.com/articles/surrender">
 <meta name="theme-color" content="#123a2e">
 <meta property="og:type" content="article">
-<meta property="og:title" content="ブラックジャックのサレンダー｜S17は15 vs 10と16 vs 9・10・Aだけ">
-<meta property="og:description" content="ブラックジャックのレイトサレンダーを計算。続けたときの期待値が−0.5より悪い手だけが対象で、S17は4つ、H17は6つ。1回の得は最大約4%、全体は6デッキで0.07%。しすぎの損も。学習用で、勝つ保証はありません。">
+<meta property="og:title" content="ブラックジャックのサレンダーとは？いつ使うか｜S17は15 vs 10と16 vs 9・10・Aだけ">
+<meta property="og:description" content="ブラックジャックのサレンダー（レイトサレンダー）とは何か、いつ使うかを計算。続けたときの期待値が−0.5より悪い手だけが対象で、S17は4つ、H17は6つ。1回の得は最大約4%、全体は6デッキで0.07%。しすぎの損も。学習用で、勝つ保証はありません。">
 <meta property="og:url" content="https://bj.shoubu-lab.com/articles/surrender">
 <meta property="og:site_name" content="勝負ラボ">
 <meta property="og:locale" content="ja_JP">
@@ -19,7 +19,8 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://bj.shoubu-lab.com/articles/og_surrender.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ブラックジャックのサレンダー｜S17は15 vs 10と16 vs 9・10・Aだけ", "description": "ブラックジャックのレイトサレンダーを計算。続けたときの期待値が−0.5より悪い手だけが対象で、S17は4つ、H17は6つ。1回の得は最大約4%、全体は6デッキで0.07%。しすぎの損も。学習用で、勝つ保証はありません。", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "inLanguage": "ja", "image": "https://bj.shoubu-lab.com/articles/og_surrender.jpg", "mainEntityOfPage": "https://bj.shoubu-lab.com/articles/surrender", "author": {"@type": "Organization", "name": "勝負ラボ（Shoubu Lab）"}, "publisher": {"@type": "Organization", "name": "勝負ラボ（Shoubu Lab）"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ブラックジャックのサレンダーを、期待値−0.5との比較で読む", "description": "ブラックジャックのサレンダー（レイトサレンダー）とは何か、いつ使うかを計算。続けたときの期待値が−0.5より悪い手だけが対象で、S17は4つ、H17は6つ。1回の得は最大約4%、全体は6デッキで0.07%。しすぎの損も。学習用で、勝つ保証はありません。", "datePublished": "2026-11-29", "dateModified": "2026-12-13", "inLanguage": "ja", "image": "https://bj.shoubu-lab.com/articles/og_surrender.jpg", "mainEntityOfPage": "https://bj.shoubu-lab.com/articles/surrender", "author": {"@type": "Organization", "name": "勝負ラボ（Shoubu Lab）"}, "publisher": {"@type": "Organization", "name": "勝負ラボ（Shoubu Lab）"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ブラックジャックのサレンダーとは、何ですか？","acceptedAnswer":{"@type":"Answer","text":"最初の2枚のときに、賭け金の半分を戻して勝負を降りるルールです。レイトサレンダーは、ディーラーがブラックジャックでないと確認したあとに使えます。ディーラーがブラックジャックなら、賭け金は全額失います。サレンダーの期待値は、常に−0.500です。"}},{"@type":"Question","name":"サレンダーは、いつ使うのが得ですか？","acceptedAnswer":{"@type":"Answer","text":"続けたときの期待値（ヒットかスタンドの良いほう）が−0.500より悪い手だけです。S17では15 vs 10と16 vs 9・10・Aの4つ、H17ではこれに15 vs Aと17 vs Aを足した6つです（ペアの8,8 vs Aを除く）。"}},{"@type":"Question","name":"サレンダーを、しすぎるとどうなりますか？","acceptedAnswer":{"@type":"Answer","text":"損をします。12 vs 10をサレンダーすると1回で11.9%、16 vs 8でも4.2%損をします。得になる手は少なく、1回の得も最大で約4%です。"}},{"@type":"Question","name":"サレンダーは、どんなときに使うのが正解ですか？","acceptedAnswer":{"@type":"Answer","text":"S17の卓では、15 vs 10と、16 vs 9・10・Aの4つです。H17の卓では、15 vs Aと17 vs Aが加わります。それ以外は、続けるほうが平均では得です。"}},{"@type":"Question","name":"15 vs 10は、サレンダーしないと大損ですか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。S17では、続けたときの最善が−0.504で、サレンダーとの差は0.44%しかありません。しなくても、ほとんど変わりません。"}},{"@type":"Question","name":"16 vs 10は、ヒットとスタンドのどちらがいいですか？","acceptedAnswer":{"@type":"Answer","text":"ほぼ同じで、どちらも−0.54です。サレンダーできるなら、サレンダーのほうが4%得です。できない卓では、表どおりヒットします。"}},{"@type":"Question","name":"サレンダーを使うと、勝てるようになりますか？","acceptedAnswer":{"@type":"Answer","text":"なりません。全体の平均の損が0.1ポイント弱減るだけで、表どおりに打っても、平均はマイナスです。"}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BJトレーナー", "item": "https://bj.shoubu-lab.com/"}, {"@type": "ListItem", "position": 2, "name": "解説記事", "item": "https://bj.shoubu-lab.com/articles/"}, {"@type": "ListItem", "position": 3, "name": "サレンダー", "item": "https://bj.shoubu-lab.com/articles/surrender"}]}</script>
 <link rel="stylesheet" href="/legal.css?v=j936">
 <link rel="stylesheet" href="/articles/articles.css">
@@ -75,10 +76,10 @@ table.dt.jstk thead th:first-child{position:sticky;left:0;z-index:2;background:#
   </nav>
   <main class="card">
     <h1>ブラックジャックのサレンダーを、期待値−0.5との比較で読む</h1>
-    <p class="updated">公開日・最終更新日：2026年11月29日</p>
+    <p class="updated">公開日：2026年11月29日・最終更新日：2026年12月13日</p>
     <div class="notice"><b>このページについて</b>：確率の計算を確かめる学習用の解説です。<b>現金・賭け金・賞金・ポイント等は一切扱わず、換金・出金の仕組みもありません。</b>表の数値はすべて計算上のもので、勝つことを保証しません。日本国内で法律の認めていない賭博は犯罪です。当サイトは、賭けを勧めるページではなく、オンラインカジノ等の紹介・誘導も行いません。ギャンブルは依存のリスクを伴います。お困りの場合は、お住まいの都道府県・政令指定都市の精神保健福祉センターなど、公的な相談窓口をご利用ください。</div>
 
-    <p class="lead">サレンダーは、賭け金の半分を残して勝負を降りるルールです。<b>半分が戻る＝期待値が−0.5なので、「続けたときの平均が−0.5より悪い手」だけが、サレンダーの対象です。</b>ハード合計の手を、ヒットとスタンドの期待値を厳密に比べて、全部洗い出しました。</p>
+    <p class="lead">サレンダーとは、賭け金の半分を残して勝負を降りるルールです。<b>半分が戻る＝期待値が−0.5なので、「続けたときの平均が−0.5より悪い手」だけが、サレンダーの対象です。</b>ハード合計の手を、ヒットとスタンドの期待値を厳密に比べて、全部洗い出しました。</p>
     <div class="kpi"><div class="k"><span class="n">4つ／6つ</span><span class="l">降りる手</span></div><div class="k"><span class="n">+4.0%</span><span class="l">16 vs 10の得</span></div><div class="k"><span class="n">+0.07%</span><span class="l">全体の得（S17）</span></div></div>
     <nav class="toc" aria-label="目次"><p class="tocT">目次</p><ol><li><a href="#h-concl">結論：サレンダーは4〜6手だけ</a></li><li><a href="#h-rule">サレンダーのルール（レイト）</a></li><li><a href="#h-which">するのは、どの手か</a></li><li><a href="#h-size">得は、1回で最大約4%</a></li><li><a href="#h-over">しすぎは、もっと損</a></li><li><a href="#h-total">全体では、平均の損が0.1ポイント弱減る</a></li><li><a href="#h-how">計算方法と、確かめたこと</a></li><li><a href="#h-limit">この計算の限界</a></li><li><a href="#h-faq">よくある質問</a></li><li><a href="#h-end">まとめと次の一歩</a></li></ol></nav>
     <h2 id="h-concl">結論：ブラックジャックのサレンダーは、4〜6手だけ</h2>
@@ -171,7 +172,8 @@ table.dt.jstk thead th:first-child{position:sticky;left:0;z-index:2;background:#
     </ul>
 
     <h2 id="h-faq">よくある質問</h2>
-    <details class="q" open><summary>サレンダーは、どんなときに使うのが正解ですか？</summary><p>S17の卓では、15 vs 10と、16 vs 9・10・Aの4つです。H17の卓では、15 vs Aと17 vs Aが加わります。それ以外は、続けるほうが平均では得です。</p></details><details class="q" open><summary>15 vs 10は、サレンダーしないと大損ですか？</summary><p>いいえ。S17では、続けたときの最善が−0.504で、サレンダーとの差は0.44%しかありません。しなくても、ほとんど変わりません。</p></details><details class="q" open><summary>16 vs 10は、ヒットとスタンドのどちらがいいですか？</summary><p>ほぼ同じで、どちらも−0.54です。サレンダーできるなら、サレンダーのほうが4%得です。できない卓では、表どおりヒットします。</p></details><details class="q" open><summary>サレンダーを使うと、勝てるようになりますか？</summary><p>なりません。全体の平均の損が0.1ポイント弱減るだけで、表どおりに打っても、平均はマイナスです。</p></details>
+    <figure class="tf"><figcaption class="tcap">S17でサレンダーが得な4手と、得の大きさ（サレンダーの−0.500との差・賭け金1あたり・厳密計算・2026年11月29日時点）</figcaption><div class="tablebox fit"><table class="dt" style="min-width:0;width:100%"><thead><tr><th scope="col">手</th><th scope="col">得（pt）</th></tr></thead><tbody><tr><th scope="row">15 vs 10</th><td class="hl">+0.4</td></tr><tr><th scope="row">16 vs 9</th><td class="hl">+0.9</td></tr><tr><th scope="row">16 vs 10</th><td class="hl">+4.0</td></tr><tr><th scope="row">16 vs A</th><td class="hl">+1.7</td></tr></tbody></table></div><p class="tnote">※pt＝賭け金1に対する割合（ポイント）です。続けたときの最善がサレンダーより何pt悪いか（＝降りると何pt得か）を示します。</p></figure>
+    <details class="q" open><summary>ブラックジャックのサレンダーとは、何ですか？</summary><p>最初の2枚のときに、賭け金の半分を戻して勝負を降りるルールです。レイトサレンダーは、ディーラーがブラックジャックでないと確認したあとに使えます。ディーラーがブラックジャックなら、賭け金は全額失います。サレンダーの期待値は、常に−0.500です。</p></details><details class="q" open><summary>サレンダーは、いつ使うのが得ですか？</summary><p>続けたときの期待値（ヒットかスタンドの良いほう）が−0.500より悪い手だけです。S17では15 vs 10と16 vs 9・10・Aの4つ、H17ではこれに15 vs Aと17 vs Aを足した6つです（ペアの8,8 vs Aを除く）。</p></details><details class="q" open><summary>サレンダーを、しすぎるとどうなりますか？</summary><p>損をします。12 vs 10をサレンダーすると1回で11.9%、16 vs 8でも4.2%損をします。得になる手は少なく、1回の得も最大で約4%です。</p></details><details class="q" open><summary>サレンダーは、どんなときに使うのが正解ですか？</summary><p>S17の卓では、15 vs 10と、16 vs 9・10・Aの4つです。H17の卓では、15 vs Aと17 vs Aが加わります。それ以外は、続けるほうが平均では得です。</p></details><details class="q" open><summary>15 vs 10は、サレンダーしないと大損ですか？</summary><p>いいえ。S17では、続けたときの最善が−0.504で、サレンダーとの差は0.44%しかありません。しなくても、ほとんど変わりません。</p></details><details class="q" open><summary>16 vs 10は、ヒットとスタンドのどちらがいいですか？</summary><p>ほぼ同じで、どちらも−0.54です。サレンダーできるなら、サレンダーのほうが4%得です。できない卓では、表どおりヒットします。</p></details><details class="q" open><summary>サレンダーを使うと、勝てるようになりますか？</summary><p>なりません。全体の平均の損が0.1ポイント弱減るだけで、表どおりに打っても、平均はマイナスです。</p></details>
 
     <h2 id="h-end">まとめと次の一歩</h2>
     <ul>
