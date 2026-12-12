@@ -66,6 +66,15 @@ table.dt.jstk thead th:first-child{position:sticky;left:0;z-index:2;background:#
 .art .crumb .brand small{display:inline;margin:0 0 0 6px}
 .art .crumb a{margin-left:0;padding:11px 4px}
 </style>
+<style id="j1255">
+/* J1255 大手との並べ比較(K96): ①スマホでは本文カードを画面幅いっぱいに（左右の本文余白 29→16px＝手本と同じ。本文幅 317→343px） ②h1 28.8→24px（毎日ラボ記事と同値・5行→3行）。このページ内だけ・articles.css / legal.css 不変 */
+@media(max-width:560px){
+.art main.card{margin-left:-12px;margin-right:-12px;border-left:0;border-right:0;border-radius:0;padding:20px 16px}
+.art .lead{padding:12px 14px 12px 12px}
+.art h1{font-size:24px;line-height:1.5}
+.art figcaption,.art .fg figcaption,.art .tcap{text-wrap:balance}
+}
+</style>
 <!-- wp7:v1 --><link rel="stylesheet" href="/wp7.css?v=20261204"><!-- /wp7:v1 --></head>
 <body class="art">
 <div class="doc">
