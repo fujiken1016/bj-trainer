@@ -99,6 +99,7 @@ table.dt.jstk thead th:first-child{position:sticky;left:0;z-index:2;background:#
     <li>しすぎは損が大きいです。12 vs 10をサレンダーすると、1回で11.9%、16 vs 8でも4.2%損をします。<span class="src">（自前計算）</span></li>
     </ul>
     <p class="tnote">※特記のない限り、無限デッキ（札の組合せを考えない）・ディーラーがホールカードを確認する卓・サレンダーは最初の2枚だけの「レイト」のルールです。</p>
+    <p class="tnote">※用語：<b>上札</b>＝ディーラーの表向きの1枚。<b>期待値</b>＝同じ場面を何度も繰り返したときの、賭け金1あたりの平均の結果（マイナスは損）。<b>ハード</b>＝Aを11と数えていない手。<b>S17／H17</b>＝ディーラーがソフト17（Aを11と数えた17）で止まる／もう1枚引く卓。</p>
 
 <aside class="cta-card" data-aff="RAKUTEN_BJ_SURR_A" aria-label="「結果」でなく「判断」で評価する考え方を読みたい人へ（広告・PR）">
 <p class="cta-card__hd"><span class="cta-pr">広告・PR</span>「結果」でなく「判断」で評価する考え方を読みたい人へ</p>
@@ -163,10 +164,10 @@ table.dt.jstk thead th:first-child{position:sticky;left:0;z-index:2;background:#
     <h3>1｜厳密計算</h3>
     <p>無限デッキで、ディーラーの最終結果の確率（ブラックジャックでないと確認した後）を、組合せの再帰で出しました。プレイヤーは、ヒットかスタンドを、各手で最善に選び続ける前提です（ダブルダウンは、この手では不利なので比べていません）。</p>
     <h3>2｜表との照合</h3>
-    <p>本アプリの6デッキ・S17の表が、サレンダーを表示する手（15 vs 10、16 vs 9・10・A）は、厳密計算の4つと全て一致しました。H17の6つは、Wikipediaの基本戦略表とも一致しました。Wizard of Oddsのサレンダーのページも、同じ手を挙げています（1デッキ・2デッキでは数が減る、と書かれています）。</p>
+    <p>本アプリの6デッキ・S17の表が、サレンダーを表示する手（15 vs 10、16 vs 9・10・A）は、厳密計算の4つと全て一致しました。H17の6つは、Wikipediaの基本戦略表とも一致しました。<span style="white-space:nowrap">Wizard of Odds</span>のサレンダーのページも、同じ手を挙げています（1デッキ・2デッキでは数が減る、と書かれています）。</p>
     <h3>3｜乱数による照合</h3>
     <p>本アプリのエンジンで、サレンダーなしで打ちながら、「サレンダー表なら降りる手」だけを印を付けて集め、その手の平均の結果と−0.5の差を数えました。サレンダーあり・なしを別々に回して引き算する方法より、ずっと誤差が小さくなります。同じ方法で、デッキ数を300にした乱数も回し、厳密計算と照合しました。</p>
-    <p>Wizard of Oddsとの違い：2026年11月29日に、Wizard of Oddsのサレンダーのページを開きました。サレンダーする手の一覧はありましたが、手ごとの期待値、1回あたりの得、しすぎたときの損は載っていませんでした。この記事は、その3つを足しています。</p>
+    <p>Wizard of Oddsとの違い：2026年11月29日に、<span style="white-space:nowrap">Wizard of Odds</span>のサレンダーのページを開きました。サレンダーする手の一覧はありましたが、手ごとの期待値、1回あたりの得、しすぎたときの損は載っていませんでした。この記事は、その3つを足しています。</p>
     <ul>
     <li><span style="overflow-wrap:anywhere">https://wizardofodds.com/games/blackjack/surrender/</span></li>
     <li><span style="overflow-wrap:anywhere">https://en.wikipedia.org/wiki/Blackjack</span></li>

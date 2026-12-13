@@ -310,6 +310,7 @@
   details.full{background:var(--panel); border:1px solid var(--border); border-radius:12px; overflow:hidden}
   details.full summary{cursor:pointer; list-style:none; padding:12px 15px; font-weight:600; font-size:13px; color:#f6f1e2; display:flex; justify-content:space-between}
   details.full summary::-webkit-details-marker{display:none}
+  .firstnote{margin:6px 4px 0;font-size:14px;line-height:1.6;color:var(--ink-dim)}
   details.full summary .hint{font-size:11px; color:var(--ink-dim); font-weight:500}
   .fullbody{padding:4px 14px 16px; overflow-x:auto}
   .fullcols{display:flex; flex-direction:column; gap:14px}
@@ -676,6 +677,7 @@ b,strong{font-weight:700}
     <button data-m="play" aria-selected="false">実践<span class="s">勝負がつくまで</span></button>
     <button data-m="count" aria-selected="false">カウンティング<span class="s">Hi-Lo カウント練習</span></button>
   </div>
+  <p class="firstnote">はじめては「ルール」から。仮想チップ・現金なし</p>
 
   <!-- ===================== STRATEGY MODE ===================== -->
   <div id="mode-rules" class="hidden">
@@ -885,7 +887,7 @@ b,strong{font-weight:700}
       <div class="nextbar"><button class="next" id="next-s" disabled>次の手 ▸ <span style="font-size:14px">(N)</span></button></div>
 
       <details class="full" id="fullchart" style="margin-top:18px">
-        <summary><span>全戦略表を見る（参考）</span><span class="hint">通常はハンドごとの表だけ表示されます</span></summary>
+        <summary><span>全戦略表を見る（参考）</span><span class="hint">答えを見る前に開くと練習になりません</span></summary>
         <div class="fullbody">
           <div class="minilegend" style="padding:6px 0 12px">
             <span><i style="background:var(--cell-h)"></i>ヒット</span><span><i style="background:var(--cell-s)"></i>スタンド</span>
@@ -1000,7 +1002,7 @@ b,strong{font-weight:700}
       <h2>学びを深める本</h2>
       <span class="pr-badge">広告・PR</span>
     </div>
-    <p class="books-lead">ブラックジャックは運ではなく<b>確率と期待値</b>のゲームです。その数学的な背景をより深く学べる定番書を紹介します。<br>（当サイトは書籍・学習コンテンツのみを紹介し、オンラインカジノ等の賭博サービスへの誘導は一切行いません。）</p>
+    <p class="books-lead">ブラックジャックは、<b>確率と期待値</b>で説明できるゲームです（勝ちを保証するものではありません）。その数学的な背景をより深く学べる定番書を紹介します。<br>（当サイトは書籍・学習コンテンツのみを紹介し、オンラインカジノ等の賭博サービスへの誘導は一切行いません。）</p>
     <div class="book-grid">
       <article class="book j18g">
         <a class="j18g-cover" href="https://hb.afl.rakuten.co.jp/ichiba/56850033.f41b8543.56850034.48ac58ba/_RTLink143605?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F11481539%2F&link_type=text" data-aff="RAKUTEN_BJ_BOOK1_IMG" target="_blank" rel="nofollow sponsored noopener" aria-label="カードカウンティング入門の書影（楽天ブックスで見る）"><img src="https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/9085/9784775949085.jpg?_ex=200x200" width="104" height="146" alt="カードカウンティング入門の表紙" loading="lazy" decoding="async"></a>
